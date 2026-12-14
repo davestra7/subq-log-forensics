@@ -1,0 +1,7 @@
+2026-12-14T03:11:52Z INFO  postgres checkpoint complete: wrote 412 buffers
+2026-12-14T03:11:58Z FATAL postgres remaining connection slots are reserved for non-replication superuser connections
+2026-12-14T03:12:03Z ERROR postgres could not fork new process for connection: Resource temporarily unavailable
+2026-12-14T03:12:09Z ERROR postgres sorry, too many clients already
+2026-12-14T03:12:40Z WARN  postgres terminating connection due to idle-in-transaction timeout (pid 8841)
+2026-12-14T03:13:15Z ERROR postgres deadlock detected: process 9120 waits for ShareLock on transaction 4471
+2026-12-14T03:13:44Z INFO  postgres connection received: host=10.0.4.12 port=51234

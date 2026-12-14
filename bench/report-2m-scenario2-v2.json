@@ -1,0 +1,121 @@
+{
+  "root_cause": "The orders-ingest spool directory /var/spool/orders grew to 41Gi with 893102 entries and rotation=none (corpus2/postgres-0133.log:212), exhausting the node filesystem and inodes on /var/lib/containers (corpus2/postgres-0133.log:213, corpus2/postgres-0133.log:202); postgres then failed WAL and log writes with ENOSPC (corpus2/postgres-0133.log:211, corpus2/postgres-0133.log:204), orders-ingest hit ENOSPC (corpus2/postgres-0133.log:203) and its batch flush failed (corpus2/postgres-0133.log:210), the kubelet evicted orders-ingest-7f9c2 for DiskPressure (corpus2/postgres-0133.log:207), and api-gateway/nginx surfaced upstream connect errors, pool checkout timeouts, 502 responses and upstream timeouts (corpus2/postgres-0133.log:205, corpus2/postgres-0133.log:209, corpus2/postgres-0133.log:206, corpus2/postgres-0133.log:208).",
+  "timeline": [
+    {
+      "ts": "2026-12-14T02:41:05Z",
+      "event": "Kubelet reports inode pressure on the container filesystem.",
+      "quote": "2026-12-14T02:41:05Z WARN  kubelet Node fs.inodesFree 3% on /var/lib/containers threshold 5%",
+      "evidence": "postgres-0133.log:212",
+      "evidence_cited": "corpus2/postgres-0133.log:213",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:45Z",
+      "event": "Kubelet eviction manager observes disk pressure with only 1.2Gi available.",
+      "quote": "2026-12-14T02:41:45Z WARN  kubelet Eviction manager: disk pressure observed, imageFS /var/lib/containers available 1.2Gi",
+      "evidence": "postgres-0133.log:201",
+      "evidence_cited": "corpus2/postgres-0133.log:202",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:48Z",
+      "event": "orders-ingest spool directory is 41Gi with 893102 entries and no rotation.",
+      "quote": "2026-12-14T02:41:48Z WARN  orders-ingest spool dir /var/spool/orders size 41Gi entries=893102 rotation=none",
+      "evidence": "postgres-0133.log:211",
+      "evidence_cited": "corpus2/postgres-0133.log:212",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:50Z",
+      "event": "orders-ingest fails to write a spool segment with ENOSPC.",
+      "quote": "2026-12-14T02:41:50Z ERROR orders-ingest ENOSPC: no space left on device writing /var/spool/orders/seg-0089.ndjson",
+      "evidence": "postgres-0133.log:202",
+      "evidence_cited": "corpus2/postgres-0133.log:203",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:52Z",
+      "event": "postgres cannot write a WAL file due to no space left on device.",
+      "quote": "2026-12-14T02:41:52Z FATAL postgres could not write to file pg_wal/000000010000000A00000042: No space left on device",
+      "evidence": "postgres-0133.log:210",
+      "evidence_cited": "corpus2/postgres-0133.log:211",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:53Z",
+      "event": "postgres panics because it cannot write its log file.",
+      "quote": "2026-12-14T02:41:53Z PANIC postgres PANIC: could not write to log file: No space left on device",
+      "evidence": "postgres-0133.log:203",
+      "evidence_cited": "corpus2/postgres-0133.log:204",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:57Z",
+      "event": "orders-ingest batch flush fails on its first retry with ENOSPC.",
+      "quote": "2026-12-14T02:41:57Z ERROR orders-ingest batch flush failed retry=1/5 err=no space left on device",
+      "evidence": "postgres-0133.log:209",
+      "evidence_cited": "corpus2/postgres-0133.log:210",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:41:59Z",
+      "event": "api-gateway reports an upstream orders-ingest connect error caused by no space left on device.",
+      "quote": "2026-12-14T02:41:59Z ERROR api-gateway upstream orders-ingest connect error: no space left on device",
+      "evidence": "postgres-0133.log:204",
+      "evidence_cited": "corpus2/postgres-0133.log:205",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:29Z",
+      "event": "api-gateway pool checkout for the orders upstream times out with 187 waiters.",
+      "quote": "2026-12-14T02:42:29Z ERROR api-gateway pool checkout timeout after 30s upstream=orders waiters=187",
+      "evidence": "postgres-0133.log:208",
+      "evidence_cited": "corpus2/postgres-0133.log:209",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:30Z",
+      "event": "nginx returns a 502 for POST /v1/orders.",
+      "quote": "2026-12-14T02:42:30Z INFO  nginx 10.0.4.51 POST /v1/orders 502 0.030",
+      "evidence": "postgres-0133.log:205",
+      "evidence_cited": "corpus2/postgres-0133.log:206",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:32Z",
+      "event": "nginx reports an upstream timeout while reading the response header.",
+      "quote": "2026-12-14T02:42:32Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream",
+      "evidence": "postgres-0133.log:207",
+      "evidence_cited": "corpus2/postgres-0133.log:208",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:40Z",
+      "event": "Kubelet evicts the orders-ingest pod for DiskPressure.",
+      "quote": "2026-12-14T02:42:40Z ERROR kubelet Eviction: pod orders-ingest-7f9c2 evicted reason=DiskPressure",
+      "evidence": "postgres-0133.log:206",
+      "evidence_cited": "corpus2/postgres-0133.log:207",
+      "evidence_verified": true
+    }
+  ],
+  "suspects": [
+    {
+      "file": "postgres-0133.log",
+      "line": 211,
+      "quote": "2026-12-14T02:41:48Z WARN  orders-ingest spool dir /var/spool/orders size 41Gi entries=893102 rotation=none",
+      "why": "The unrotated orders-ingest spool is the storage consumer that grew to 41Gi with 893102 entries and drove the node filesystem exhaustion.",
+      "line_cited": 212,
+      "evidence_verified": true
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 212,
+      "quote": "2026-12-14T02:41:05Z WARN  kubelet Node fs.inodesFree 3% on /var/lib/containers threshold 5%",
+      "why": "Inode depletion on the container filesystem is the early node-level pressure signal that precedes the ENOSPC failures and DiskPressure eviction.",
+      "line_cited": 213,
+      "evidence_verified": true
+    }
+  ],
+  "confidence": "high",
+  "mode": "savant"
+}

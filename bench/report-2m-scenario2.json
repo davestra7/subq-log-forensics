@@ -1,0 +1,104 @@
+{
+  "root_cause": "The orders-ingest service's spool directory /var/spool/orders grew unbounded (41Gi, 893102 entries, rotation=none) until the node's container filesystem /var/lib/containers was exhausted on both space and inodes (inodesFree 3%, imageFS only 1.2Gi available). Once the disk filled, orders-ingest writes failed with ENOSPC and postgres could no longer write WAL or its log file (FATAL 'could not write to file pg_wal/...: No space left on device', then PANIC 'could not write to log file'), taking the database effectively down. With orders-ingest/postgres failing, the api-gateway's upstream calls to orders failed (connect errors, then pool checkout timeouts with 187 waiters), nginx returned 502s and upstream timeouts to clients, and the kubelet evicted the orders-ingest pod for DiskPressure.",
+  "timeline": [
+    {
+      "ts": "2026-12-14T02:41:05Z",
+      "event": "kubelet reports /var/lib/containers inodesFree at 3% (below 5% threshold) - inode/disk exhaustion begins surfacing",
+      "evidence": "postgres-0133.log:204"
+    },
+    {
+      "ts": "2026-12-14T02:41:45Z",
+      "event": "kubelet Eviction manager observes disk pressure, imageFS /var/lib/containers only 1.2Gi available",
+      "evidence": "postgres-0133.log:193"
+    },
+    {
+      "ts": "2026-12-14T02:41:48Z",
+      "event": "orders-ingest spool directory /var/spool/orders is 41Gi with 893102 entries and rotation=none (unbounded growth)",
+      "evidence": "postgres-0133.log:203"
+    },
+    {
+      "ts": "2026-12-14T02:41:50Z",
+      "event": "orders-ingest gets ENOSPC writing /var/spool/orders/seg-0089.ndjson",
+      "evidence": "postgres-0133.log:194"
+    },
+    {
+      "ts": "2026-12-14T02:41:52Z",
+      "event": "postgres FATAL: could not write to file pg_wal/000000010000000A00000042: No space left on device",
+      "evidence": "postgres-0133.log:202"
+    },
+    {
+      "ts": "2026-12-14T02:41:53Z",
+      "event": "postgres PANIC: could not write to log file: No space left on device",
+      "evidence": "postgres-0133.log:195"
+    },
+    {
+      "ts": "2026-12-14T02:41:57Z",
+      "event": "orders-ingest batch flush failed retry=1/5 err=no space left on device",
+      "evidence": "postgres-0133.log:201"
+    },
+    {
+      "ts": "2026-12-14T02:41:59Z",
+      "event": "api-gateway reports upstream orders-ingest connect error: no space left on device",
+      "evidence": "postgres-0133.log:196"
+    },
+    {
+      "ts": "2026-12-14T02:42:29Z",
+      "event": "api-gateway pool checkout timeout after 30s upstream=orders waiters=187 (request pile-up)",
+      "evidence": "postgres-0133.log:200"
+    },
+    {
+      "ts": "2026-12-14T02:42:30Z",
+      "event": "nginx returns 502 for POST /v1/orders from 10.0.4.51",
+      "evidence": "postgres-0133.log:197"
+    },
+    {
+      "ts": "2026-12-14T02:42:32Z",
+      "event": "nginx logs upstream timed out (110) while reading response header from upstream",
+      "evidence": "postgres-0133.log:199"
+    },
+    {
+      "ts": "2026-12-14T02:42:40Z",
+      "event": "kubelet evicts pod orders-ingest-7f9c2 with reason=DiskPressure",
+      "evidence": "postgres-0133.log:198"
+    }
+  ],
+  "suspects": [
+    {
+      "file": "postgres-0133.log",
+      "line": 203,
+      "why": "orders-ingest spool dir /var/spool/orders at 41Gi with 893102 entries and rotation=none - the unbounded growth that filled the disk; this is the root cause"
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 204,
+      "why": "inodesFree at 3% on /var/lib/containers shows filesystem/inode exhaustion, not just a transient hiccup"
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 202,
+      "why": "postgres cannot write WAL (pg_wal segment) - database durability path blocked by ENOSPC"
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 195,
+      "why": "postgres PANIC on writing its log file confirms the DB instance is fatally compromised by the full disk"
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 194,
+      "why": "orders-ingest ENOSPC on its own spool segment write shows the producing service is failing first"
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 200,
+      "why": "api-gateway pool checkout timeout with 187 waiters shows the downstream failure cascading into request backlog"
+    },
+    {
+      "file": "postgres-0133.log",
+      "line": 197,
+      "why": "nginx 502s are the user-facing symptom of the upstream failures, not an independent fault"
+    }
+  ],
+  "confidence": "high",
+  "mode": "savant"
+}

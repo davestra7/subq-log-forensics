@@ -1,0 +1,72 @@
+# Log Forensics on SubQ Savant
+
+Entry for [The Contextmaxxing Competition](https://subq.ai/contextmax).
+
+Whole-incident log forensics in **one** Savant request: every log file of an incident (app, DB, proxy, k8s, whatever) is packed into a single 4M-token prompt, and the model returns a root-cause chain with a cross-file chronological timeline and `file:line` evidence. No chunking, no RAG, no embedding index.
+
+Why it needs long context: the root cause usually lives in a different service from where the symptoms surface. A short-context model with retrieval sees one file at a time and guesses; Savant sees the whole incident at once and can correlate (expired mTLS cert in `payments-worker` → circuit breaker open → API pool starvation → nginx 502s).
+
+## Run
+
+```bash
+# offline (no key): deterministic heuristic, same output schema
+python3 forensics.py demo/logs --mock
+
+# real: whole corpus in one Savant request
+export SUBQ_API_KEY=...
+python3 forensics.py /var/log/myapp /var/log/postgresql --out report.json
+```
+
+Env: `SUBQ_API_KEY` (required for real mode), `SUBQ_BASE_URL` (default `https://api.subq.ai/v1`), `SUBQ_MODEL` (default `subq-savant-1.4`).
+
+## Output
+
+```json
+{
+  "root_cause": "...",
+  "timeline": [{"ts": "...", "event": "...", "quote": "...", "evidence": "file:line",
+                "evidence_cited": "file:line from the model", "evidence_verified": true}],
+  "suspects": [{"file": "...", "line": 0, "quote": "...", "why": "..."}],
+  "confidence": "high|medium|low"
+}
+```
+
+## How Savant is used
+
+One streaming request, entire corpus in the prompt with per-file markers and line counts. The prompt demands strict JSON, a verbatim `quote` and a citation on every claim. If the corpus exceeds the 4M window the tool refuses and asks you to prune, because chunking defeats the point.
+
+Two defenses against the model's weak spot, line numbers:
+
+1. It must copy the cited line verbatim as `quote`.
+2. After the response, `verify()` locates each quote in the corpus and rewrites `evidence` with the real line, keeping the model's original in `evidence_cited`.
+
+Streaming (`stream: true`) is not an optimization: a non-streamed 2M request was killed twice at exactly 5m40s with `RemoteDisconnected`, while the same request streamed finishes in 2m30s.
+
+## Bench: synthetic incidents
+
+`gen_bench.py` builds deterministic corpora with one planted root cause buried
+mid-stream (not near the top), surrounded by noise from 7 services.
+`TARGET_TOKENS`, `SCENARIO` and `OUT_DIR` env vars pick the size and incident.
+
+| Corpus | Incident | Tokens | Time | Verdict | Citations |
+| --- | --- | --- | --- | --- | --- |
+| corpus | 1: expired mTLS cert | ~1.0M | 84s | found full chain, high | 11/11 exact |
+| corpus2-1m | 2: disk exhaustion | ~1.0M | 119s | found full chain, high | 12/12 exact |
+| corpus2 (raw) | 2: disk exhaustion | ~2.0M | 271s | found full chain, high | 0/12 exact |
+| corpus2 (quote re-anchor) | 2: disk exhaustion | ~2.0M | 150s | found full chain, high | 12/12 exact |
+
+Scenario 1: cert 60s warning -> x509 expired -> handshake failure -> retries -> circuit breaker open -> API pool starvation -> nginx 502s.
+Scenario 2: unbounded spool dir -> node disk/inode pressure -> ENOSPC -> postgres WAL write FATAL/PANIC -> API pool timeouts -> nginx 502s -> pod evicted.
+
+Without quote re-anchoring the diagnosis was right but every line number at 2M
+was shifted by exactly +8; with it, all citations resolve. Verify with
+`check_citations.py <report.json> <corpus-dir>`.
+
+## Status
+
+- [x] corpus packing, 4M guard, mock mode, JSON extraction, demo incident
+- [x] live Savant runs (demo + 1M/2M benches)
+- [x] citation verifier (`check_citations.py`)
+- [x] line drift at 2M fixed by quote re-anchoring
+- [ ] submission: public repo + X post
+

@@ -1,0 +1,99 @@
+{
+  "root_cause": "The payments-worker's mTLS client certificate (CN=payments-worker, serial=5f3a9c) ran out of validity: at 2026-12-14T02:41:05Z it had only 60s left, and it expired at 2026-12-14T02:41:07Z (kubelet-0067.log:211). From 02:42:06Z TLS verification against the acquirer failed with 'x509: certificate has expired or is not yet valid' (kubelet-0067.log:201), so the handshake to the acquirer at 10.0.7.21:443 failed (kubelet-0067.log:210) and charge ch_8812 failed with a handshake timeout and retried (kubelet-0067.log:202, kubelet-0067.log:209). The payments-worker circuit breaker then opened after 12 failures against a threshold of 10 (kubelet-0067.log:205), the api-gateway surfaced the same x509 certificate expired connect error to payments (kubelet-0067.log:203), its payments connection pool backed up to 214 waiters and hit the 30s checkout timeout (kubelet-0067.log:208), the retry budget was exhausted (kubelet-0067.log:206), and nginx returned 502 / upstream timeouts for POST /v1/checkout (kubelet-0067.log:204, kubelet-0067.log:207).",
+  "timeline": [
+    {
+      "ts": "2026-12-14T02:41:05Z",
+      "event": "payments-worker warns its mTLS client certificate CN=payments-worker serial=5f3a9c expires in 60s",
+      "evidence": "kubelet-0067.log:211"
+    },
+    {
+      "ts": "2026-12-14T02:42:06Z",
+      "event": "TLS verification fails: x509 certificate has expired or is not yet valid, current time is after 2026-12-14T02:41:07Z",
+      "evidence": "kubelet-0067.log:201"
+    },
+    {
+      "ts": "2026-12-14T02:42:08Z",
+      "event": "payments-worker TLS handshake to acquirer at 10.0.7.21:443 fails",
+      "evidence": "kubelet-0067.log:210"
+    },
+    {
+      "ts": "2026-12-14T02:42:11Z",
+      "event": "charge ch_8812 fails with handshake timeout, retry 1/5",
+      "evidence": "kubelet-0067.log:202"
+    },
+    {
+      "ts": "2026-12-14T02:42:20Z",
+      "event": "charge ch_8812 fails again with handshake timeout, retry 2/5",
+      "evidence": "kubelet-0067.log:209"
+    },
+    {
+      "ts": "2026-12-14T02:42:24Z",
+      "event": "api-gateway reports upstream payments connect error: x509 certificate expired",
+      "evidence": "kubelet-0067.log:203"
+    },
+    {
+      "ts": "2026-12-14T02:42:54Z",
+      "event": "api-gateway payments pool checkout times out after 30s with 214 waiters",
+      "evidence": "kubelet-0067.log:208"
+    },
+    {
+      "ts": "2026-12-14T02:42:55Z",
+      "event": "nginx logs POST /v1/checkout 502",
+      "evidence": "kubelet-0067.log:204"
+    },
+    {
+      "ts": "2026-12-14T02:42:57Z",
+      "event": "nginx reports upstream timed out while reading response header from upstream",
+      "evidence": "kubelet-0067.log:207"
+    },
+    {
+      "ts": "2026-12-14T02:43:02Z",
+      "event": "payments-worker circuit breaker opens: state=open failures=12 threshold=10",
+      "evidence": "kubelet-0067.log:205"
+    },
+    {
+      "ts": "2026-12-14T02:43:14Z",
+      "event": "api-gateway retry budget exhausted for upstream=payments",
+      "evidence": "kubelet-0067.log:206"
+    }
+  ],
+  "suspects": [
+    {
+      "file": "kubelet-0067.log",
+      "line": 211,
+      "why": "Earliest signal: the payments-worker mTLS client certificate had 60s left; it expired at 02:41:07Z and is the trigger for the whole failure chain."
+    },
+    {
+      "file": "kubelet-0067.log",
+      "line": 201,
+      "why": "Explicit x509 verification error stating the certificate has expired, with the expiry timestamp 2026-12-14T02:41:07Z."
+    },
+    {
+      "file": "kubelet-0067.log",
+      "line": 210,
+      "why": "TLS handshake to the acquirer endpoint 10.0.7.21:443 fails once the client certificate is expired."
+    },
+    {
+      "file": "kubelet-0067.log",
+      "line": 205,
+      "why": "The circuit breaker opening after 12 failures (threshold 10) turns the TLS failures into a sustained payments outage."
+    },
+    {
+      "file": "kubelet-0067.log",
+      "line": 203,
+      "why": "api-gateway shows the same expired-certificate error when connecting to payments, propagating the fault upstream."
+    },
+    {
+      "file": "kubelet-0067.log",
+      "line": 208,
+      "why": "Payments connection pool saturation (214 waiters, 30s checkout timeout) explains the latency and 502s at the edge."
+    },
+    {
+      "file": "kubelet-0067.log",
+      "line": 204,
+      "why": "The user-visible symptom: nginx returns 502 for POST /v1/checkout."
+    }
+  ],
+  "confidence": "high",
+  "mode": "savant"
+}

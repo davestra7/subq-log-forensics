@@ -1,0 +1,6 @@
+2026-12-14T03:12:20Z INFO  nginx 10.0.4.51 GET /v1/orders 502 0.031
+2026-12-14T03:12:22Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream
+2026-12-14T03:12:26Z INFO  nginx 10.0.4.52 GET /v1/orders 502 0.030
+2026-12-14T03:12:31Z ERROR nginx connect() failed (111: Connection refused) while connecting to upstream
+2026-12-14T03:13:02Z INFO  nginx 10.0.4.53 GET /v1/orders 502 0.032
+2026-12-14T03:13:55Z INFO  nginx 10.0.4.51 GET /v1/orders 200 0.042

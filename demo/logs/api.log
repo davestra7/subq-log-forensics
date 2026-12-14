@@ -1,0 +1,8 @@
+2026-12-14T03:12:04Z INFO  api GET /v1/orders 200 14ms request_id=8f2a1c
+2026-12-14T03:12:06Z ERROR api pool checkout timeout after 30s request_id=8f2a1c
+2026-12-14T03:12:07Z ERROR api pool checkout timeout after 30s request_id=2b7d99
+2026-12-14T03:12:11Z WARN  api pool size 40/40 in use, 118 waiters
+2026-12-14T03:12:19Z ERROR api db query failed: connection refused request_id=2b7d99
+2026-12-14T03:12:25Z ERROR api pool checkout timeout after 30s request_id=c41e03
+2026-12-14T03:12:58Z WARN  api retry budget exhausted for upstream=payments
+2026-12-14T03:13:30Z INFO  api GET /v1/orders 200 41ms request_id=d90aa1

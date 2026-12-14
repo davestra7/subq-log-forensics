@@ -1,0 +1,149 @@
+{
+  "root_cause": "Postgres connection capacity was exhausted before the API symptoms surfaced: at 03:11:58 the server reported that remaining connection slots were reserved for superuser connections (demo/logs/db.log:2), at 03:12:03 it could not fork a new backend process with Resource temporarily unavailable (demo/logs/db.log:3) - an OS process/memory limit, not just max_connections - and at 03:12:09 it rejected clients with sorry, too many clients already (demo/logs/db.log:4). The API's fixed 40-connection pool then saturated at 40/40 in use with 118 waiters (demo/logs/api.log:4), producing 30-second checkout timeouts (demo/logs/api.log:2) and connection-refused query failures (demo/logs/api.log:5); because the 03:12:06 timeout is reported after 30s, the pool was already exhausted around 03:11:36 (demo/logs/api.log:2), and a connection later killed for idle-in-transaction (demo/logs/db.log:5) shows long-held sessions were consuming slots. The cascade reached the edge as nginx 502s (demo/logs/nginx.log:1), upstream read timeouts (demo/logs/nginx.log:2) and upstream connection refusals (demo/logs/nginx.log:4), plus exhausted payment retry budget (demo/logs/api.log:7) and a deadlock adding contention (demo/logs/db.log:6), until connections were freed and requests succeeded again at 03:13:30 (demo/logs/api.log:8) and 03:13:55 (demo/logs/nginx.log:6).",
+  "timeline": [
+    {
+      "ts": "2026-12-14T03:11:52Z",
+      "event": "Postgres checkpoint completes normally; pre-incident baseline",
+      "evidence": "demo/logs/db.log:1"
+    },
+    {
+      "ts": "2026-12-14T03:11:58Z",
+      "event": "Postgres FATAL: remaining connection slots are reserved for non-replication superuser connections",
+      "evidence": "demo/logs/db.log:2"
+    },
+    {
+      "ts": "2026-12-14T03:12:03Z",
+      "event": "Postgres cannot fork new backend process: Resource temporarily unavailable (OS-level process/memory limit)",
+      "evidence": "demo/logs/db.log:3"
+    },
+    {
+      "ts": "2026-12-14T03:12:04Z",
+      "event": "API serves GET /v1/orders 200 in 14ms for request_id=8f2a1c",
+      "evidence": "demo/logs/api.log:1"
+    },
+    {
+      "ts": "2026-12-14T03:12:06Z",
+      "event": "API pool checkout timeout after 30s for request_id=8f2a1c; implies the checkout wait began around 03:11:36",
+      "evidence": "demo/logs/api.log:2"
+    },
+    {
+      "ts": "2026-12-14T03:12:07Z",
+      "event": "API pool checkout timeout after 30s for request_id=2b7d99",
+      "evidence": "demo/logs/api.log:3"
+    },
+    {
+      "ts": "2026-12-14T03:12:09Z",
+      "event": "Postgres rejects client: sorry, too many clients already",
+      "evidence": "demo/logs/db.log:4"
+    },
+    {
+      "ts": "2026-12-14T03:12:11Z",
+      "event": "API connection pool fully saturated: 40/40 in use, 118 waiters",
+      "evidence": "demo/logs/api.log:4"
+    },
+    {
+      "ts": "2026-12-14T03:12:19Z",
+      "event": "API DB query fails with connection refused for request_id=2b7d99",
+      "evidence": "demo/logs/api.log:5"
+    },
+    {
+      "ts": "2026-12-14T03:12:20Z",
+      "event": "nginx returns 502 for GET /v1/orders from 10.0.4.51",
+      "evidence": "demo/logs/nginx.log:1"
+    },
+    {
+      "ts": "2026-12-14T03:12:22Z",
+      "event": "nginx upstream timed out (110) while reading response header from upstream",
+      "evidence": "demo/logs/nginx.log:2"
+    },
+    {
+      "ts": "2026-12-14T03:12:25Z",
+      "event": "API pool checkout timeout after 30s for request_id=c41e03",
+      "evidence": "demo/logs/api.log:6"
+    },
+    {
+      "ts": "2026-12-14T03:12:26Z",
+      "event": "nginx returns 502 for GET /v1/orders from 10.0.4.52",
+      "evidence": "demo/logs/nginx.log:3"
+    },
+    {
+      "ts": "2026-12-14T03:12:31Z",
+      "event": "nginx connect() failed (111: Connection refused) while connecting to upstream API",
+      "evidence": "demo/logs/nginx.log:4"
+    },
+    {
+      "ts": "2026-12-14T03:12:40Z",
+      "event": "Postgres terminates connection pid 8841 due to idle-in-transaction timeout, freeing a slot",
+      "evidence": "demo/logs/db.log:5"
+    },
+    {
+      "ts": "2026-12-14T03:12:58Z",
+      "event": "API retry budget exhausted for upstream=payments",
+      "evidence": "demo/logs/api.log:7"
+    },
+    {
+      "ts": "2026-12-14T03:13:02Z",
+      "event": "nginx returns 502 for GET /v1/orders from 10.0.4.53",
+      "evidence": "demo/logs/nginx.log:5"
+    },
+    {
+      "ts": "2026-12-14T03:13:15Z",
+      "event": "Postgres deadlock detected: process 9120 waits for ShareLock on transaction 4471",
+      "evidence": "demo/logs/db.log:6"
+    },
+    {
+      "ts": "2026-12-14T03:13:30Z",
+      "event": "API serves GET /v1/orders 200 in 41ms for request_id=d90aa1 (recovery begins)",
+      "evidence": "demo/logs/api.log:8"
+    },
+    {
+      "ts": "2026-12-14T03:13:44Z",
+      "event": "Postgres accepts a new connection from host=10.0.4.12 port=51234",
+      "evidence": "demo/logs/db.log:7"
+    },
+    {
+      "ts": "2026-12-14T03:13:55Z",
+      "event": "nginx returns 200 for GET /v1/orders from 10.0.4.51 (edge recovered)",
+      "evidence": "demo/logs/nginx.log:6"
+    }
+  ],
+  "suspects": [
+    {
+      "file": "demo/logs/db.log",
+      "line": 2,
+      "why": "Earliest hard failure in the corpus: Postgres has no free connection slots, making it the origin of the cascade rather than the API where symptoms surfaced."
+    },
+    {
+      "file": "demo/logs/db.log",
+      "line": 3,
+      "why": "Fork failure with Resource temporarily unavailable indicates an OS process/memory limit on the database host in addition to max_connections, narrowing the exhaustion to host-level resources."
+    },
+    {
+      "file": "demo/logs/db.log",
+      "line": 4,
+      "why": "Explicit server-side rejection of clients (too many clients already) confirms the database was refusing new sessions during the API timeouts."
+    },
+    {
+      "file": "demo/logs/db.log",
+      "line": 5,
+      "why": "A backend was killed for idle-in-transaction, direct evidence that long-held transactions were occupying connection slots."
+    },
+    {
+      "file": "demo/logs/api.log",
+      "line": 4,
+      "why": "Amplification point: the fixed 40-connection pool is 100% checked out with 118 waiters, converting DB connection scarcity into request-wide latency and failure."
+    },
+    {
+      "file": "demo/logs/api.log",
+      "line": 2,
+      "why": "The 30s checkout timeout logged at 03:12:06 places the start of the checkout wait around 03:11:36, showing pool exhaustion predates the first logged DB error."
+    },
+    {
+      "file": "demo/logs/nginx.log",
+      "line": 4,
+      "why": "Connection refused to the upstream API shows the API's accept path was also saturated, consistent with workers blocked on the exhausted pool."
+    }
+  ],
+  "confidence": "high",
+  "mode": "savant"
+}
