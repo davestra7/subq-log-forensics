@@ -57,6 +57,12 @@ def chrome(d, title):
     d.line([0, 44, W, 44], fill=(40, 44, 50))
 
 
+def read_time(text, floor=3.0, cap=9.0):
+    """How long a viewer needs to read a frame: ~15 chars/s, capped to keep
+    the whole clip inside X's 2:20 video limit."""
+    return min(cap, max(floor, len(text) / 15))
+
+
 def wrap_frame(title, lines):
     img, d = frame()
     chrome(d, title)
@@ -94,9 +100,23 @@ def main():
     d.text((36, 215), "whole incident corpus -> one 4M-token request -> cited root cause",
            font=F_BODY, fill=DIM)
     d.text((36, 260), os.path.basename(report_path), font=F_SMALL, fill=CYAN)
-    add(img, 2.5)
+    add(img, 3)
 
-    # 2: the request
+    # 2: the problem
+    add(wrap_frame("the problem", [
+        ("During an incident the logs are spread across many services:", FG, F_BODY),
+        ("app, database, proxy, orchestrator, each in its own file.", FG, F_BODY),
+        ("", FG, F_BODY),
+        ("The root cause usually lives in a DIFFERENT service from where", FG, F_BODY),
+        ("the symptoms surface (a full disk in postgres shows up as 502s", FG, F_BODY),
+        ("in nginx).", FG, F_BODY),
+        ("", FG, F_BODY),
+        ("A short-context model with retrieval sees one file at a time", DIM, F_BODY),
+        ("and guesses. This tool gives the model the WHOLE incident at once,", DIM, F_BODY),
+        ("so it can follow the chain across files.", DIM, F_BODY),
+    ]), 6)
+
+    # 3: the request
     add(wrap_frame("input", [
         ("$ python3 forensics.py corpus2 --out report.json", GREEN, F_BODY),
         ("", FG, F_BODY),
@@ -108,17 +128,18 @@ def main():
         ("", FG, F_BODY),
         ("the model must return STRICT JSON:", DIM, F_BODY),
         ("  root_cause, timeline[{ts,event,quote,evidence}], suspects, confidence", CYAN, F_BODY),
-    ]), 4)
+    ]), 5)
 
-    # 3: root cause
+    # 4: root cause
     conf = r.get("confidence", "?")
+    root = r.get("root_cause", "")
     add(wrap_frame("root cause", [
         (f"confidence: {conf}", YELLOW if conf != "high" else GREEN, F_BODY),
         ("", FG, F_BODY),
-        (r.get("root_cause", ""), FG, F_BODY),
-    ]), 5)
+        (root, FG, F_BODY),
+    ]), read_time(root) + 3)
 
-    # 4-..: timeline, up to 6 events
+    # 5-..: timeline, up to 6 events
     for i, ev in enumerate(r.get("timeline", [])[:6]):
         quoted = ev.get("quote") or ev.get("event", "")
         lines = [
@@ -134,20 +155,25 @@ def main():
                           GREEN, F_SMALL))
         else:
             lines.append((f"evidence: {ev.get('evidence', 'unresolved')}", RED, F_SMALL))
-        add(wrap_frame(f"timeline {i + 1}/{len(r.get('timeline', []))}", lines), 2.5)
+        text = " ".join(t for t, _, _ in lines)
+        add(wrap_frame(f"timeline {i + 1}/{len(r.get('timeline', []))}", lines), read_time(text))
 
-    # last: summary
+    # last: provenance + summary
     tl = r.get("timeline", [])
     ok = sum(1 for e in tl if e.get("evidence_verified"))
     add(wrap_frame("result", [
-        (f"{ok}/{len(tl)} timeline citations verified against the corpus", 
+        (f"{ok}/{len(tl)} timeline citations verified against the corpus",
          GREEN if ok == len(tl) else YELLOW, F_BODY),
         ("", FG, F_BODY),
         ("verify() re-locates each verbatim quote in the original files,", DIM, F_BODY),
         ("because the model's line numbers drift on huge inputs.", DIM, F_BODY),
         ("", FG, F_BODY),
+        ("bench provenance: synthetic incident, one planted root cause", CYAN, F_SMALL),
+        ("(disk exhaustion) buried mid-stream in 2M tokens of decoy noise,", CYAN, F_SMALL),
+        ("so the ground truth is known and the finding can be scored.", CYAN, F_SMALL),
+        ("", FG, F_BODY),
         ("check it:  python3 check_citations.py <report.json> <corpus-dir>", GREEN, F_BODY),
-    ]), 4)
+    ]), 7)
 
     # stitch: one entry per frame at 10 fps
     lst = os.path.join(tmp, "list.txt")
