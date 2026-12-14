@@ -1,6 +1,7 @@
 corpus/
 corpus2/
 corpus2-1m/
+corpus-var/
 __pycache__/
 *.pyc
 .venv/
