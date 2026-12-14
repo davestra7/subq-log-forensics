@@ -107,13 +107,129 @@ class TestExtractJson(unittest.TestCase):
             fx.extract_json("no json at all")
 
 
-class TestMock(unittest.TestCase):
-    def test_mock_finds_first_error(self):
+class TestFileIds(unittest.TestCase):
+    def test_same_basename_distinct_ids(self):
+        files = ["/x/hostA/app.log", "/x/hostB/app.log", "/x/hostA/db.log"]
+        ids = fx.file_ids(files)
+        self.assertEqual(len(set(ids.values())), 3)
+        self.assertEqual(ids["/x/hostA/app.log"], "hostA/app.log")
+
+    def test_index_keeps_both_collisions(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for host, text in [("hostA", "2026-12-14T00:00:01Z ERROR a pool timeout after 30s waiters=12"),
+                               ("hostB", "2026-12-14T00:00:02Z ERROR b disk full writing spool segment")]:
+                os.makedirs(os.path.join(d, host))
+                with open(os.path.join(d, host, "app.log"), "w") as fh:
+                    fh.write(text + "\n")
+            files = fx.collect([d])
+            idx = fx.index_lines(files)
+            self.assertEqual(sorted(idx), ["hostA/app.log", "hostB/app.log"])
+            self.assertEqual(fx.relocate("ERROR b disk full writing spool segment", "hostA/app.log", idx),
+                             ("hostB/app.log", 1))
+
+
+class TestRootCauseRemap(unittest.TestCase):
+    def test_drift_plus_one_and_eight_remapped(self):
+        idx = {"postgres-0133.log": [(211, "enospc: no space left on device"),
+                                     (212, "panic: could not write to log file")]}
+        remap = {("postgres-0133.log", "212"): ("postgres-0133.log", 211),
+                 ("postgres-0133.log", "220"): ("postgres-0133.log", 212)}
+        text = ("disk full at postgres-0133.log:212 then panic at postgres-0133.log:220")
+        out = fx.remap_root_cause(text, remap)
+        self.assertEqual(out, "disk full at postgres-0133.log:211 then panic at postgres-0133.log:212")
+
+    def test_unmappable_drops_line_but_keeps_file(self):
+        out = fx.remap_root_cause("cause in api.log:999 as shown", {})
+        self.assertEqual(out, "cause in api.log as shown")
+
+    def test_verify_remaps_root_cause(self):
+        idx = fx.index_lines(fx.collect([DEMO]))
+        quote = "2026-12-14T03:12:06Z ERROR api pool checkout timeout after 30s request_id=8f2a1c"
+        report = {"root_cause": f"pool exhausted ({quote.split()[2]}) see api.log:99",
+                  "timeline": [{"event": "x", "quote": quote, "evidence": "api.log:99"}],
+                  "suspects": []}
+        fx.verify(report, idx)
+        self.assertEqual(report["timeline"][0]["evidence"], "api.log:2")
+        self.assertEqual(report["root_cause"], "pool exhausted (api) see api.log:2")
+        self.assertEqual(report["root_cause_cited"], "pool exhausted (api) see api.log:99")
+
+
+class TestMockSchema(unittest.TestCase):
+    def test_mock_has_quote_and_verified(self):
         files = fx.collect([DEMO])
         r = fx.mock_analyze(files)
         self.assertEqual(r["mode"], "heuristic")
         self.assertIn("db.log:2", r["timeline"][0]["evidence"])
         self.assertTrue(r["timeline"])
+        for ev in r["timeline"]:
+            self.assertTrue(ev["quote"])
+            self.assertTrue(ev["evidence_verified"])
+            self.assertEqual(ev["evidence"], ev["evidence_cited"])
+        for s in r["suspects"]:
+            self.assertTrue(s["quote"])
+            self.assertTrue(s["evidence_verified"])
+
+
+class TestRedact(unittest.TestCase):
+    def test_secrets_and_email(self):
+        text = ('Authorization: Bearer abc123 token=deadbeef user=ivan@example.com '
+                'key sk-abcdefghijklmnop')
+        out = fx.redact(text)
+        for secret in ("abc123", "deadbeef", "ivan@example.com", "sk-abcdefghijklmnop"):
+            self.assertNotIn(secret, out)
+        self.assertIn("[REDACTED]", out)
+        self.assertIn("[EMAIL]", out)
+
+
+class TestCollect(unittest.TestCase):
+    def test_skips_binary(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "a.log"), "w").write("2026-12-14T00:00:00Z ERROR x\n")
+            open(os.path.join(d, "bin.log"), "wb").write(b"\x7fELF\x00\x00binary")
+            files = fx.collect([d])
+            self.assertEqual([os.path.basename(f) for f in files], ["a.log"])
+
+
+class TestMain(unittest.TestCase):
+    def run_main(self, argv):
+        import contextlib, io
+        old_argv, old_env = sys.argv, os.environ.copy()
+        sys.argv = ["forensics.py"] + argv
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                fx.main()
+            return 0, err.getvalue()
+        except SystemExit as e:
+            return e.code or 0, err.getvalue()
+        finally:
+            sys.argv = old_argv
+            os.environ.clear()
+            os.environ.update(old_env)
+
+    def test_oversize_corpus_rejected(self):
+        from unittest import mock
+        # shrink the guard instead of generating a 4M-token corpus
+        with mock.patch.object(fx, "MAX_TOKENS", 10):
+            code, err = self.run_main([DEMO, "--mock"])
+        self.assertNotEqual(code, 0)
+        self.assertIn("exceeds Savant's", str(code))  # sys.exit(msg) puts msg in the code
+
+    def test_dry_run_calls_nothing(self):
+        code, err = self.run_main([DEMO, "--dry-run"])
+        self.assertEqual(code, 0)
+        self.assertEqual(err, "")  # prints to stdout, no API/key needed
+
+    def test_mock_out_schema(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "r.json")
+            code, err = self.run_main([DEMO, "--mock", "--out", out])
+            self.assertEqual(code, 0)
+            r = json.load(open(out))
+            self.assertTrue(all("quote" in e and "evidence_verified" in e for e in r["timeline"]))
 
 
 if __name__ == "__main__":

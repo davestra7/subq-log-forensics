@@ -2,9 +2,10 @@
 """Render a demo clip (MP4) of a forensics run from a report JSON.
 
 No live terminal recording: frames are drawn with PIL and stitched with ffmpeg,
-so the demo is reproducible from committed artifacts.
+so the demo is reproducible from committed artifacts. Every number shown comes
+from the report, never typed by hand.
 
-    python3 render_demo.py bench/report-2m-scenario2-v2.json demo/demo.mp4
+    python3 render_demo.py bench/ff-2M-s2.json demo/demo.mp4
 """
 import json
 import os
@@ -25,13 +26,14 @@ YELLOW = (230, 190, 80)
 CYAN = (90, 190, 220)
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 MONO_B = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+REPO = "github.com/davestra7/subq-log-forensics"
 
 
 def font(size, bold=False):
     return ImageFont.truetype(MONO_B if bold else MONO, size)
 
 
-F_TITLE, F_BODY, F_SMALL = font(26, True), font(16), font(13)
+F_BODY, F_SMALL, F_HERO = font(16), font(13), font(34, True)
 
 
 def frame():
@@ -93,14 +95,22 @@ def main():
         img.save(p)
         frames.extend([p] * int(seconds * 10))  # 10 fps
 
-    # 1: title
+    tl = r.get("timeline", [])
+    ok = sum(1 for e in tl if e.get("evidence_verified"))
+    meta = r.get("meta", {})
+    files, tokens = meta.get("files"), meta.get("tokens")
+
+    # 1: the strongest result first, big
     img, d = frame()
-    chrome(d, "log-forensics  ·  one request")
-    d.text((36, 150), "log forensics on SubQ Savant", font=font(42, True), fill=FG)
-    d.text((36, 215), "whole incident corpus -> one 4M-token request -> cited root cause",
-           font=F_BODY, fill=DIM)
-    d.text((36, 260), os.path.basename(report_path), font=F_SMALL, fill=CYAN)
-    add(img, 3)
+    chrome(d, "log-forensics  ·  one request, no RAG")
+    d.text((36, 170), f"{tokens:,} tokens" if tokens else "whole incident", font=F_HERO, fill=FG)
+    d.text((36, 230), "-> full root-cause chain", font=F_HERO, fill=GREEN)
+    d.text((36, 290), f"-> {ok}/{len(tl)} citations verified", font=F_HERO,
+           fill=GREEN if ok == len(tl) else YELLOW)
+    d.text((36, 380), f"{files} log files, one SubQ Savant request" if files
+           else "one SubQ Savant request", font=F_BODY, fill=DIM)
+    d.text((36, 640), REPO, font=F_BODY, fill=CYAN)
+    add(img, 4)
 
     # 2: the problem
     add(wrap_frame("the problem", [
@@ -120,7 +130,8 @@ def main():
     add(wrap_frame("input", [
         ("$ python3 forensics.py corpus2 --out report.json", GREEN, F_BODY),
         ("", FG, F_BODY),
-        ("291 file(s), ~2,005,314 tokens", FG, F_BODY),
+        (f"{files} file(s), ~{tokens:,} tokens" if files and tokens
+         else "every log file of the incident", FG, F_BODY),
         ("one streaming request to subq-savant-1.4  ·  no chunking  ·  no RAG", DIM, F_BODY),
         ("", FG, F_BODY),
         ("corpus = every log line of the incident, unabridged,", DIM, F_BODY),
@@ -130,7 +141,7 @@ def main():
         ("  root_cause, timeline[{ts,event,quote,evidence}], suspects, confidence", CYAN, F_BODY),
     ]), 5)
 
-    # 4: root cause
+    # 4: root cause (its citations were remapped by verify())
     conf = r.get("confidence", "?")
     root = r.get("root_cause", "")
     add(wrap_frame("root cause", [
@@ -139,8 +150,8 @@ def main():
         (root, FG, F_BODY),
     ]), read_time(root) + 3)
 
-    # 5-..: timeline, up to 6 events
-    for i, ev in enumerate(r.get("timeline", [])[:6]):
+    # 5-..: timeline, first 6 of N, labelled honestly
+    for i, ev in enumerate(tl[:6]):
         quoted = ev.get("quote") or ev.get("event", "")
         lines = [
             (ev.get("ts", ""), CYAN, F_BODY),
@@ -154,26 +165,25 @@ def main():
             lines.append((f"evidence: {ev.get('evidence')}  (model cited {ev.get('evidence_cited')})",
                           GREEN, F_SMALL))
         else:
-            lines.append((f"evidence: {ev.get('evidence', 'unresolved')}", RED, F_SMALL))
+            lines.append((f"evidence: {ev.get('evidence', 'unresolved')}  (unverified)", RED, F_SMALL))
         text = " ".join(t for t, _, _ in lines)
-        add(wrap_frame(f"timeline {i + 1}/{len(r.get('timeline', []))}", lines), read_time(text))
+        add(wrap_frame(f"timeline {i + 1}/{len(tl)}  (showing first {min(6, len(tl))})", lines),
+            read_time(text))
 
-    # last: provenance + summary
-    tl = r.get("timeline", [])
-    ok = sum(1 for e in tl if e.get("evidence_verified"))
-    add(wrap_frame("result", [
-        (f"{ok}/{len(tl)} timeline citations verified against the corpus",
-         GREEN if ok == len(tl) else YELLOW, F_BODY),
-        ("", FG, F_BODY),
-        ("verify() re-locates each verbatim quote in the original files,", DIM, F_BODY),
-        ("because the model's line numbers drift on huge inputs.", DIM, F_BODY),
-        ("", FG, F_BODY),
-        ("bench provenance: synthetic incident, one planted root cause", CYAN, F_SMALL),
-        ("(disk exhaustion) buried mid-stream in 2M tokens of decoy noise,", CYAN, F_SMALL),
-        ("so the ground truth is known and the finding can be scored.", CYAN, F_SMALL),
-        ("", FG, F_BODY),
-        ("check it:  python3 check_citations.py <report.json> <corpus-dir>", GREEN, F_BODY),
-    ]), 7)
+    # last: provenance + summary + call to action
+    prov = [(f"{ok}/{len(tl)} timeline citations verified against the corpus",
+             GREEN if ok == len(tl) else YELLOW, F_BODY),
+            ("", FG, F_BODY),
+            ("verify() re-locates each verbatim quote in the original files,", DIM, F_BODY),
+            ("because the model's line numbers drift on huge inputs.", DIM, F_BODY),
+            ("", FG, F_BODY)]
+    if meta.get("corpus"):
+        prov += [(f"bench provenance: {meta['corpus']}", CYAN, F_SMALL),
+                 (meta.get("note", ""), CYAN, F_SMALL),
+                 ("", FG, F_BODY)]
+    prov += [(f"try it without a key:  python3 forensics.py demo/logs --mock", GREEN, F_BODY),
+             (REPO, CYAN, F_BODY)]
+    add(wrap_frame("result", prov), 8)
 
     # stitch: one entry per frame at 10 fps
     lst = os.path.join(tmp, "list.txt")

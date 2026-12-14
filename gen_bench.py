@@ -8,6 +8,7 @@ Filler noise is spread across many services so the signal is not near the top.
 """
 import os
 import random
+import re
 from datetime import datetime, timedelta
 
 OUT = os.path.join(os.path.dirname(__file__), os.environ.get("OUT_DIR", "corpus"))
@@ -110,25 +111,68 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     target_chars = TARGET_TOKENS * CHARS_PER_TOKEN
     written = 0
-    planned = planted_chain(START + timedelta(hours=2, minutes=41))
-    injected = False
     idx = 0
+    bodies = {}  # path -> list of lines
     while written < target_chars:
         svc = list(SERVICES)[idx % len(SERVICES)]
         idx += 1
         t0 = START + timedelta(minutes=(idx * 7) % 600)
         lines, _ = noise_chunk(svc, t0, 400)
-        # inject planted chain once, roughly 45% into the corpus
-        if not injected and written > target_chars * 0.45:
-            for psvc, pline in planned:
-                lines.insert(len(lines) // 2, pline)
-            injected = True
-        body = "\n".join(lines) + "\n"
         path = os.path.join(OUT, f"{svc}-{idx:04d}.log")
+        bodies[path] = lines
+        written += len("\n".join(lines)) + 1
+
+    # Inject the planted chain into the files of the matching service, one
+    # event per file where possible, in chronological position -- so the chain
+    # is genuinely spread across files instead of clustered in one chunk.
+    planned = planted_chain(START + timedelta(hours=2, minutes=41))
+    per_svc = {}
+    for psvc, pline in planned:
+        per_svc.setdefault(psvc, []).append(pline)
+    rr = {}
+    next_idx = idx
+    for svc, plines in per_svc.items():
+        candidates = sorted(p for p in bodies if os.path.basename(p).startswith(svc + "-"))
+        for pline in plines:
+            n = rr.get(svc, 0)
+            rr[svc] = n + 1
+            if candidates:
+                path = candidates[n % len(candidates)]
+            else:
+                # a service with no noise stream of its own (e.g. orders-ingest)
+                # gets its own file per event instead of piling into one chunk
+                next_idx += 1
+                path = os.path.join(OUT, f"{svc}-{next_idx:04d}.log")
+                bodies[path] = []
+            insert_chronological(bodies[path], pline)
+
+    for path, lines in bodies.items():
         with open(path, "w") as fh:
-            fh.write(body)
-        written += len(body)
-    print(f"wrote {idx} files, {written} chars (~{written // CHARS_PER_TOKEN} tokens), planted={injected}")
+            fh.write("\n".join(lines) + "\n")
+    print(f"wrote {len(bodies)} files, {written} chars (~{written // CHARS_PER_TOKEN} tokens), planted={bool(planned)}")
+
+
+def insert_chronological(lines, new_line):
+    """Insert new_line where its timestamp fits, so the chain is ordered."""
+    ts = parse_ts_simple(new_line)
+    if ts is None:
+        lines.append(new_line)
+        return
+    pos = len(lines)
+    for i, line in enumerate(lines):
+        other = parse_ts_simple(line)
+        if other is not None and other > ts:
+            pos = i
+            break
+    lines.insert(pos, new_line)
+
+
+TS_SIMPLE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})Z")
+
+
+def parse_ts_simple(line):
+    m = TS_SIMPLE.match(line)
+    return datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S") if m else None
 
 
 if __name__ == "__main__":

@@ -1,0 +1,138 @@
+{
+  "root_cause": "The payments-worker mTLS client certificate (CN=payments-worker) was near expiry at 2026-12-14T02:41:05Z and had expired by 02:42:06Z (payments-worker-0003.log:401, payments-worker-0010.log:401). TLS handshakes to the acquirer then failed (payments-worker-0017.log:401), charges timed out and retried (payments-worker-0024.log:1, payments-worker-0031.log:1), and the payments-worker circuit breaker opened (payments-worker-0038.log:1). With payments unavailable, api-gateway upstream payments connections failed with an expired x509 certificate (api-gateway-0001.log:401), pool checkout timed out (api-gateway-0008.log:401), and the retry budget was exhausted (api-gateway-0015.log:401); nginx surfaced the impact as a checkout 502 and upstream timeout (nginx-0006.log:401, nginx-0013.log:401).",
+  "timeline": [
+    {
+      "ts": "2026-12-14T02:41:05Z",
+      "event": "payments-worker warns that its mTLS client certificate expires in 60 seconds",
+      "quote": "2026-12-14T02:41:05Z WARN  payments-worker mTLS client cert CN=payments-worker expires in 60s serial=5f3a9c",
+      "evidence": "payments-worker-0003.log:401",
+      "evidence_cited": "payments-worker-0003.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:06Z",
+      "event": "TLS verification reports the certificate is expired",
+      "quote": "2026-12-14T02:42:06Z ERROR payments-worker tls: failed to verify certificate: x509: certificate has expired or is not yet valid: current time is after 2026-12-14T02:41:07Z",
+      "evidence": "payments-worker-0010.log:401",
+      "evidence_cited": "payments-worker-0010.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:08Z",
+      "event": "TLS handshake to the acquirer fails",
+      "quote": "2026-12-14T02:42:08Z ERROR payments-worker tls handshake failed peer=acquirer addr=10.0.7.21:443",
+      "evidence": "payments-worker-0017.log:401",
+      "evidence_cited": "payments-worker-0017.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:11Z",
+      "event": "Charge fails with handshake timeout on retry 1/5",
+      "quote": "2026-12-14T02:42:11Z ERROR payments-worker charge failed id=ch_8812 err=handshake timeout retry=1/5",
+      "evidence": "payments-worker-0024.log:1",
+      "evidence_cited": "payments-worker-0024.log:1",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:20Z",
+      "event": "Charge fails with handshake timeout on retry 2/5",
+      "quote": "2026-12-14T02:42:20Z ERROR payments-worker charge failed id=ch_8812 err=handshake timeout retry=2/5",
+      "evidence": "payments-worker-0031.log:1",
+      "evidence_cited": "payments-worker-0031.log:1",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:24Z",
+      "event": "api-gateway reports the payments upstream certificate expired",
+      "quote": "2026-12-14T02:42:24Z ERROR api-gateway upstream payments connect error: x509: certificate expired",
+      "evidence": "api-gateway-0001.log:401",
+      "evidence_cited": "api-gateway-0001.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:54Z",
+      "event": "api-gateway payments pool checkout times out with waiters queued",
+      "quote": "2026-12-14T02:42:54Z ERROR api-gateway pool checkout timeout after 30s upstream=payments waiters=214",
+      "evidence": "api-gateway-0008.log:401",
+      "evidence_cited": "api-gateway-0008.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:55Z",
+      "event": "nginx records a 502 for checkout",
+      "quote": "2026-12-14T02:42:55Z INFO  nginx 10.0.4.51 POST /v1/checkout 502 0.031",
+      "evidence": "nginx-0006.log:401",
+      "evidence_cited": "nginx-0006.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:42:57Z",
+      "event": "nginx reports an upstream timeout while reading response headers",
+      "quote": "2026-12-14T02:42:57Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream",
+      "evidence": "nginx-0013.log:401",
+      "evidence_cited": "nginx-0013.log:402",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:43:02Z",
+      "event": "payments-worker circuit breaker opens after failures exceed threshold",
+      "quote": "2026-12-14T02:43:02Z ERROR payments-worker circuit breaker OPEN state=open failures=12 threshold=10",
+      "evidence": "payments-worker-0038.log:1",
+      "evidence_cited": "payments-worker-0038.log:1",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2026-12-14T02:43:14Z",
+      "event": "api-gateway retry budget for payments is exhausted",
+      "quote": "2026-12-14T02:43:14Z WARN  api-gateway retry budget exhausted for upstream=payments",
+      "evidence": "api-gateway-0015.log:401",
+      "evidence_cited": "api-gateway-0015.log:402",
+      "evidence_verified": true
+    }
+  ],
+  "suspects": [
+    {
+      "file": "payments-worker-0010.log",
+      "line": 401,
+      "quote": "2026-12-14T02:42:06Z ERROR payments-worker tls: failed to verify certificate: x509: certificate has expired or is not yet valid: current time is after 2026-12-14T02:41:07Z",
+      "why": "Direct evidence of the expired certificate: TLS verification to the acquirer fails because the certificate is no longer valid.",
+      "line_cited": 402,
+      "evidence_verified": true
+    },
+    {
+      "file": "payments-worker-0003.log",
+      "line": 401,
+      "quote": "2026-12-14T02:41:05Z WARN  payments-worker mTLS client cert CN=payments-worker expires in 60s serial=5f3a9c",
+      "why": "Precursor event identifying the specific mTLS client certificate and its imminent expiry.",
+      "line_cited": 402,
+      "evidence_verified": true
+    },
+    {
+      "file": "payments-worker-0038.log",
+      "line": 1,
+      "quote": "2026-12-14T02:43:02Z ERROR payments-worker circuit breaker OPEN state=open failures=12 threshold=10",
+      "why": "Consequence of repeated TLS/charge failures; opening the circuit removes payments capacity and amplifies the outage.",
+      "line_cited": 1,
+      "evidence_verified": true
+    },
+    {
+      "file": "api-gateway-0008.log",
+      "line": 401,
+      "quote": "2026-12-14T02:42:54Z ERROR api-gateway pool checkout timeout after 30s upstream=payments waiters=214",
+      "why": "Downstream symptom showing payments connection pool exhaustion and queued waiters.",
+      "line_cited": 402,
+      "evidence_verified": true
+    },
+    {
+      "file": "nginx-0006.log",
+      "line": 401,
+      "quote": "2026-12-14T02:42:55Z INFO  nginx 10.0.4.51 POST /v1/checkout 502 0.031",
+      "why": "User-visible edge symptom: checkout returns 502 when the payments dependency is unavailable.",
+      "line_cited": 402,
+      "evidence_verified": true
+    }
+  ],
+  "confidence": "high",
+  "mode": "savant",
+  "root_cause_cited": "The payments-worker mTLS client certificate (CN=payments-worker) was near expiry at 2026-12-14T02:41:05Z and had expired by 02:42:06Z (payments-worker-0003.log:402, payments-worker-0010.log:402). TLS handshakes to the acquirer then failed (payments-worker-0017.log:402), charges timed out and retried (payments-worker-0024.log:1, payments-worker-0031.log:1), and the payments-worker circuit breaker opened (payments-worker-0038.log:1). With payments unavailable, api-gateway upstream payments connections failed with an expired x509 certificate (api-gateway-0001.log:402), pool checkout timed out (api-gateway-0008.log:402), and the retry budget was exhausted (api-gateway-0015.log:402); nginx surfaced the impact as a checkout 502 and upstream timeout (nginx-0006.log:402, nginx-0013.log:402)."
+}
