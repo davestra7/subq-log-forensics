@@ -62,6 +62,24 @@ Without quote re-anchoring the diagnosis was right but every line number at 2M
 was shifted by exactly +8; with it, all citations resolve. Verify with
 `check_citations.py <report.json> <corpus-dir>`.
 
+## Real-world logs (LogHub)
+
+`real/` holds 2k-line samples from LogHub (HDFS, Linux, Apache, Zookeeper, OpenSSH), each with a legacy timestamp format the packer now parses (`081109 203615`, syslog `Jun 14 15:16:01`, Apache `[Sun Dec 04 ... 2005]`, ISO with millis).
+
+| Dataset | Tokens | Time | Confidence | Citations |
+| --- | --- | --- | --- | --- |
+| HDFS | ~71k | 87s | low | 4/4 |
+| Linux | ~54k | 7m9s | low | 10/10 |
+| Apache | ~42k | 638s | medium | 11/11 |
+| Zookeeper | ~69k | 102s | medium | 5/5 |
+| OpenSSH | ~56k | 311s | medium | 6/6 |
+
+All 36 citations re-anchored, 0 unresolved. Behaviour worth noting:
+
+- Confidence tracks reality: HDFS/Linux are mixed logs with no single incident, and the model says so instead of inventing one. Apache (mod_jk worker never healthy), Zookeeper (quorum send path lost), OpenSSH (sustained credential guessing, one successful login `fztu`) get medium.
+- OpenSSH shows why re-anchoring matters: the model wrote `evidence_cited: OpenSSH_2k.log:0` for two events ("exact line ordinal not available in the unnumbered dump") while quoting the line correctly; the quote pass recovered `:956` and `:965`.
+- Latency is not a function of size: 42k tokens took 638s while 2M tokens took 150s. Do not size a timeout from the token count.
+
 ## Status
 
 - [x] corpus packing, 4M guard, mock mode, JSON extraction, demo incident

@@ -1,0 +1,129 @@
+{
+  "root_cause": "mod_jk worker children never reach a healthy state: every time the parent spawns a child (\"jk2_init() Found child N in scoreboard slot M\"), the child reports \"workerEnv.init() ok /etc/httpd/conf/workers2.properties\" and then immediately dies with \"mod_jk child workerEnv in error state 6/7/8/9/10\" (first occurrence real/Apache_2k.log:1-2, escalating to error state 10 by real/Apache_2k.log:357), so children are recycled continuously for more than a day. As the churn worsens the scoreboard loses children that were expected to be alive (\"jk2_init() Can't find child 1566 in scoreboard\", real/Apache_2k.log:785) and child initialization itself fails (\"mod_jk child init 1 -2\", real/Apache_2k.log:796), recurring at 20:47 (real/Apache_2k.log:1032), 07:57 (real/Apache_2k.log:1349) and 11:06 (real/Apache_2k.log:1541). The fault is in the jk worker/JVM-bridge layer, not in request serving: the interleaved \"Directory index forbidden by rule: /var/www/html/\" entries (e.g. real/Apache_2k.log:132) are ordinary client 403s and unrelated to the worker failures.",
+  "timeline": [
+    {
+      "ts": "2005-12-04T04:47:44",
+      "event": "First observed worker child failure: workerEnv init reports ok, then the child is put into error state 6",
+      "quote": "[Sun Dec 04 04:47:44 2005] [error] mod_jk child workerEnv in error state 6",
+      "evidence": "Apache_2k.log:2",
+      "evidence_cited": "real/Apache_2k.log:2",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-04T06:46:34",
+      "event": "Error state escalates to 10, the highest value seen, indicating cumulative worker failure rather than a single transient",
+      "quote": "[Sun Dec 04 06:46:34 2005] [error] mod_jk child workerEnv in error state 10",
+      "evidence": "Apache_2k.log:357",
+      "evidence_cited": "real/Apache_2k.log:357",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-04T17:43:08",
+      "event": "Scoreboard no longer contains a child the parent expects, i.e. the child died before being reaped",
+      "quote": "[Sun Dec 04 17:43:08 2005] [error] jk2_init() Can't find child 1566 in scoreboard",
+      "evidence": "Apache_2k.log:785",
+      "evidence_cited": "real/Apache_2k.log:785",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-04T17:43:12",
+      "event": "Child initialization itself fails with return code -2, the first hard init failure in the corpus",
+      "quote": "[Sun Dec 04 17:43:12 2005] [error] mod_jk child init 1 -2",
+      "evidence": "Apache_2k.log:796",
+      "evidence_cited": "real/Apache_2k.log:796",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-04T20:47:16",
+      "event": "Second scoreboard-loss episode: child 2082 vanished before init",
+      "quote": "[Sun Dec 04 20:47:16 2005] [error] jk2_init() Can't find child 2082 in scoreboard",
+      "evidence": "Apache_2k.log:1032",
+      "evidence_cited": "real/Apache_2k.log:1032",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-04T20:47:16",
+      "event": "Corresponding child init failure in the same episode",
+      "quote": "[Sun Dec 04 20:47:16 2005] [error] mod_jk child init 1 -2",
+      "evidence": "Apache_2k.log:1037",
+      "evidence_cited": "real/Apache_2k.log:1037",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-05T07:57:02",
+      "event": "Third scoreboard-loss episode: children 5053 and 5054 missing",
+      "quote": "[Mon Dec 05 07:57:02 2005] [error] jk2_init() Can't find child 5053 in scoreboard",
+      "evidence": "Apache_2k.log:1349",
+      "evidence_cited": "real/Apache_2k.log:1349",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-05T07:57:02",
+      "event": "Two child init failures back to back in the same episode",
+      "quote": "[Mon Dec 05 07:57:02 2005] [error] mod_jk child init 1 -2",
+      "evidence": "Apache_2k.log:1363",
+      "evidence_cited": "real/Apache_2k.log:1363",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-05T11:06:52",
+      "event": "Fourth scoreboard-loss episode: a run of missing children 5619-5622",
+      "quote": "[Mon Dec 05 11:06:52 2005] [error] jk2_init() Can't find child 5619 in scoreboard",
+      "evidence": "Apache_2k.log:1541",
+      "evidence_cited": "real/Apache_2k.log:1541",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-05T11:06:52",
+      "event": "Four consecutive child init failures, one per missing child",
+      "quote": "[Mon Dec 05 11:06:52 2005] [error] mod_jk child init 1 -2",
+      "evidence": "Apache_2k.log:1543",
+      "evidence_cited": "real/Apache_2k.log:1552",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-12-05T19:15:57",
+      "event": "Last line of the corpus: the same worker error state is still recurring, no recovery observed",
+      "quote": "[Mon Dec 05 19:15:57 2005] [error] mod_jk child workerEnv in error state 6",
+      "evidence": "Apache_2k.log:2000",
+      "evidence_cited": "real/Apache_2k.log:2000",
+      "evidence_verified": true
+    }
+  ],
+  "suspects": [
+    {
+      "file": "Apache_2k.log",
+      "line": 1,
+      "quote": "[Sun Dec 04 04:47:44 2005] [notice] workerEnv.init() ok /etc/httpd/conf/workers2.properties",
+      "why": "The workers2.properties file parses and loads successfully every time, so the failure is not a missing or syntactically invalid config at load time; the child dies after the environment is read, pointing at the worker/backend side of the jk bridge rather than the config file itself.",
+      "line_cited": 1,
+      "evidence_verified": true
+    },
+    {
+      "file": "Apache_2k.log",
+      "line": 2,
+      "quote": "[Sun Dec 04 04:47:44 2005] [error] mod_jk child workerEnv in error state 6",
+      "why": "The earliest symptom and the dominant one across all 2000 lines: children are placed in error state immediately after a successful workerEnv init, which is the signature of a worker that cannot establish a usable connection to its backend.",
+      "line_cited": 2,
+      "evidence_verified": true
+    },
+    {
+      "file": "Apache_2k.log",
+      "line": 785,
+      "quote": "[Sun Dec 04 17:43:08 2005] [error] jk2_init() Can't find child 1566 in scoreboard",
+      "why": "Shows children dying faster than the parent can track them, i.e. abrupt child termination rather than a graceful shutdown, which corroborates that the children are crashing during initialization.",
+      "line_cited": 785,
+      "evidence_verified": true
+    },
+    {
+      "file": "Apache_2k.log",
+      "line": 796,
+      "quote": "[Sun Dec 04 17:43:12 2005] [error] mod_jk child init 1 -2",
+      "why": "A hard child initialization failure with return code -2 is the most severe form of the same problem and recurs at 20:47, 07:57 and 11:06, confirming the condition is persistent and not a one-off spike.",
+      "line_cited": 796,
+      "evidence_verified": true
+    }
+  ],
+  "confidence": "medium",
+  "mode": "savant"
+}

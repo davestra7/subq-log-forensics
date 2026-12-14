@@ -1,0 +1,129 @@
+{
+  "root_cause": "Reviewing all 2000 lines, the only recurring system-level failure alert is logrotate exiting 1 after the daily su session to cyrus (real/Linux_2k.log:14, real/Linux_2k.log:16); no logrotate stderr or failing path is logged, so its underlying cause is not present in the corpus. Concurrently the host shows sustained SSH password guessing (real/Linux_2k.log:1), FTP connection floods and anonymous FTP logins (real/Linux_2k.log:1725, real/Linux_2k.log:1748), and FTP/xinetd connection resets (real/Linux_2k.log:1828). The log then ends with a host reboot at Jul 27 14:41:57 (real/Linux_2k.log:1908, real/Linux_2k.log:1911) with no preceding panic, OOM, shutdown, or filesystem error, so the reboot cannot be attributed to either the logrotate failure or the network abuse; the defensible diagnosis is an unexplained reboot plus unresolved logrotate failure and security exposure, not a proven single root cause.",
+  "timeline": [
+    {
+      "ts": "2005-06-14T15:16:01",
+      "event": "First logged SSH authentication failure, from 218.188.2.4",
+      "quote": "Jun 14 15:16:01 combo sshd(pam_unix)[19939]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4",
+      "evidence": "Linux_2k.log:1",
+      "evidence_cited": "real/Linux_2k.log:1",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-06-15T04:06:20",
+      "event": "Daily logrotate job exits 1 immediately after a cyrus su session",
+      "quote": "Jun 15 04:06:20 combo logrotate: ALERT exited abnormally with [1]",
+      "evidence": "Linux_2k.log:16",
+      "evidence_cited": "real/Linux_2k.log:16",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-06-30T20:53:04",
+      "event": "Kerberos/rlogin authentication from 163.27.187.39 fails with a replay-cache denial",
+      "quote": "Jun 30 20:53:04 combo klogind[19272]: Authentication failed from 163.27.187.39 (163.27.187.39): Permission denied in replay cache code",
+      "evidence": "Linux_2k.log:539",
+      "evidence_cited": "real/Linux_2k.log:539",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-06-30T22:16:32",
+      "event": "Burst of successful sshd sessions for user test",
+      "quote": "Jun 30 22:16:32 combo sshd(pam_unix)[19432]: session opened for user test by (uid=509)",
+      "evidence": "Linux_2k.log:585",
+      "evidence_cited": "real/Linux_2k.log:585",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-07-07T08:06:15",
+      "event": "Local root login on tty2",
+      "quote": "Jul  7 08:06:15 combo  -- root[2421]: ROOT LOGIN ON tty2",
+      "evidence": "Linux_2k.log:899",
+      "evidence_cited": "real/Linux_2k.log:899",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-07-24T02:38:22",
+      "event": "FTP connection burst from 84.102.20.2 begins",
+      "quote": "Jul 24 02:38:22 combo ftpd[16773]: connection from 84.102.20.2 () at Sun Jul 24 02:38:22 2005",
+      "evidence": "Linux_2k.log:1725",
+      "evidence_cited": "real/Linux_2k.log:1725",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-07-24T02:38:23",
+      "event": "Anonymous FTP login succeeds from 84.102.20.2",
+      "quote": "Jul 24 02:38:23 combo ftpd[16781]: ANONYMOUS FTP LOGIN FROM 84.102.20.2,  (anonymous)",
+      "evidence": "Linux_2k.log:1748",
+      "evidence_cited": "real/Linux_2k.log:1748",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-07-25T23:23:13",
+      "event": "xinetd reports a connection reset while accepting an FTP client",
+      "quote": "Jul 25 23:23:13 combo xinetd[26482]: warning: can't get client address: Connection reset by peer",
+      "evidence": "Linux_2k.log:1828",
+      "evidence_cited": "real/Linux_2k.log:1828",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-07-27T14:41:57",
+      "event": "syslogd restart is recorded",
+      "quote": "Jul 27 14:41:57 combo syslogd 1.4.1: restart.",
+      "evidence": "Linux_2k.log:1908",
+      "evidence_cited": "real/Linux_2k.log:1908",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2005-07-27T14:41:57",
+      "event": "Kernel boot banner follows, confirming a host reboot",
+      "quote": "Jul 27 14:41:57 combo kernel: Linux version 2.6.5-1.358 (bhcompile@bugs.build.redhat.com) (gcc version 3.3.3 20040412 (Red Hat Linux 3.3.3-7)) #1 Sat May 8 09:04:50 EDT 2004",
+      "evidence": "Linux_2k.log:1911",
+      "evidence_cited": "real/Linux_2k.log:1911",
+      "evidence_verified": true
+    }
+  ],
+  "suspects": [
+    {
+      "file": "Linux_2k.log",
+      "line": 16,
+      "quote": "Jun 15 04:06:20 combo logrotate: ALERT exited abnormally with [1]",
+      "why": "This is the only recurring explicit failure alert, appearing after the daily cyrus su session throughout the corpus; however, no logrotate stderr or failing file is recorded, so it is a chronic symptom rather than an established cause of the reboot.",
+      "line_cited": 16,
+      "evidence_verified": true
+    },
+    {
+      "file": "Linux_2k.log",
+      "line": 1748,
+      "quote": "Jul 24 02:38:23 combo ftpd[16781]: ANONYMOUS FTP LOGIN FROM 84.102.20.2,  (anonymous)",
+      "why": "Anonymous FTP access is enabled and was used after a burst of connections; this is a credible security exposure but does not explain the later reboot.",
+      "line_cited": 1748,
+      "evidence_verified": true
+    },
+    {
+      "file": "Linux_2k.log",
+      "line": 1828,
+      "quote": "Jul 25 23:23:13 combo xinetd[26482]: warning: can't get client address: Connection reset by peer",
+      "why": "FTP/xinetd connection resets appear two days before the reboot and indicate connection-level trouble, but there is no crash or resource-exhaustion message tying them to the reboot.",
+      "line_cited": 1828,
+      "evidence_verified": true
+    },
+    {
+      "file": "Linux_2k.log",
+      "line": 585,
+      "quote": "Jun 30 22:16:32 combo sshd(pam_unix)[19432]: session opened for user test by (uid=509)",
+      "why": "Successful logins to the shared test account occur in bursts; this could be legitimate automation or unauthorized use, but the corpus contains no command or privilege-escalation evidence.",
+      "line_cited": 585,
+      "evidence_verified": true
+    },
+    {
+      "file": "Linux_2k.log",
+      "line": 1911,
+      "quote": "Jul 27 14:41:57 combo kernel: Linux version 2.6.5-1.358 (bhcompile@bugs.build.redhat.com) (gcc version 3.3.3 20040412 (Red Hat Linux 3.3.3-7)) #1 Sat May 8 09:04:50 EDT 2004",
+      "why": "This is the reboot symptom itself; the corpus has no preceding panic, OOM, shutdown, or filesystem error that would attribute it to a cause.",
+      "line_cited": 1911,
+      "evidence_verified": true
+    }
+  ],
+  "confidence": "low",
+  "mode": "savant"
+}

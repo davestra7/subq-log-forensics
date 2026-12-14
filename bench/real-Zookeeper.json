@@ -1,0 +1,73 @@
+{
+  "root_cause": "The observable failure chain is loss of the quorum send path on peer 1: FastLeaderElection timed out waiting for a notification (line 1), the QuorumCnxManager listener accepted a peer connection (line 2), but the SendWorker for peer id 188978561024 left its thread and was interrupted waiting on the message queue (lines 3-4), and another SendWorker teardown occurred at 19:13:17 (line 5). This is a quorum-communication failure on the peer/election path; the corpus does not expose a lower-level exception identifying whether the underlying cause was network loss, peer restart, or thread interruption.",
+  "timeline": [
+    {
+      "ts": "2015-07-29T17:41:44.747",
+      "event": "FastLeaderElection on quorum peer 1 times out waiting for a notification",
+      "quote": "2015-07-29 17:41:44,747 - INFO  [QuorumPeer[myid=1]/0:0:0:0:0:0:0:0:2181:FastLeaderElection@774] - Notification time out: 3200",
+      "evidence": "Zookeeper_2k.log:1",
+      "evidence_cited": "real/Zookeeper_2k.log:1",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2015-07-29T19:04:12.394",
+      "event": "Quorum listener accepts a connection request from peer 10.10.34.11",
+      "quote": "2015-07-29 19:04:12,394 - INFO  [/10.10.34.11:3888:QuorumCnxManager$Listener@493] - Received connection request /10.10.34.11:45307",
+      "evidence": "Zookeeper_2k.log:2",
+      "evidence_cited": "real/Zookeeper_2k.log:2",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2015-07-29T19:04:29.071",
+      "event": "SendWorker for peer id 188978561024 exits",
+      "quote": "2015-07-29 19:04:29,071 - WARN  [SendWorker:188978561024:QuorumCnxManager$SendWorker@688] - Send worker leaving thread",
+      "evidence": "Zookeeper_2k.log:3",
+      "evidence_cited": "real/Zookeeper_2k.log:3",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2015-07-29T19:04:29.079",
+      "event": "SendWorker is interrupted while waiting on its message queue",
+      "quote": "2015-07-29 19:04:29,079 - WARN  [SendWorker:188978561024:QuorumCnxManager$SendWorker@679] - Interrupted while waiting for message on queue",
+      "evidence": "Zookeeper_2k.log:4",
+      "evidence_cited": "real/Zookeeper_2k.log:4",
+      "evidence_verified": true
+    },
+    {
+      "ts": "2015-07-29T19:13:17.524",
+      "event": "Another SendWorker teardown shows the quorum channel failure persists",
+      "quote": "2015-07-29 19:13:17,524 - WARN  [SendWorker:188978561024:QuorumCnxManager$SendWorker@688] - Send worker leaving thread",
+      "evidence": "Zookeeper_2k.log:5",
+      "evidence_cited": "real/Zookeeper_2k.log:5",
+      "evidence_verified": true
+    }
+  ],
+  "suspects": [
+    {
+      "file": "Zookeeper_2k.log",
+      "line": 1,
+      "quote": "2015-07-29 17:41:44,747 - INFO  [QuorumPeer[myid=1]/0:0:0:0:0:0:0:0:2181:FastLeaderElection@774] - Notification time out: 3200",
+      "why": "Leader-election notification timeout is the first evidence that quorum messages are not arriving.",
+      "line_cited": 1,
+      "evidence_verified": true
+    },
+    {
+      "file": "Zookeeper_2k.log",
+      "line": 3,
+      "quote": "2015-07-29 19:04:29,071 - WARN  [SendWorker:188978561024:QuorumCnxManager$SendWorker@688] - Send worker leaving thread",
+      "why": "The SendWorker leaving thread tears down the quorum send channel for peer id 188978561024.",
+      "line_cited": 3,
+      "evidence_verified": true
+    },
+    {
+      "file": "Zookeeper_2k.log",
+      "line": 4,
+      "quote": "2015-07-29 19:04:29,079 - WARN  [SendWorker:188978561024:QuorumCnxManager$SendWorker@679] - Interrupted while waiting for message on queue",
+      "why": "Interrupted queue wait shows the send path is not delivering messages to the peer.",
+      "line_cited": 4,
+      "evidence_verified": true
+    }
+  ],
+  "confidence": "medium",
+  "mode": "savant"
+}

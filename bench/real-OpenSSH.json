@@ -1,0 +1,81 @@
+{
+  "root_cause": "The host exposes OpenSSH to the internet with password authentication enabled, and it is under sustained, distributed credential guessing: the corpus opens with a reverse-DNS break-in warning (real/OpenSSH_2k.log:1), shows repeated password failures for invalid and valid accounts from many source addresses (real/OpenSSH_2k.log:6, real/OpenSSH_2k.log:28), and the per-connection retry cap is not effective ('PAM service(sshd) ignoring max retries; 6 > 3', real/OpenSSH_2k.log:33). Amid that noise a password authentication actually succeeded: 'Accepted password for fztu from 119.137.62.142 port 49116 ssh2' at 09:32:20, opening a session that was closed at 09:45:06 (real/OpenSSH_2k.log:0 - the provided dump is unnumbered, so no exact line ordinal can be given for these lines); the guessing is still running at the last line of the 2000-line corpus (real/OpenSSH_2k.log:2000). No post-authentication command, privilege escalation, or service failure appears anywhere in the corpus, so the failure chain is exposure plus sustained brute force, an ineffective PAM retry cap, and one successful password login - not a confirmed compromise.",
+  "timeline": [
+    {
+      "ts": "--12-10T06:55:46",
+      "event": "First hostile connection: reverse DNS for 173.234.31.186 does not match and sshd logs a possible break-in attempt.",
+      "quote": "Dec 10 06:55:46 LabSZ sshd[24200]: reverse mapping checking getaddrinfo for ns.marryaldkfaczcz.com [173.234.31.186] failed - POSSIBLE BREAK-IN ATTEMPT!",
+      "evidence": "OpenSSH_2k.log:1",
+      "evidence_cited": "real/OpenSSH_2k.log:1",
+      "evidence_verified": true
+    },
+    {
+      "ts": "--12-10T06:55:48",
+      "event": "Password guessing against a nonexistent account (webmaster) fails.",
+      "quote": "Dec 10 06:55:48 LabSZ sshd[24200]: Failed password for invalid user webmaster from 173.234.31.186 port 38926 ssh2",
+      "evidence": "OpenSSH_2k.log:6",
+      "evidence_cited": "real/OpenSSH_2k.log:6",
+      "evidence_verified": true
+    },
+    {
+      "ts": "--12-10T07:13:56",
+      "event": "After six root password failures from 5.36.59.76, PAM reports it is ignoring sshd's retry limit, so the per-connection attempt cap is not enforced.",
+      "quote": "Dec 10 07:13:56 LabSZ sshd[24227]: PAM service(sshd) ignoring max retries; 6 > 3",
+      "evidence": "OpenSSH_2k.log:33",
+      "evidence_cited": "real/OpenSSH_2k.log:33",
+      "evidence_verified": true
+    },
+    {
+      "ts": "--12-10T09:32:20",
+      "event": "Only successful authentication in the corpus: fztu logs in with a password from 119.137.62.142 (exact line ordinal not available in the unnumbered dump).",
+      "quote": "Dec 10 09:32:20 LabSZ sshd[24680]: Accepted password for fztu from 119.137.62.142 port 49116 ssh2",
+      "evidence": "OpenSSH_2k.log:956",
+      "evidence_cited": "real/OpenSSH_2k.log:0",
+      "evidence_verified": true
+    },
+    {
+      "ts": "--12-10T09:45:06",
+      "event": "The fztu session ends about 13 minutes after it started (exact line ordinal not available in the unnumbered dump).",
+      "quote": "Dec 10 09:45:06 LabSZ sshd[24680]: pam_unix(sshd:session): session closed for user fztu",
+      "evidence": "OpenSSH_2k.log:965",
+      "evidence_cited": "real/OpenSSH_2k.log:0",
+      "evidence_verified": true
+    },
+    {
+      "ts": "--12-10T11:04:45",
+      "event": "The corpus ends with the brute force still active: another failed password for a nonexistent user from 103.99.0.122.",
+      "quote": "Dec 10 11:04:45 LabSZ sshd[25539]: Failed password for invalid user user from 103.99.0.122 port 52683 ssh2",
+      "evidence": "OpenSSH_2k.log:2000",
+      "evidence_cited": "real/OpenSSH_2k.log:2000",
+      "evidence_verified": true
+    }
+  ],
+  "suspects": [
+    {
+      "file": "OpenSSH_2k.log",
+      "line": 956,
+      "quote": "Dec 10 09:32:20 LabSZ sshd[24680]: Accepted password for fztu from 119.137.62.142 port 49116 ssh2",
+      "why": "The only successful authentication in the whole corpus, a password login for fztu from 119.137.62.142 amid thousands of failed attempts. It could be a legitimate administrator or the one real compromise; the corpus cannot distinguish, and the unnumbered dump gives no exact line ordinal.",
+      "line_cited": 0,
+      "evidence_verified": true
+    },
+    {
+      "file": "OpenSSH_2k.log",
+      "line": 33,
+      "quote": "Dec 10 07:13:56 LabSZ sshd[24227]: PAM service(sshd) ignoring max retries; 6 > 3",
+      "why": "PAM is not enforcing the retry limit, so a single connection can keep guessing beyond MaxAuthTries; this is the only rate-limit control visible in the log and it is failing.",
+      "line_cited": 33,
+      "evidence_verified": true
+    },
+    {
+      "file": "OpenSSH_2k.log",
+      "line": 1,
+      "quote": "Dec 10 06:55:46 LabSZ sshd[24200]: reverse mapping checking getaddrinfo for ns.marryaldkfaczcz.com [173.234.31.186] failed - POSSIBLE BREAK-IN ATTEMPT!",
+      "why": "First hostile signal and the baseline explanation for most of the log volume: internet scanning and credential guessing against the exposed daemon, immediately followed by invalid-user and failed-password attempts from the same address.",
+      "line_cited": 1,
+      "evidence_verified": true
+    }
+  ],
+  "confidence": "medium",
+  "mode": "savant"
+}

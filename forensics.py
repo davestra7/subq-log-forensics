@@ -20,7 +20,13 @@ MAX_TOKENS = 4_000_000  # Savant window
 
 TS_RE = re.compile(
     r"(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?)"
+    # legacy formats used by real-world logs (LogHub etc.)
+    r"|(\d{6} \d{6})"                        # HHDFS: 081109 203615
+    r"|([A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2})"  # syslog: Jun 14 15:16:01
+    r"|(\[[A-Z][a-z]{2} [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2} \d{4}\])"  # apache: [Sun Dec 04 ... 2005]
 )
+LEGACY_FORMATS = ["%y%m%d %H%M%S", "%b %d %H:%M:%S", "[%a %b %d %H:%M:%S %Y]"]
+REF_YEAR = datetime.now().year
 LEVEL_RE = re.compile(r"\b(FATAL|ERROR|CRITICAL|PANIC|WARN(?:ING)?)\b", re.I)
 SUSPECT_RE = re.compile(
     r"timeout|refused|deadlock|exhaust|max_connections|OOM|panic|slots|reset by peer|502|503",
@@ -78,13 +84,23 @@ def parse_ts(line):
     m = TS_RE.search(line)
     if not m:
         return None
-    raw = m.group(1).replace(",", ".").replace(" ", "T")
-    if raw.endswith("Z"):
-        raw = raw[:-1] + "+00:00"
-    try:
-        return datetime.fromisoformat(raw).replace(tzinfo=None)
-    except ValueError:
-        return None
+    if m.group(1):
+        raw = m.group(1).replace(",", ".").replace(" ", "T")
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        try:
+            return datetime.fromisoformat(raw).replace(tzinfo=None)
+        except ValueError:
+            return None
+    for fmt in LEGACY_FORMATS:
+        for grp in m.groups()[1:]:
+            if grp:
+                try:
+                    dt = datetime.strptime(grp.strip(), fmt)
+                except ValueError:
+                    continue
+                # yearless formats: assume a reference year
+                return dt.replace(year=REF_YEAR) if dt.year == 1900 else dt
 
 
 def mock_analyze(files):
