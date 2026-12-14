@@ -1,0 +1,400 @@
+2026-12-14T01:59:01Z INFO  payments-worker queue depth 6471
+2026-12-14T01:59:03Z INFO  payments-worker queue depth 8020
+2026-12-14T01:59:06Z INFO  payments-worker idempotency key hit 5658
+2026-12-14T01:59:08Z INFO  payments-worker idempotency key hit 3282
+2026-12-14T01:59:10Z INFO  payments-worker queue depth 1179
+2026-12-14T01:59:11Z DEBUG payments-worker idempotency key hit 1814
+2026-12-14T01:59:12Z INFO  payments-worker charge succeeded id=ch_8304 amount=5965.46
+2026-12-14T01:59:13Z DEBUG payments-worker idempotency key hit 7591
+2026-12-14T01:59:14Z DEBUG payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T01:59:15Z INFO  payments-worker charge succeeded id=ch_1379 amount=2499.56
+2026-12-14T01:59:17Z DEBUG payments-worker queue depth 8291
+2026-12-14T01:59:18Z INFO  payments-worker idempotency key hit 9239
+2026-12-14T01:59:20Z INFO  payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T01:59:20Z DEBUG payments-worker idempotency key hit 4850
+2026-12-14T01:59:22Z DEBUG payments-worker idempotency key hit 4891
+2026-12-14T01:59:25Z DEBUG payments-worker queue depth 1850
+2026-12-14T01:59:26Z DEBUG payments-worker charge succeeded id=ch_7318 amount=6728.68
+2026-12-14T01:59:26Z INFO  payments-worker queue depth 8778
+2026-12-14T01:59:28Z DEBUG payments-worker charge succeeded id=ch_4106 amount=8176.95
+2026-12-14T01:59:30Z INFO  payments-worker charge succeeded id=ch_5462 amount=2948.27
+2026-12-14T01:59:32Z DEBUG payments-worker charge succeeded id=ch_9797 amount=407.56
+2026-12-14T01:59:33Z INFO  payments-worker charge succeeded id=ch_6319 amount=2873.19
+2026-12-14T01:59:34Z DEBUG payments-worker idempotency key hit 9724
+2026-12-14T01:59:35Z INFO  payments-worker idempotency key hit 4140
+2026-12-14T01:59:37Z DEBUG payments-worker idempotency key hit 8272
+2026-12-14T01:59:39Z INFO  payments-worker queue depth 5460
+2026-12-14T01:59:40Z DEBUG payments-worker charge succeeded id=ch_3501 amount=1066.15
+2026-12-14T01:59:43Z DEBUG payments-worker queue depth 4762
+2026-12-14T01:59:43Z DEBUG payments-worker idempotency key hit 2230
+2026-12-14T01:59:43Z DEBUG payments-worker idempotency key hit 3325
+2026-12-14T01:59:45Z DEBUG payments-worker queue depth 1678
+2026-12-14T01:59:47Z INFO  payments-worker idempotency key hit 7833
+2026-12-14T01:59:47Z INFO  payments-worker queue depth 4184
+2026-12-14T01:59:49Z INFO  payments-worker idempotency key hit 1893
+2026-12-14T01:59:50Z INFO  payments-worker charge succeeded id=ch_4106 amount=4374.75
+2026-12-14T01:59:53Z DEBUG payments-worker charge succeeded id=ch_3173 amount=4657.78
+2026-12-14T01:59:54Z INFO  payments-worker charge succeeded id=ch_5022 amount=6163.25
+2026-12-14T01:59:57Z DEBUG payments-worker idempotency key hit 7107
+2026-12-14T01:59:58Z DEBUG payments-worker idempotency key hit 2589
+2026-12-14T01:59:58Z INFO  payments-worker idempotency key hit 9702
+2026-12-14T02:00:00Z INFO  payments-worker queue depth 8785
+2026-12-14T02:00:02Z INFO  payments-worker queue depth 424
+2026-12-14T02:00:02Z INFO  payments-worker queue depth 6453
+2026-12-14T02:00:05Z DEBUG payments-worker idempotency key hit 2611
+2026-12-14T02:00:06Z DEBUG payments-worker charge succeeded id=ch_4501 amount=4781.18
+2026-12-14T02:00:08Z INFO  payments-worker queue depth 5787
+2026-12-14T02:00:09Z DEBUG payments-worker idempotency key hit 5620
+2026-12-14T02:00:10Z INFO  payments-worker charge succeeded id=ch_9549 amount=1344.57
+2026-12-14T02:00:12Z DEBUG payments-worker queue depth 1040
+2026-12-14T02:00:13Z INFO  payments-worker charge succeeded id=ch_1518 amount=5392.69
+2026-12-14T02:00:14Z DEBUG payments-worker charge succeeded id=ch_5474 amount=6829.74
+2026-12-14T02:00:16Z INFO  payments-worker queue depth 201
+2026-12-14T02:00:16Z DEBUG payments-worker idempotency key hit 7192
+2026-12-14T02:00:19Z INFO  payments-worker queue depth 7618
+2026-12-14T02:00:21Z DEBUG payments-worker charge succeeded id=ch_2406 amount=9966.83
+2026-12-14T02:00:22Z INFO  payments-worker idempotency key hit 3629
+2026-12-14T02:00:23Z DEBUG payments-worker queue depth 5453
+2026-12-14T02:00:25Z INFO  payments-worker idempotency key hit 1629
+2026-12-14T02:00:25Z DEBUG payments-worker charge succeeded id=ch_2188 amount=8776.72
+2026-12-14T02:00:27Z INFO  payments-worker queue depth 1763
+2026-12-14T02:00:29Z INFO  payments-worker queue depth 8530
+2026-12-14T02:00:31Z INFO  payments-worker idempotency key hit 4656
+2026-12-14T02:00:31Z DEBUG payments-worker queue depth 2984
+2026-12-14T02:00:33Z INFO  payments-worker idempotency key hit 9059
+2026-12-14T02:00:35Z DEBUG payments-worker queue depth 2398
+2026-12-14T02:00:37Z INFO  payments-worker queue depth 4510
+2026-12-14T02:00:39Z INFO  payments-worker charge succeeded id=ch_8437 amount=9273.68
+2026-12-14T02:00:40Z INFO  payments-worker queue depth 6534
+2026-12-14T02:00:43Z DEBUG payments-worker queue depth 6641
+2026-12-14T02:00:45Z INFO  payments-worker WARN  retry 788 upstream=acquirer
+2026-12-14T02:00:47Z INFO  payments-worker idempotency key hit 1550
+2026-12-14T02:00:49Z DEBUG payments-worker queue depth 4637
+2026-12-14T02:00:51Z INFO  payments-worker charge succeeded id=ch_6302 amount=5046.34
+2026-12-14T02:00:53Z INFO  payments-worker queue depth 3032
+2026-12-14T02:00:54Z DEBUG payments-worker charge succeeded id=ch_5246 amount=312.29
+2026-12-14T02:00:55Z INFO  payments-worker idempotency key hit 3830
+2026-12-14T02:00:57Z INFO  payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T02:00:58Z DEBUG payments-worker charge succeeded id=ch_7252 amount=433.45
+2026-12-14T02:00:58Z DEBUG payments-worker queue depth 7331
+2026-12-14T02:00:59Z INFO  payments-worker charge succeeded id=ch_3557 amount=3975.73
+2026-12-14T02:01:00Z DEBUG payments-worker charge succeeded id=ch_5614 amount=4440.89
+2026-12-14T02:01:02Z DEBUG payments-worker charge succeeded id=ch_6842 amount=3061.26
+2026-12-14T02:01:05Z INFO  payments-worker idempotency key hit 2651
+2026-12-14T02:01:05Z DEBUG payments-worker idempotency key hit 7600
+2026-12-14T02:01:07Z INFO  payments-worker charge succeeded id=ch_1864 amount=8204.88
+2026-12-14T02:01:10Z INFO  payments-worker idempotency key hit 9115
+2026-12-14T02:01:13Z INFO  payments-worker queue depth 8730
+2026-12-14T02:01:14Z INFO  payments-worker idempotency key hit 5573
+2026-12-14T02:01:17Z INFO  payments-worker idempotency key hit 8512
+2026-12-14T02:01:19Z DEBUG payments-worker queue depth 9054
+2026-12-14T02:01:20Z INFO  payments-worker charge succeeded id=ch_6237 amount=8493.18
+2026-12-14T02:01:23Z INFO  payments-worker queue depth 1259
+2026-12-14T02:01:23Z INFO  payments-worker queue depth 4373
+2026-12-14T02:01:25Z INFO  payments-worker idempotency key hit 2748
+2026-12-14T02:01:28Z INFO  payments-worker charge succeeded id=ch_5361 amount=45.81
+2026-12-14T02:01:30Z INFO  payments-worker charge succeeded id=ch_5470 amount=8342.26
+2026-12-14T02:01:32Z INFO  payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T02:01:34Z INFO  payments-worker idempotency key hit 4549
+2026-12-14T02:01:36Z INFO  payments-worker queue depth 1379
+2026-12-14T02:01:37Z INFO  payments-worker queue depth 7841
+2026-12-14T02:01:39Z INFO  payments-worker queue depth 2655
+2026-12-14T02:01:42Z DEBUG payments-worker charge succeeded id=ch_9646 amount=6710.32
+2026-12-14T02:01:42Z INFO  payments-worker idempotency key hit 4759
+2026-12-14T02:01:44Z DEBUG payments-worker charge succeeded id=ch_7928 amount=9011.23
+2026-12-14T02:01:46Z DEBUG payments-worker idempotency key hit 4276
+2026-12-14T02:01:47Z DEBUG payments-worker charge succeeded id=ch_6076 amount=3487.60
+2026-12-14T02:01:49Z INFO  payments-worker idempotency key hit 1726
+2026-12-14T02:01:50Z DEBUG payments-worker charge succeeded id=ch_3910 amount=553.33
+2026-12-14T02:01:52Z DEBUG payments-worker queue depth 5582
+2026-12-14T02:01:53Z DEBUG payments-worker idempotency key hit 6594
+2026-12-14T02:01:54Z DEBUG payments-worker idempotency key hit 4784
+2026-12-14T02:01:55Z INFO  payments-worker charge succeeded id=ch_6096 amount=7596.83
+2026-12-14T02:01:57Z INFO  payments-worker idempotency key hit 1277
+2026-12-14T02:01:58Z INFO  payments-worker queue depth 9377
+2026-12-14T02:02:00Z INFO  payments-worker charge succeeded id=ch_5324 amount=3036.18
+2026-12-14T02:02:01Z INFO  payments-worker idempotency key hit 3452
+2026-12-14T02:02:02Z DEBUG payments-worker queue depth 5467
+2026-12-14T02:02:04Z DEBUG payments-worker queue depth 36
+2026-12-14T02:02:05Z DEBUG payments-worker queue depth 4834
+2026-12-14T02:02:06Z DEBUG payments-worker charge succeeded id=ch_9214 amount=595.82
+2026-12-14T02:02:08Z DEBUG payments-worker charge succeeded id=ch_4683 amount=9558.76
+2026-12-14T02:02:10Z INFO  payments-worker idempotency key hit 1021
+2026-12-14T02:02:13Z INFO  payments-worker idempotency key hit 9955
+2026-12-14T02:02:13Z INFO  payments-worker idempotency key hit 9631
+2026-12-14T02:02:16Z DEBUG payments-worker charge succeeded id=ch_4570 amount=1339.77
+2026-12-14T02:02:18Z INFO  payments-worker queue depth 6268
+2026-12-14T02:02:18Z DEBUG payments-worker idempotency key hit 5377
+2026-12-14T02:02:21Z INFO  payments-worker charge succeeded id=ch_6094 amount=7351.87
+2026-12-14T02:02:23Z INFO  payments-worker charge succeeded id=ch_1814 amount=6773.83
+2026-12-14T02:02:25Z INFO  payments-worker idempotency key hit 2171
+2026-12-14T02:02:27Z INFO  payments-worker queue depth 270
+2026-12-14T02:02:28Z INFO  payments-worker idempotency key hit 8739
+2026-12-14T02:02:31Z INFO  payments-worker queue depth 2877
+2026-12-14T02:02:33Z INFO  payments-worker idempotency key hit 1184
+2026-12-14T02:02:35Z INFO  payments-worker queue depth 2463
+2026-12-14T02:02:36Z INFO  payments-worker queue depth 7605
+2026-12-14T02:02:37Z INFO  payments-worker idempotency key hit 9534
+2026-12-14T02:02:39Z DEBUG payments-worker charge succeeded id=ch_4131 amount=4820.74
+2026-12-14T02:02:40Z DEBUG payments-worker idempotency key hit 4964
+2026-12-14T02:02:41Z INFO  payments-worker idempotency key hit 6012
+2026-12-14T02:02:42Z DEBUG payments-worker queue depth 4248
+2026-12-14T02:02:44Z DEBUG payments-worker idempotency key hit 9413
+2026-12-14T02:02:45Z DEBUG payments-worker queue depth 5035
+2026-12-14T02:02:47Z DEBUG payments-worker idempotency key hit 5366
+2026-12-14T02:02:47Z DEBUG payments-worker charge succeeded id=ch_5421 amount=2662.76
+2026-12-14T02:02:50Z INFO  payments-worker charge succeeded id=ch_4294 amount=8743.51
+2026-12-14T02:02:52Z INFO  payments-worker idempotency key hit 2331
+2026-12-14T02:02:53Z DEBUG payments-worker queue depth 3940
+2026-12-14T02:02:55Z INFO  payments-worker idempotency key hit 7018
+2026-12-14T02:02:57Z INFO  payments-worker queue depth 9566
+2026-12-14T02:02:59Z INFO  payments-worker charge succeeded id=ch_1704 amount=7336.62
+2026-12-14T02:02:59Z INFO  payments-worker charge succeeded id=ch_9170 amount=5313.70
+2026-12-14T02:03:01Z INFO  payments-worker queue depth 1746
+2026-12-14T02:03:04Z DEBUG payments-worker charge succeeded id=ch_3056 amount=825.56
+2026-12-14T02:03:05Z DEBUG payments-worker idempotency key hit 5699
+2026-12-14T02:03:07Z DEBUG payments-worker charge succeeded id=ch_6320 amount=6936.29
+2026-12-14T02:03:09Z DEBUG payments-worker idempotency key hit 7714
+2026-12-14T02:03:11Z INFO  payments-worker queue depth 9942
+2026-12-14T02:03:12Z DEBUG payments-worker queue depth 340
+2026-12-14T02:03:13Z INFO  payments-worker idempotency key hit 7159
+2026-12-14T02:03:16Z DEBUG payments-worker charge succeeded id=ch_4286 amount=5361.33
+2026-12-14T02:03:17Z DEBUG payments-worker idempotency key hit 6514
+2026-12-14T02:03:17Z INFO  payments-worker idempotency key hit 9014
+2026-12-14T02:03:19Z INFO  payments-worker charge succeeded id=ch_4218 amount=8746.23
+2026-12-14T02:03:21Z INFO  payments-worker queue depth 1533
+2026-12-14T02:03:22Z INFO  payments-worker charge succeeded id=ch_8853 amount=9495.97
+2026-12-14T02:03:23Z INFO  payments-worker idempotency key hit 1392
+2026-12-14T02:03:24Z DEBUG payments-worker idempotency key hit 4711
+2026-12-14T02:03:25Z INFO  payments-worker charge succeeded id=ch_9399 amount=7141.77
+2026-12-14T02:03:26Z INFO  payments-worker idempotency key hit 6976
+2026-12-14T02:03:29Z INFO  payments-worker queue depth 2233
+2026-12-14T02:03:32Z INFO  payments-worker queue depth 7524
+2026-12-14T02:03:32Z INFO  payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T02:03:34Z INFO  payments-worker queue depth 7389
+2026-12-14T02:03:34Z INFO  payments-worker charge succeeded id=ch_7065 amount=2677.31
+2026-12-14T02:03:35Z DEBUG payments-worker idempotency key hit 5518
+2026-12-14T02:03:37Z INFO  payments-worker charge succeeded id=ch_9490 amount=3576.40
+2026-12-14T02:03:38Z INFO  payments-worker idempotency key hit 5047
+2026-12-14T02:03:41Z DEBUG payments-worker charge succeeded id=ch_1393 amount=2943.68
+2026-12-14T02:03:42Z DEBUG payments-worker idempotency key hit 9432
+2026-12-14T02:03:44Z INFO  payments-worker charge succeeded id=ch_5773 amount=1691.19
+2026-12-14T02:03:47Z INFO  payments-worker charge succeeded id=ch_4340 amount=3427.96
+2026-12-14T02:03:47Z INFO  payments-worker idempotency key hit 3879
+2026-12-14T02:03:50Z INFO  payments-worker charge succeeded id=ch_8759 amount=2576.99
+2026-12-14T02:03:52Z INFO  payments-worker idempotency key hit 7818
+2026-12-14T02:03:52Z INFO  payments-worker idempotency key hit 9652
+2026-12-14T02:03:55Z DEBUG payments-worker idempotency key hit 7032
+2026-12-14T02:03:55Z INFO  payments-worker idempotency key hit 1169
+2026-12-14T02:03:55Z INFO  payments-worker queue depth 3590
+2026-12-14T02:03:58Z DEBUG payments-worker idempotency key hit 3999
+2026-12-14T02:03:59Z INFO  payments-worker queue depth 4615
+2026-12-14T02:04:00Z INFO  payments-worker charge succeeded id=ch_5887 amount=5032.66
+2026-12-14T02:04:02Z DEBUG payments-worker charge succeeded id=ch_3975 amount=3089.74
+2026-12-14T02:04:05Z DEBUG payments-worker WARN  retry 268 upstream=acquirer
+2026-12-14T02:04:06Z INFO  payments-worker idempotency key hit 7512
+2026-12-14T02:04:08Z DEBUG payments-worker charge succeeded id=ch_4834 amount=9543.18
+2026-12-14T02:04:10Z INFO  payments-worker charge succeeded id=ch_3161 amount=9927.83
+2026-12-14T02:04:11Z DEBUG payments-worker queue depth 8941
+2026-12-14T02:04:12Z DEBUG payments-worker queue depth 9078
+2026-12-14T02:04:12Z INFO  payments-worker queue depth 3341
+2026-12-14T02:04:14Z INFO  payments-worker queue depth 7048
+2026-12-14T02:04:16Z INFO  payments-worker WARN  retry 850 upstream=acquirer
+2026-12-14T02:04:19Z DEBUG payments-worker queue depth 7326
+2026-12-14T02:04:20Z DEBUG payments-worker queue depth 2092
+2026-12-14T02:04:23Z DEBUG payments-worker queue depth 8234
+2026-12-14T02:04:23Z DEBUG payments-worker queue depth 7823
+2026-12-14T02:04:24Z DEBUG payments-worker queue depth 1017
+2026-12-14T02:04:27Z INFO  payments-worker charge succeeded id=ch_4966 amount=7460.68
+2026-12-14T02:04:29Z INFO  payments-worker charge succeeded id=ch_7985 amount=8466.21
+2026-12-14T02:04:32Z DEBUG payments-worker queue depth 4557
+2026-12-14T02:04:33Z INFO  payments-worker idempotency key hit 8352
+2026-12-14T02:04:33Z DEBUG payments-worker WARN  retry 914 upstream=acquirer
+2026-12-14T02:04:36Z INFO  payments-worker charge succeeded id=ch_1055 amount=7963.64
+2026-12-14T02:04:38Z DEBUG payments-worker charge succeeded id=ch_5150 amount=7305.34
+2026-12-14T02:04:39Z DEBUG payments-worker charge succeeded id=ch_3089 amount=1038.69
+2026-12-14T02:04:40Z DEBUG payments-worker charge succeeded id=ch_2794 amount=4430.35
+2026-12-14T02:04:43Z INFO  payments-worker idempotency key hit 6805
+2026-12-14T02:04:46Z INFO  payments-worker idempotency key hit 6530
+2026-12-14T02:04:47Z INFO  payments-worker queue depth 8027
+2026-12-14T02:04:48Z INFO  payments-worker charge succeeded id=ch_1637 amount=7858.74
+2026-12-14T02:04:50Z DEBUG payments-worker idempotency key hit 8286
+2026-12-14T02:04:52Z DEBUG payments-worker charge succeeded id=ch_6007 amount=5568.31
+2026-12-14T02:04:52Z INFO  payments-worker idempotency key hit 9161
+2026-12-14T02:04:52Z INFO  payments-worker idempotency key hit 6706
+2026-12-14T02:04:53Z INFO  payments-worker idempotency key hit 8947
+2026-12-14T02:04:56Z INFO  payments-worker idempotency key hit 3022
+2026-12-14T02:04:58Z DEBUG payments-worker idempotency key hit 2747
+2026-12-14T02:04:58Z DEBUG payments-worker queue depth 6547
+2026-12-14T02:04:59Z INFO  payments-worker charge succeeded id=ch_6148 amount=2365.72
+2026-12-14T02:05:01Z DEBUG payments-worker queue depth 6494
+2026-12-14T02:05:03Z INFO  payments-worker charge succeeded id=ch_5614 amount=8848.36
+2026-12-14T02:05:04Z DEBUG payments-worker queue depth 6880
+2026-12-14T02:05:06Z INFO  payments-worker idempotency key hit 7603
+2026-12-14T02:05:07Z DEBUG payments-worker charge succeeded id=ch_1071 amount=9026.68
+2026-12-14T02:05:08Z DEBUG payments-worker queue depth 1476
+2026-12-14T02:05:09Z DEBUG payments-worker charge succeeded id=ch_6668 amount=5251.84
+2026-12-14T02:05:12Z INFO  payments-worker idempotency key hit 7881
+2026-12-14T02:05:14Z INFO  payments-worker charge succeeded id=ch_4370 amount=5157.78
+2026-12-14T02:05:15Z INFO  payments-worker charge succeeded id=ch_1621 amount=5656.30
+2026-12-14T02:05:16Z DEBUG payments-worker charge succeeded id=ch_9329 amount=2602.53
+2026-12-14T02:05:16Z DEBUG payments-worker queue depth 3037
+2026-12-14T02:05:18Z INFO  payments-worker charge succeeded id=ch_9280 amount=7857.49
+2026-12-14T02:05:21Z INFO  payments-worker queue depth 3857
+2026-12-14T02:05:21Z DEBUG payments-worker charge succeeded id=ch_3778 amount=425.96
+2026-12-14T02:05:24Z DEBUG payments-worker queue depth 872
+2026-12-14T02:05:24Z INFO  payments-worker queue depth 5087
+2026-12-14T02:05:26Z INFO  payments-worker queue depth 9499
+2026-12-14T02:05:27Z INFO  payments-worker idempotency key hit 1635
+2026-12-14T02:05:29Z DEBUG payments-worker idempotency key hit 3103
+2026-12-14T02:05:31Z INFO  payments-worker charge succeeded id=ch_3431 amount=4025.65
+2026-12-14T02:05:33Z DEBUG payments-worker charge succeeded id=ch_4922 amount=617.11
+2026-12-14T02:05:34Z INFO  payments-worker charge succeeded id=ch_9781 amount=8202.48
+2026-12-14T02:05:35Z INFO  payments-worker queue depth 3108
+2026-12-14T02:05:37Z DEBUG payments-worker charge succeeded id=ch_2998 amount=6445.60
+2026-12-14T02:05:38Z INFO  payments-worker idempotency key hit 4011
+2026-12-14T02:05:40Z DEBUG payments-worker charge succeeded id=ch_8220 amount=2429.41
+2026-12-14T02:05:41Z DEBUG payments-worker charge succeeded id=ch_7138 amount=2824.14
+2026-12-14T02:05:44Z DEBUG payments-worker idempotency key hit 5083
+2026-12-14T02:05:46Z DEBUG payments-worker idempotency key hit 4970
+2026-12-14T02:05:47Z INFO  payments-worker queue depth 3199
+2026-12-14T02:05:48Z DEBUG payments-worker charge succeeded id=ch_9148 amount=129.19
+2026-12-14T02:05:48Z INFO  payments-worker idempotency key hit 7952
+2026-12-14T02:05:49Z INFO  payments-worker charge succeeded id=ch_5855 amount=9923.42
+2026-12-14T02:05:51Z DEBUG payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T02:05:52Z INFO  payments-worker idempotency key hit 5904
+2026-12-14T02:05:54Z DEBUG payments-worker idempotency key hit 4319
+2026-12-14T02:05:56Z DEBUG payments-worker idempotency key hit 9514
+2026-12-14T02:05:59Z INFO  payments-worker queue depth 9164
+2026-12-14T02:06:01Z INFO  payments-worker charge succeeded id=ch_8422 amount=71.79
+2026-12-14T02:06:01Z INFO  payments-worker charge succeeded id=ch_9125 amount=3321.61
+2026-12-14T02:06:04Z DEBUG payments-worker queue depth 9908
+2026-12-14T02:06:04Z INFO  payments-worker queue depth 6411
+2026-12-14T02:06:07Z INFO  payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T02:06:08Z DEBUG payments-worker queue depth 7183
+2026-12-14T02:06:08Z DEBUG payments-worker idempotency key hit 2308
+2026-12-14T02:06:09Z INFO  payments-worker WARN  retry 877 upstream=acquirer
+2026-12-14T02:06:11Z INFO  payments-worker charge succeeded id=ch_9730 amount=7012.98
+2026-12-14T02:06:12Z DEBUG payments-worker charge succeeded id=ch_9441 amount=2264.32
+2026-12-14T02:06:13Z DEBUG payments-worker charge succeeded id=ch_1725 amount=4839.95
+2026-12-14T02:06:15Z INFO  payments-worker charge succeeded id=ch_6978 amount=8518.29
+2026-12-14T02:06:16Z INFO  payments-worker queue depth 8555
+2026-12-14T02:06:19Z DEBUG payments-worker queue depth 5980
+2026-12-14T02:06:21Z INFO  payments-worker idempotency key hit 5171
+2026-12-14T02:06:21Z DEBUG payments-worker charge succeeded id=ch_5784 amount=6538.83
+2026-12-14T02:06:21Z INFO  payments-worker charge succeeded id=ch_7925 amount=3044.88
+2026-12-14T02:06:23Z INFO  payments-worker charge succeeded id=ch_7815 amount=6751.73
+2026-12-14T02:06:25Z INFO  payments-worker charge succeeded id=ch_7695 amount=1700.98
+2026-12-14T02:06:27Z DEBUG payments-worker idempotency key hit 7085
+2026-12-14T02:06:30Z DEBUG payments-worker queue depth 8171
+2026-12-14T02:06:32Z INFO  payments-worker idempotency key hit 9937
+2026-12-14T02:06:33Z DEBUG payments-worker WARN  retry 44 upstream=acquirer
+2026-12-14T02:06:36Z INFO  payments-worker idempotency key hit 2477
+2026-12-14T02:06:38Z DEBUG payments-worker WARN  retry 263 upstream=acquirer
+2026-12-14T02:06:41Z INFO  payments-worker charge succeeded id=ch_7305 amount=960.78
+2026-12-14T02:06:42Z DEBUG payments-worker idempotency key hit 9981
+2026-12-14T02:06:42Z INFO  payments-worker queue depth 1947
+2026-12-14T02:06:44Z DEBUG payments-worker queue depth 2871
+2026-12-14T02:06:46Z DEBUG payments-worker idempotency key hit 2631
+2026-12-14T02:06:47Z INFO  payments-worker queue depth 4437
+2026-12-14T02:06:49Z INFO  payments-worker charge succeeded id=ch_5549 amount=1705.44
+2026-12-14T02:06:50Z DEBUG payments-worker charge succeeded id=ch_8963 amount=8135.54
+2026-12-14T02:06:50Z INFO  payments-worker ERROR tls handshake failed peer=acquirer
+2026-12-14T02:06:53Z DEBUG payments-worker idempotency key hit 4882
+2026-12-14T02:06:53Z INFO  payments-worker charge succeeded id=ch_5531 amount=3636.89
+2026-12-14T02:06:55Z DEBUG payments-worker queue depth 3278
+2026-12-14T02:06:55Z INFO  payments-worker queue depth 2629
+2026-12-14T02:06:57Z INFO  payments-worker charge succeeded id=ch_7061 amount=627.62
+2026-12-14T02:06:59Z DEBUG payments-worker idempotency key hit 3728
+2026-12-14T02:07:01Z INFO  payments-worker queue depth 2399
+2026-12-14T02:07:02Z DEBUG payments-worker queue depth 7423
+2026-12-14T02:07:03Z INFO  payments-worker idempotency key hit 6863
+2026-12-14T02:07:04Z DEBUG payments-worker queue depth 4105
+2026-12-14T02:07:06Z DEBUG payments-worker idempotency key hit 1889
+2026-12-14T02:07:06Z DEBUG payments-worker queue depth 4670
+2026-12-14T02:07:08Z DEBUG payments-worker idempotency key hit 7991
+2026-12-14T02:07:09Z DEBUG payments-worker queue depth 7024
+2026-12-14T02:07:10Z DEBUG payments-worker queue depth 1466
+2026-12-14T02:07:12Z INFO  payments-worker idempotency key hit 3825
+2026-12-14T02:07:13Z INFO  payments-worker charge succeeded id=ch_4511 amount=7929.50
+2026-12-14T02:07:14Z INFO  payments-worker queue depth 3404
+2026-12-14T02:07:15Z DEBUG payments-worker idempotency key hit 7838
+2026-12-14T02:07:16Z INFO  payments-worker charge succeeded id=ch_9823 amount=8316.50
+2026-12-14T02:07:16Z DEBUG payments-worker idempotency key hit 1511
+2026-12-14T02:07:18Z DEBUG payments-worker queue depth 9081
+2026-12-14T02:07:21Z INFO  payments-worker queue depth 878
+2026-12-14T02:07:23Z DEBUG payments-worker queue depth 1754
+2026-12-14T02:07:26Z DEBUG payments-worker queue depth 2235
+2026-12-14T02:07:28Z DEBUG payments-worker charge succeeded id=ch_8469 amount=5607.54
+2026-12-14T02:07:28Z DEBUG payments-worker charge succeeded id=ch_4145 amount=2209.97
+2026-12-14T02:07:30Z DEBUG payments-worker queue depth 4656
+2026-12-14T02:07:32Z DEBUG payments-worker idempotency key hit 2721
+2026-12-14T02:07:33Z DEBUG payments-worker idempotency key hit 9800
+2026-12-14T02:07:35Z DEBUG payments-worker charge succeeded id=ch_8823 amount=5905.96
+2026-12-14T02:07:35Z INFO  payments-worker charge succeeded id=ch_6115 amount=1960.26
+2026-12-14T02:07:38Z INFO  payments-worker idempotency key hit 4017
+2026-12-14T02:07:38Z INFO  payments-worker idempotency key hit 4690
+2026-12-14T02:07:40Z INFO  payments-worker idempotency key hit 2647
+2026-12-14T02:07:40Z DEBUG payments-worker queue depth 7449
+2026-12-14T02:07:42Z INFO  payments-worker queue depth 1719
+2026-12-14T02:07:45Z DEBUG payments-worker charge succeeded id=ch_4615 amount=7736.18
+2026-12-14T02:07:47Z DEBUG payments-worker queue depth 87
+2026-12-14T02:07:48Z DEBUG payments-worker charge succeeded id=ch_5963 amount=8510.47
+2026-12-14T02:07:51Z DEBUG payments-worker queue depth 2448
+2026-12-14T02:07:52Z INFO  payments-worker charge succeeded id=ch_1048 amount=5682.36
+2026-12-14T02:07:53Z INFO  payments-worker charge succeeded id=ch_2785 amount=4054.28
+2026-12-14T02:07:56Z INFO  payments-worker idempotency key hit 1621
+2026-12-14T02:07:58Z INFO  payments-worker queue depth 6531
+2026-12-14T02:08:01Z DEBUG payments-worker idempotency key hit 2363
+2026-12-14T02:08:03Z INFO  payments-worker queue depth 1647
+2026-12-14T02:08:05Z DEBUG payments-worker idempotency key hit 6933
+2026-12-14T02:08:06Z INFO  payments-worker idempotency key hit 5735
+2026-12-14T02:08:09Z DEBUG payments-worker charge succeeded id=ch_7356 amount=8039.87
+2026-12-14T02:08:11Z INFO  payments-worker idempotency key hit 8799
+2026-12-14T02:08:14Z DEBUG payments-worker queue depth 5972
+2026-12-14T02:08:15Z INFO  payments-worker queue depth 3477
+2026-12-14T02:08:15Z DEBUG payments-worker idempotency key hit 5803
+2026-12-14T02:08:16Z INFO  payments-worker queue depth 9744
+2026-12-14T02:08:17Z INFO  payments-worker charge succeeded id=ch_6541 amount=6391.22
+2026-12-14T02:08:19Z DEBUG payments-worker charge succeeded id=ch_6052 amount=969.72
+2026-12-14T02:08:20Z INFO  payments-worker charge succeeded id=ch_7273 amount=1088.58
+2026-12-14T02:08:22Z INFO  payments-worker queue depth 4188
+2026-12-14T02:08:23Z DEBUG payments-worker charge succeeded id=ch_1048 amount=9817.25
+2026-12-14T02:08:26Z INFO  payments-worker queue depth 9158
+2026-12-14T02:08:28Z DEBUG payments-worker charge succeeded id=ch_9979 amount=8230.30
+2026-12-14T02:08:28Z INFO  payments-worker queue depth 9355
+2026-12-14T02:08:31Z DEBUG payments-worker queue depth 5387
+2026-12-14T02:08:32Z DEBUG payments-worker queue depth 8667
+2026-12-14T02:08:32Z DEBUG payments-worker idempotency key hit 8152
+2026-12-14T02:08:33Z INFO  payments-worker charge succeeded id=ch_4793 amount=4908.37
+2026-12-14T02:08:35Z INFO  payments-worker queue depth 184
+2026-12-14T02:08:36Z DEBUG payments-worker queue depth 6294
+2026-12-14T02:08:39Z INFO  payments-worker charge succeeded id=ch_2226 amount=2593.26
+2026-12-14T02:08:42Z DEBUG payments-worker queue depth 6198
+2026-12-14T02:08:43Z INFO  payments-worker queue depth 2354
+2026-12-14T02:08:44Z DEBUG payments-worker charge succeeded id=ch_4260 amount=5737.65
+2026-12-14T02:08:45Z INFO  payments-worker charge succeeded id=ch_5956 amount=1718.97
+2026-12-14T02:08:45Z INFO  payments-worker charge succeeded id=ch_4442 amount=866.14
+2026-12-14T02:08:46Z DEBUG payments-worker queue depth 6802
+2026-12-14T02:08:48Z INFO  payments-worker charge succeeded id=ch_6073 amount=1393.24
+2026-12-14T02:08:50Z INFO  payments-worker queue depth 8597
+2026-12-14T02:08:50Z INFO  payments-worker idempotency key hit 5892
+2026-12-14T02:08:51Z INFO  payments-worker idempotency key hit 7530
+2026-12-14T02:08:53Z INFO  payments-worker idempotency key hit 6755
+2026-12-14T02:08:56Z INFO  payments-worker charge succeeded id=ch_8370 amount=1153.72
+2026-12-14T02:08:56Z DEBUG payments-worker charge succeeded id=ch_5479 amount=6985.47
+2026-12-14T02:08:57Z DEBUG payments-worker queue depth 6364
+2026-12-14T02:08:59Z INFO  payments-worker queue depth 5343
+2026-12-14T02:09:00Z INFO  payments-worker queue depth 9720
+2026-12-14T02:09:02Z DEBUG payments-worker idempotency key hit 7556
+2026-12-14T02:09:03Z INFO  payments-worker queue depth 1473
+2026-12-14T02:09:04Z DEBUG payments-worker idempotency key hit 3391
+2026-12-14T02:09:05Z INFO  payments-worker queue depth 7118
+2026-12-14T02:09:07Z INFO  payments-worker charge succeeded id=ch_2343 amount=2291.69
+2026-12-14T02:09:08Z DEBUG payments-worker idempotency key hit 4503
+2026-12-14T02:09:11Z DEBUG payments-worker queue depth 9984
+2026-12-14T02:09:13Z DEBUG payments-worker charge succeeded id=ch_7283 amount=6901.94
+2026-12-14T02:09:15Z DEBUG payments-worker queue depth 5138
+2026-12-14T02:09:16Z DEBUG payments-worker queue depth 1372
+2026-12-14T02:09:19Z INFO  payments-worker charge succeeded id=ch_9336 amount=4732.66
+2026-12-14T02:09:20Z DEBUG payments-worker queue depth 8455

@@ -1,0 +1,400 @@
+2026-12-14T07:21:01Z INFO  postgres autovacuum: table orders_3118
+2026-12-14T07:21:04Z DEBUG postgres checkpoint complete: wrote 3558 buffers
+2026-12-14T07:21:05Z INFO  postgres checkpoint complete: wrote 2791 buffers
+2026-12-14T07:21:06Z INFO  postgres connection received: host=10.0.50.50
+2026-12-14T07:21:09Z INFO  postgres connection received: host=10.0.95.95
+2026-12-14T07:21:10Z DEBUG postgres autovacuum: table orders_1643
+2026-12-14T07:21:11Z DEBUG postgres connection received: host=10.0.62.62
+2026-12-14T07:21:13Z INFO  postgres checkpoint complete: wrote 3519 buffers
+2026-12-14T07:21:15Z INFO  postgres connection received: host=10.0.88.88
+2026-12-14T07:21:17Z INFO  postgres autovacuum: table orders_1864
+2026-12-14T07:21:17Z DEBUG postgres ERROR  duplicate key value violates unique constraint
+2026-12-14T07:21:18Z INFO  postgres connection received: host=10.0.49.49
+2026-12-14T07:21:19Z INFO  postgres connection received: host=10.0.55.55
+2026-12-14T07:21:21Z DEBUG postgres connection received: host=10.0.60.60
+2026-12-14T07:21:22Z INFO  postgres autovacuum: table orders_6465
+2026-12-14T07:21:22Z INFO  postgres checkpoint complete: wrote 5219 buffers
+2026-12-14T07:21:22Z INFO  postgres connection received: host=10.0.26.26
+2026-12-14T07:21:24Z INFO  postgres connection received: host=10.0.90.90
+2026-12-14T07:21:24Z DEBUG postgres connection received: host=10.0.89.89
+2026-12-14T07:21:26Z INFO  postgres connection received: host=10.0.65.65
+2026-12-14T07:21:26Z DEBUG postgres connection received: host=10.0.30.30
+2026-12-14T07:21:27Z DEBUG postgres autovacuum: table orders_2502
+2026-12-14T07:21:28Z INFO  postgres autovacuum: table orders_798
+2026-12-14T07:21:31Z DEBUG postgres checkpoint complete: wrote 7369 buffers
+2026-12-14T07:21:31Z INFO  postgres connection received: host=10.0.31.31
+2026-12-14T07:21:31Z DEBUG postgres WARN  long transaction pid=318
+2026-12-14T07:21:32Z DEBUG postgres checkpoint complete: wrote 4860 buffers
+2026-12-14T07:21:32Z DEBUG postgres autovacuum: table orders_8975
+2026-12-14T07:21:35Z INFO  postgres connection received: host=10.0.83.83
+2026-12-14T07:21:36Z DEBUG postgres checkpoint complete: wrote 2464 buffers
+2026-12-14T07:21:37Z INFO  postgres autovacuum: table orders_9254
+2026-12-14T07:21:39Z DEBUG postgres checkpoint complete: wrote 4718 buffers
+2026-12-14T07:21:41Z INFO  postgres checkpoint complete: wrote 1606 buffers
+2026-12-14T07:21:41Z INFO  postgres checkpoint complete: wrote 2490 buffers
+2026-12-14T07:21:44Z DEBUG postgres checkpoint complete: wrote 468 buffers
+2026-12-14T07:21:44Z DEBUG postgres autovacuum: table orders_2562
+2026-12-14T07:21:46Z INFO  postgres connection received: host=10.0.70.70
+2026-12-14T07:21:47Z INFO  postgres checkpoint complete: wrote 2574 buffers
+2026-12-14T07:21:48Z DEBUG postgres autovacuum: table orders_4046
+2026-12-14T07:21:48Z DEBUG postgres connection received: host=10.0.98.98
+2026-12-14T07:21:51Z INFO  postgres connection received: host=10.0.76.76
+2026-12-14T07:21:52Z DEBUG postgres ERROR  duplicate key value violates unique constraint
+2026-12-14T07:21:54Z INFO  postgres connection received: host=10.0.47.47
+2026-12-14T07:21:54Z DEBUG postgres connection received: host=10.0.18.18
+2026-12-14T07:21:55Z DEBUG postgres autovacuum: table orders_5210
+2026-12-14T07:21:56Z INFO  postgres autovacuum: table orders_4122
+2026-12-14T07:21:58Z INFO  postgres autovacuum: table orders_4089
+2026-12-14T07:21:59Z INFO  postgres autovacuum: table orders_449
+2026-12-14T07:22:00Z INFO  postgres checkpoint complete: wrote 4989 buffers
+2026-12-14T07:22:02Z INFO  postgres autovacuum: table orders_3278
+2026-12-14T07:22:04Z INFO  postgres autovacuum: table orders_1351
+2026-12-14T07:22:05Z INFO  postgres checkpoint complete: wrote 4104 buffers
+2026-12-14T07:22:07Z DEBUG postgres autovacuum: table orders_2238
+2026-12-14T07:22:10Z DEBUG postgres checkpoint complete: wrote 3768 buffers
+2026-12-14T07:22:11Z INFO  postgres checkpoint complete: wrote 8348 buffers
+2026-12-14T07:22:14Z DEBUG postgres checkpoint complete: wrote 2251 buffers
+2026-12-14T07:22:16Z INFO  postgres connection received: host=10.0.44.44
+2026-12-14T07:22:17Z INFO  postgres checkpoint complete: wrote 8777 buffers
+2026-12-14T07:22:20Z INFO  postgres connection received: host=10.0.70.70
+2026-12-14T07:22:22Z INFO  postgres autovacuum: table orders_5429
+2026-12-14T07:22:24Z DEBUG postgres connection received: host=10.0.28.28
+2026-12-14T07:22:27Z INFO  postgres checkpoint complete: wrote 6874 buffers
+2026-12-14T07:22:29Z INFO  postgres autovacuum: table orders_6123
+2026-12-14T07:22:31Z INFO  postgres connection received: host=10.0.46.46
+2026-12-14T07:22:33Z INFO  postgres autovacuum: table orders_3286
+2026-12-14T07:22:34Z INFO  postgres autovacuum: table orders_9578
+2026-12-14T07:22:34Z DEBUG postgres autovacuum: table orders_3855
+2026-12-14T07:22:36Z DEBUG postgres checkpoint complete: wrote 6193 buffers
+2026-12-14T07:22:37Z INFO  postgres autovacuum: table orders_3232
+2026-12-14T07:22:37Z DEBUG postgres checkpoint complete: wrote 9077 buffers
+2026-12-14T07:22:40Z INFO  postgres connection received: host=10.0.67.67
+2026-12-14T07:22:42Z INFO  postgres checkpoint complete: wrote 4515 buffers
+2026-12-14T07:22:42Z INFO  postgres autovacuum: table orders_8977
+2026-12-14T07:22:45Z INFO  postgres autovacuum: table orders_7537
+2026-12-14T07:22:48Z DEBUG postgres checkpoint complete: wrote 3759 buffers
+2026-12-14T07:22:51Z DEBUG postgres connection received: host=10.0.45.45
+2026-12-14T07:22:53Z INFO  postgres checkpoint complete: wrote 5939 buffers
+2026-12-14T07:22:56Z INFO  postgres connection received: host=10.0.22.22
+2026-12-14T07:22:58Z DEBUG postgres connection received: host=10.0.97.97
+2026-12-14T07:22:58Z INFO  postgres checkpoint complete: wrote 7036 buffers
+2026-12-14T07:23:01Z INFO  postgres connection received: host=10.0.25.25
+2026-12-14T07:23:04Z INFO  postgres connection received: host=10.0.16.16
+2026-12-14T07:23:07Z INFO  postgres checkpoint complete: wrote 8793 buffers
+2026-12-14T07:23:08Z INFO  postgres connection received: host=10.0.17.17
+2026-12-14T07:23:11Z INFO  postgres autovacuum: table orders_4551
+2026-12-14T07:23:14Z DEBUG postgres WARN  long transaction pid=311
+2026-12-14T07:23:16Z INFO  postgres autovacuum: table orders_5131
+2026-12-14T07:23:19Z INFO  postgres checkpoint complete: wrote 7054 buffers
+2026-12-14T07:23:21Z DEBUG postgres autovacuum: table orders_7332
+2026-12-14T07:23:22Z DEBUG postgres connection received: host=10.0.62.62
+2026-12-14T07:23:24Z DEBUG postgres autovacuum: table orders_896
+2026-12-14T07:23:25Z INFO  postgres connection received: host=10.0.52.52
+2026-12-14T07:23:27Z INFO  postgres checkpoint complete: wrote 5179 buffers
+2026-12-14T07:23:27Z DEBUG postgres autovacuum: table orders_6241
+2026-12-14T07:23:28Z INFO  postgres checkpoint complete: wrote 1078 buffers
+2026-12-14T07:23:30Z DEBUG postgres connection received: host=10.0.96.96
+2026-12-14T07:23:33Z DEBUG postgres connection received: host=10.0.29.29
+2026-12-14T07:23:34Z DEBUG postgres autovacuum: table orders_7289
+2026-12-14T07:23:35Z INFO  postgres connection received: host=10.0.38.38
+2026-12-14T07:23:38Z DEBUG postgres connection received: host=10.0.10.10
+2026-12-14T07:23:41Z INFO  postgres connection received: host=10.0.45.45
+2026-12-14T07:23:43Z INFO  postgres checkpoint complete: wrote 8407 buffers
+2026-12-14T07:23:45Z INFO  postgres checkpoint complete: wrote 5374 buffers
+2026-12-14T07:23:46Z INFO  postgres connection received: host=10.0.86.86
+2026-12-14T07:23:47Z INFO  postgres checkpoint complete: wrote 1582 buffers
+2026-12-14T07:23:47Z DEBUG postgres autovacuum: table orders_8143
+2026-12-14T07:23:48Z INFO  postgres autovacuum: table orders_4009
+2026-12-14T07:23:51Z INFO  postgres connection received: host=10.0.36.36
+2026-12-14T07:23:54Z INFO  postgres autovacuum: table orders_8141
+2026-12-14T07:23:56Z INFO  postgres autovacuum: table orders_1777
+2026-12-14T07:23:57Z INFO  postgres autovacuum: table orders_6711
+2026-12-14T07:23:59Z DEBUG postgres checkpoint complete: wrote 1932 buffers
+2026-12-14T07:23:59Z DEBUG postgres autovacuum: table orders_1703
+2026-12-14T07:24:02Z INFO  postgres checkpoint complete: wrote 9801 buffers
+2026-12-14T07:24:04Z DEBUG postgres checkpoint complete: wrote 1927 buffers
+2026-12-14T07:24:07Z DEBUG postgres autovacuum: table orders_894
+2026-12-14T07:24:07Z DEBUG postgres checkpoint complete: wrote 1819 buffers
+2026-12-14T07:24:10Z DEBUG postgres checkpoint complete: wrote 1416 buffers
+2026-12-14T07:24:11Z INFO  postgres ERROR  duplicate key value violates unique constraint
+2026-12-14T07:24:14Z DEBUG postgres checkpoint complete: wrote 5171 buffers
+2026-12-14T07:24:14Z INFO  postgres checkpoint complete: wrote 5091 buffers
+2026-12-14T07:24:16Z DEBUG postgres connection received: host=10.0.66.66
+2026-12-14T07:24:16Z INFO  postgres checkpoint complete: wrote 439 buffers
+2026-12-14T07:24:17Z DEBUG postgres autovacuum: table orders_7552
+2026-12-14T07:24:18Z INFO  postgres autovacuum: table orders_3586
+2026-12-14T07:24:20Z DEBUG postgres autovacuum: table orders_6188
+2026-12-14T07:24:23Z INFO  postgres connection received: host=10.0.68.68
+2026-12-14T07:24:25Z DEBUG postgres autovacuum: table orders_9333
+2026-12-14T07:24:27Z INFO  postgres autovacuum: table orders_2323
+2026-12-14T07:24:28Z DEBUG postgres checkpoint complete: wrote 8389 buffers
+2026-12-14T07:24:29Z DEBUG postgres connection received: host=10.0.86.86
+2026-12-14T07:24:32Z INFO  postgres connection received: host=10.0.79.79
+2026-12-14T07:24:33Z INFO  postgres connection received: host=10.0.40.40
+2026-12-14T07:24:35Z INFO  postgres connection received: host=10.0.17.17
+2026-12-14T07:24:36Z INFO  postgres autovacuum: table orders_8037
+2026-12-14T07:24:38Z INFO  postgres autovacuum: table orders_5970
+2026-12-14T07:24:38Z DEBUG postgres connection received: host=10.0.61.61
+2026-12-14T07:24:38Z DEBUG postgres autovacuum: table orders_8999
+2026-12-14T07:24:40Z DEBUG postgres autovacuum: table orders_8007
+2026-12-14T07:24:40Z INFO  postgres autovacuum: table orders_7458
+2026-12-14T07:24:43Z INFO  postgres connection received: host=10.0.39.39
+2026-12-14T07:24:46Z INFO  postgres connection received: host=10.0.19.19
+2026-12-14T07:24:49Z DEBUG postgres autovacuum: table orders_3036
+2026-12-14T07:24:49Z INFO  postgres autovacuum: table orders_4596
+2026-12-14T07:24:50Z INFO  postgres connection received: host=10.0.71.71
+2026-12-14T07:24:52Z DEBUG postgres checkpoint complete: wrote 2122 buffers
+2026-12-14T07:24:55Z DEBUG postgres autovacuum: table orders_3363
+2026-12-14T07:24:56Z DEBUG postgres autovacuum: table orders_2219
+2026-12-14T07:24:58Z DEBUG postgres autovacuum: table orders_1830
+2026-12-14T07:24:59Z INFO  postgres checkpoint complete: wrote 3363 buffers
+2026-12-14T07:25:01Z INFO  postgres checkpoint complete: wrote 3521 buffers
+2026-12-14T07:25:03Z INFO  postgres autovacuum: table orders_6850
+2026-12-14T07:25:06Z DEBUG postgres checkpoint complete: wrote 4318 buffers
+2026-12-14T07:25:07Z INFO  postgres autovacuum: table orders_5586
+2026-12-14T07:25:10Z INFO  postgres connection received: host=10.0.77.77
+2026-12-14T07:25:11Z INFO  postgres connection received: host=10.0.70.70
+2026-12-14T07:25:13Z INFO  postgres autovacuum: table orders_3352
+2026-12-14T07:25:14Z DEBUG postgres connection received: host=10.0.96.96
+2026-12-14T07:25:15Z DEBUG postgres connection received: host=10.0.22.22
+2026-12-14T07:25:15Z DEBUG postgres connection received: host=10.0.13.13
+2026-12-14T07:25:16Z DEBUG postgres connection received: host=10.0.41.41
+2026-12-14T07:25:19Z INFO  postgres autovacuum: table orders_5451
+2026-12-14T07:25:21Z DEBUG postgres autovacuum: table orders_4782
+2026-12-14T07:25:22Z DEBUG postgres autovacuum: table orders_7271
+2026-12-14T07:25:24Z INFO  postgres connection received: host=10.0.77.77
+2026-12-14T07:25:25Z DEBUG postgres connection received: host=10.0.55.55
+2026-12-14T07:25:25Z INFO  postgres connection received: host=10.0.97.97
+2026-12-14T07:25:27Z INFO  postgres connection received: host=10.0.22.22
+2026-12-14T07:25:27Z DEBUG postgres autovacuum: table orders_7922
+2026-12-14T07:25:29Z DEBUG postgres connection received: host=10.0.32.32
+2026-12-14T07:25:30Z DEBUG postgres connection received: host=10.0.94.94
+2026-12-14T07:25:32Z INFO  postgres connection received: host=10.0.77.77
+2026-12-14T07:25:35Z INFO  postgres connection received: host=10.0.29.29
+2026-12-14T07:25:36Z INFO  postgres connection received: host=10.0.93.93
+2026-12-14T07:25:38Z INFO  postgres autovacuum: table orders_2325
+2026-12-14T07:25:40Z INFO  postgres autovacuum: table orders_8497
+2026-12-14T07:25:43Z INFO  postgres checkpoint complete: wrote 8103 buffers
+2026-12-14T07:25:45Z DEBUG postgres checkpoint complete: wrote 2769 buffers
+2026-12-14T07:25:45Z DEBUG postgres checkpoint complete: wrote 4463 buffers
+2026-12-14T07:25:46Z DEBUG postgres autovacuum: table orders_277
+2026-12-14T07:25:47Z INFO  postgres autovacuum: table orders_3580
+2026-12-14T07:25:48Z INFO  postgres autovacuum: table orders_4012
+2026-12-14T07:25:51Z INFO  postgres connection received: host=10.0.60.60
+2026-12-14T07:25:53Z DEBUG postgres autovacuum: table orders_4579
+2026-12-14T07:25:55Z INFO  postgres checkpoint complete: wrote 3292 buffers
+2026-12-14T07:25:55Z DEBUG postgres connection received: host=10.0.75.75
+2026-12-14T07:25:58Z INFO  postgres autovacuum: table orders_6859
+2026-12-14T07:26:00Z DEBUG postgres autovacuum: table orders_33
+2026-12-14T07:26:01Z DEBUG postgres autovacuum: table orders_5476
+2026-12-14T07:26:02Z DEBUG postgres autovacuum: table orders_6516
+2026-12-14T07:26:04Z INFO  postgres autovacuum: table orders_4209
+2026-12-14T07:26:05Z INFO  postgres autovacuum: table orders_5439
+2026-12-14T07:26:07Z DEBUG postgres connection received: host=10.0.46.46
+2026-12-14T07:26:07Z INFO  postgres connection received: host=10.0.60.60
+2026-12-14T07:26:10Z DEBUG postgres checkpoint complete: wrote 1028 buffers
+2026-12-14T07:26:12Z INFO  postgres connection received: host=10.0.10.10
+2026-12-14T07:26:13Z INFO  postgres autovacuum: table orders_1291
+2026-12-14T07:26:14Z INFO  postgres checkpoint complete: wrote 5351 buffers
+2026-12-14T07:26:14Z INFO  postgres connection received: host=10.0.95.95
+2026-12-14T07:26:16Z INFO  postgres checkpoint complete: wrote 1101 buffers
+2026-12-14T07:26:17Z DEBUG postgres autovacuum: table orders_2422
+2026-12-14T07:26:19Z DEBUG postgres connection received: host=10.0.67.67
+2026-12-14T07:26:21Z INFO  postgres connection received: host=10.0.26.26
+2026-12-14T07:26:23Z INFO  postgres checkpoint complete: wrote 8376 buffers
+2026-12-14T07:26:25Z INFO  postgres connection received: host=10.0.37.37
+2026-12-14T07:26:28Z INFO  postgres checkpoint complete: wrote 3585 buffers
+2026-12-14T07:26:29Z DEBUG postgres autovacuum: table orders_4201
+2026-12-14T07:26:29Z INFO  postgres autovacuum: table orders_6704
+2026-12-14T07:26:31Z INFO  postgres connection received: host=10.0.47.47
+2026-12-14T07:26:32Z INFO  postgres checkpoint complete: wrote 1217 buffers
+2026-12-14T07:26:35Z DEBUG postgres checkpoint complete: wrote 8368 buffers
+2026-12-14T07:26:37Z INFO  postgres autovacuum: table orders_98
+2026-12-14T07:26:37Z INFO  postgres connection received: host=10.0.12.12
+2026-12-14T07:26:39Z DEBUG postgres connection received: host=10.0.29.29
+2026-12-14T07:26:42Z DEBUG postgres autovacuum: table orders_6463
+2026-12-14T07:26:44Z INFO  postgres checkpoint complete: wrote 8127 buffers
+2026-12-14T07:26:45Z DEBUG postgres checkpoint complete: wrote 2766 buffers
+2026-12-14T07:26:46Z DEBUG postgres autovacuum: table orders_9907
+2026-12-14T07:26:49Z DEBUG postgres connection received: host=10.0.16.16
+2026-12-14T07:26:52Z INFO  postgres connection received: host=10.0.13.13
+2026-12-14T07:26:54Z INFO  postgres connection received: host=10.0.78.78
+2026-12-14T07:26:54Z INFO  postgres autovacuum: table orders_3340
+2026-12-14T07:26:57Z INFO  postgres connection received: host=10.0.86.86
+2026-12-14T07:26:58Z INFO  postgres autovacuum: table orders_94
+2026-12-14T07:26:59Z DEBUG postgres checkpoint complete: wrote 6445 buffers
+2026-12-14T07:27:01Z INFO  postgres connection received: host=10.0.24.24
+2026-12-14T07:27:04Z INFO  postgres connection received: host=10.0.92.92
+2026-12-14T07:27:05Z DEBUG postgres connection received: host=10.0.76.76
+2026-12-14T07:27:06Z DEBUG postgres connection received: host=10.0.99.99
+2026-12-14T07:27:09Z DEBUG postgres connection received: host=10.0.83.83
+2026-12-14T07:27:11Z DEBUG postgres connection received: host=10.0.73.73
+2026-12-14T07:27:11Z DEBUG postgres checkpoint complete: wrote 8475 buffers
+2026-12-14T07:27:13Z DEBUG postgres checkpoint complete: wrote 9264 buffers
+2026-12-14T07:27:16Z INFO  postgres checkpoint complete: wrote 1922 buffers
+2026-12-14T07:27:18Z INFO  postgres autovacuum: table orders_6315
+2026-12-14T07:27:18Z INFO  postgres connection received: host=10.0.80.80
+2026-12-14T07:27:20Z DEBUG postgres autovacuum: table orders_2105
+2026-12-14T07:27:22Z INFO  postgres connection received: host=10.0.59.59
+2026-12-14T07:27:25Z INFO  postgres autovacuum: table orders_7268
+2026-12-14T07:27:27Z INFO  postgres connection received: host=10.0.59.59
+2026-12-14T07:27:27Z DEBUG postgres autovacuum: table orders_3570
+2026-12-14T07:27:29Z INFO  postgres connection received: host=10.0.64.64
+2026-12-14T07:27:30Z INFO  postgres autovacuum: table orders_1692
+2026-12-14T07:27:33Z DEBUG postgres checkpoint complete: wrote 9650 buffers
+2026-12-14T07:27:36Z DEBUG postgres autovacuum: table orders_9430
+2026-12-14T07:27:36Z INFO  postgres checkpoint complete: wrote 4940 buffers
+2026-12-14T07:27:37Z INFO  postgres checkpoint complete: wrote 7228 buffers
+2026-12-14T07:27:38Z DEBUG postgres connection received: host=10.0.42.42
+2026-12-14T07:27:40Z INFO  postgres checkpoint complete: wrote 7253 buffers
+2026-12-14T07:27:42Z DEBUG postgres autovacuum: table orders_3666
+2026-12-14T07:27:44Z DEBUG postgres connection received: host=10.0.93.93
+2026-12-14T07:27:46Z INFO  postgres checkpoint complete: wrote 1525 buffers
+2026-12-14T07:27:47Z DEBUG postgres connection received: host=10.0.26.26
+2026-12-14T07:27:48Z DEBUG postgres checkpoint complete: wrote 5764 buffers
+2026-12-14T07:27:49Z INFO  postgres checkpoint complete: wrote 8118 buffers
+2026-12-14T07:27:52Z DEBUG postgres checkpoint complete: wrote 6844 buffers
+2026-12-14T07:27:52Z DEBUG postgres autovacuum: table orders_9289
+2026-12-14T07:27:55Z INFO  postgres autovacuum: table orders_7108
+2026-12-14T07:27:57Z INFO  postgres autovacuum: table orders_7728
+2026-12-14T07:28:00Z INFO  postgres connection received: host=10.0.91.91
+2026-12-14T07:28:01Z INFO  postgres checkpoint complete: wrote 1175 buffers
+2026-12-14T07:28:03Z INFO  postgres autovacuum: table orders_1355
+2026-12-14T07:28:04Z INFO  postgres connection received: host=10.0.84.84
+2026-12-14T07:28:07Z INFO  postgres connection received: host=10.0.14.14
+2026-12-14T07:28:08Z INFO  postgres connection received: host=10.0.71.71
+2026-12-14T07:28:09Z INFO  postgres autovacuum: table orders_3518
+2026-12-14T07:28:10Z INFO  postgres autovacuum: table orders_100
+2026-12-14T07:28:10Z INFO  postgres connection received: host=10.0.25.25
+2026-12-14T07:28:12Z INFO  postgres connection received: host=10.0.17.17
+2026-12-14T07:28:15Z DEBUG postgres checkpoint complete: wrote 3432 buffers
+2026-12-14T07:28:16Z DEBUG postgres connection received: host=10.0.77.77
+2026-12-14T07:28:18Z DEBUG postgres ERROR  duplicate key value violates unique constraint
+2026-12-14T07:28:20Z INFO  postgres checkpoint complete: wrote 8767 buffers
+2026-12-14T07:28:20Z INFO  postgres connection received: host=10.0.16.16
+2026-12-14T07:28:21Z INFO  postgres connection received: host=10.0.40.40
+2026-12-14T07:28:23Z INFO  postgres connection received: host=10.0.95.95
+2026-12-14T07:28:24Z INFO  postgres connection received: host=10.0.78.78
+2026-12-14T07:28:25Z DEBUG postgres autovacuum: table orders_5390
+2026-12-14T07:28:28Z INFO  postgres connection received: host=10.0.19.19
+2026-12-14T07:28:30Z DEBUG postgres checkpoint complete: wrote 3944 buffers
+2026-12-14T07:28:33Z INFO  postgres connection received: host=10.0.50.50
+2026-12-14T07:28:35Z INFO  postgres autovacuum: table orders_2033
+2026-12-14T07:28:36Z INFO  postgres connection received: host=10.0.92.92
+2026-12-14T07:28:38Z INFO  postgres connection received: host=10.0.86.86
+2026-12-14T07:28:40Z DEBUG postgres checkpoint complete: wrote 8079 buffers
+2026-12-14T07:28:41Z INFO  postgres WARN  long transaction pid=867
+2026-12-14T07:28:43Z INFO  postgres autovacuum: table orders_1903
+2026-12-14T07:28:45Z DEBUG postgres autovacuum: table orders_4448
+2026-12-14T07:28:47Z INFO  postgres connection received: host=10.0.11.11
+2026-12-14T07:28:49Z DEBUG postgres checkpoint complete: wrote 1168 buffers
+2026-12-14T07:28:49Z DEBUG postgres checkpoint complete: wrote 1692 buffers
+2026-12-14T07:28:50Z INFO  postgres connection received: host=10.0.25.25
+2026-12-14T07:28:50Z DEBUG postgres autovacuum: table orders_2122
+2026-12-14T07:28:52Z INFO  postgres connection received: host=10.0.47.47
+2026-12-14T07:28:55Z DEBUG postgres autovacuum: table orders_8620
+2026-12-14T07:28:56Z INFO  postgres autovacuum: table orders_7100
+2026-12-14T07:28:58Z INFO  postgres connection received: host=10.0.24.24
+2026-12-14T07:28:58Z INFO  postgres checkpoint complete: wrote 6553 buffers
+2026-12-14T07:29:00Z INFO  postgres checkpoint complete: wrote 1166 buffers
+2026-12-14T07:29:02Z DEBUG postgres autovacuum: table orders_8177
+2026-12-14T07:29:04Z INFO  postgres connection received: host=10.0.40.40
+2026-12-14T07:29:06Z DEBUG postgres connection received: host=10.0.31.31
+2026-12-14T07:29:08Z DEBUG postgres connection received: host=10.0.91.91
+2026-12-14T07:29:09Z INFO  postgres WARN  long transaction pid=629
+2026-12-14T07:29:10Z INFO  postgres checkpoint complete: wrote 6143 buffers
+2026-12-14T07:29:12Z DEBUG postgres connection received: host=10.0.67.67
+2026-12-14T07:29:13Z INFO  postgres autovacuum: table orders_6294
+2026-12-14T07:29:15Z INFO  postgres checkpoint complete: wrote 9319 buffers
+2026-12-14T07:29:16Z DEBUG postgres connection received: host=10.0.86.86
+2026-12-14T07:29:19Z INFO  postgres autovacuum: table orders_995
+2026-12-14T07:29:22Z DEBUG postgres connection received: host=10.0.11.11
+2026-12-14T07:29:24Z INFO  postgres connection received: host=10.0.79.79
+2026-12-14T07:29:25Z INFO  postgres autovacuum: table orders_4287
+2026-12-14T07:29:27Z DEBUG postgres autovacuum: table orders_7874
+2026-12-14T07:29:30Z DEBUG postgres checkpoint complete: wrote 8085 buffers
+2026-12-14T07:29:30Z INFO  postgres connection received: host=10.0.87.87
+2026-12-14T07:29:31Z INFO  postgres autovacuum: table orders_9104
+2026-12-14T07:29:34Z INFO  postgres checkpoint complete: wrote 5174 buffers
+2026-12-14T07:29:34Z DEBUG postgres WARN  long transaction pid=925
+2026-12-14T07:29:35Z DEBUG postgres checkpoint complete: wrote 9951 buffers
+2026-12-14T07:29:35Z INFO  postgres connection received: host=10.0.92.92
+2026-12-14T07:29:36Z INFO  postgres autovacuum: table orders_141
+2026-12-14T07:29:38Z DEBUG postgres checkpoint complete: wrote 1893 buffers
+2026-12-14T07:29:39Z INFO  postgres checkpoint complete: wrote 2215 buffers
+2026-12-14T07:29:41Z INFO  postgres autovacuum: table orders_5447
+2026-12-14T07:29:44Z INFO  postgres connection received: host=10.0.25.25
+2026-12-14T07:29:45Z DEBUG postgres connection received: host=10.0.54.54
+2026-12-14T07:29:45Z INFO  postgres connection received: host=10.0.78.78
+2026-12-14T07:29:46Z INFO  postgres autovacuum: table orders_1698
+2026-12-14T07:29:48Z INFO  postgres checkpoint complete: wrote 5016 buffers
+2026-12-14T07:29:49Z DEBUG postgres connection received: host=10.0.85.85
+2026-12-14T07:29:51Z INFO  postgres autovacuum: table orders_6643
+2026-12-14T07:29:54Z DEBUG postgres connection received: host=10.0.77.77
+2026-12-14T07:29:54Z DEBUG postgres connection received: host=10.0.58.58
+2026-12-14T07:29:55Z DEBUG postgres WARN  long transaction pid=976
+2026-12-14T07:29:56Z INFO  postgres autovacuum: table orders_2620
+2026-12-14T07:29:56Z DEBUG postgres connection received: host=10.0.72.72
+2026-12-14T07:29:58Z INFO  postgres autovacuum: table orders_2053
+2026-12-14T07:30:01Z DEBUG postgres connection received: host=10.0.47.47
+2026-12-14T07:30:01Z DEBUG postgres connection received: host=10.0.36.36
+2026-12-14T07:30:03Z INFO  postgres autovacuum: table orders_3547
+2026-12-14T07:30:06Z INFO  postgres autovacuum: table orders_5738
+2026-12-14T07:30:06Z INFO  postgres connection received: host=10.0.87.87
+2026-12-14T07:30:07Z DEBUG postgres connection received: host=10.0.80.80
+2026-12-14T07:30:08Z INFO  postgres autovacuum: table orders_3599
+2026-12-14T07:30:10Z INFO  postgres checkpoint complete: wrote 380 buffers
+2026-12-14T07:30:13Z DEBUG postgres checkpoint complete: wrote 3425 buffers
+2026-12-14T07:30:14Z INFO  postgres connection received: host=10.0.57.57
+2026-12-14T07:30:17Z INFO  postgres autovacuum: table orders_9548
+2026-12-14T07:30:17Z DEBUG postgres connection received: host=10.0.85.85
+2026-12-14T07:30:20Z DEBUG postgres autovacuum: table orders_2445
+2026-12-14T07:30:21Z INFO  postgres checkpoint complete: wrote 1627 buffers
+2026-12-14T07:30:23Z INFO  postgres checkpoint complete: wrote 1 buffers
+2026-12-14T07:30:24Z DEBUG postgres checkpoint complete: wrote 2184 buffers
+2026-12-14T07:30:25Z INFO  postgres connection received: host=10.0.39.39
+2026-12-14T07:30:28Z INFO  postgres checkpoint complete: wrote 8908 buffers
+2026-12-14T07:30:31Z INFO  postgres autovacuum: table orders_6248
+2026-12-14T07:30:31Z INFO  postgres connection received: host=10.0.30.30
+2026-12-14T07:30:32Z DEBUG postgres autovacuum: table orders_8445
+2026-12-14T07:30:35Z INFO  postgres connection received: host=10.0.70.70
+2026-12-14T07:30:37Z INFO  postgres connection received: host=10.0.69.69
+2026-12-14T07:30:37Z INFO  postgres connection received: host=10.0.48.48
+2026-12-14T07:30:39Z DEBUG postgres connection received: host=10.0.54.54
+2026-12-14T07:30:41Z INFO  postgres connection received: host=10.0.25.25
+2026-12-14T07:30:42Z DEBUG postgres connection received: host=10.0.66.66
+2026-12-14T07:30:45Z DEBUG postgres autovacuum: table orders_8220
+2026-12-14T07:30:45Z INFO  postgres connection received: host=10.0.42.42
+2026-12-14T07:30:47Z INFO  postgres autovacuum: table orders_7261
+2026-12-14T07:30:49Z DEBUG postgres autovacuum: table orders_495
+2026-12-14T07:30:51Z INFO  postgres connection received: host=10.0.41.41
+2026-12-14T07:30:53Z INFO  postgres autovacuum: table orders_8883
+2026-12-14T07:30:55Z DEBUG postgres WARN  long transaction pid=374
+2026-12-14T07:30:58Z INFO  postgres checkpoint complete: wrote 2972 buffers
+2026-12-14T07:31:00Z INFO  postgres autovacuum: table orders_7412
+2026-12-14T07:31:00Z DEBUG postgres connection received: host=10.0.44.44
+2026-12-14T07:31:01Z DEBUG postgres connection received: host=10.0.49.49
+2026-12-14T07:31:02Z INFO  postgres checkpoint complete: wrote 2829 buffers
+2026-12-14T07:31:03Z DEBUG postgres connection received: host=10.0.39.39
+2026-12-14T07:31:04Z DEBUG postgres checkpoint complete: wrote 2734 buffers
+2026-12-14T07:31:06Z INFO  postgres autovacuum: table orders_2840
+2026-12-14T07:31:07Z INFO  postgres autovacuum: table orders_34
+2026-12-14T07:31:07Z INFO  postgres connection received: host=10.0.55.55
+2026-12-14T07:31:10Z INFO  postgres autovacuum: table orders_257
+2026-12-14T07:31:11Z INFO  postgres connection received: host=10.0.92.92
+2026-12-14T07:31:12Z INFO  postgres checkpoint complete: wrote 8368 buffers
+2026-12-14T07:31:14Z INFO  postgres autovacuum: table orders_3914
+2026-12-14T07:31:17Z DEBUG postgres autovacuum: table orders_2646
+2026-12-14T07:31:19Z DEBUG postgres autovacuum: table orders_4536
+2026-12-14T07:31:21Z DEBUG postgres connection received: host=10.0.72.72
+2026-12-14T07:31:21Z DEBUG postgres connection received: host=10.0.67.67
+2026-12-14T07:31:23Z INFO  postgres WARN  long transaction pid=557
+2026-12-14T07:31:24Z INFO  postgres checkpoint complete: wrote 9822 buffers
+2026-12-14T07:31:27Z DEBUG postgres checkpoint complete: wrote 9612 buffers
+2026-12-14T07:31:28Z INFO  postgres checkpoint complete: wrote 2759 buffers
+2026-12-14T07:31:29Z INFO  postgres autovacuum: table orders_7891
+2026-12-14T07:31:29Z INFO  postgres autovacuum: table orders_4128
+2026-12-14T07:31:30Z INFO  postgres connection received: host=10.0.11.11
+2026-12-14T07:31:30Z INFO  postgres autovacuum: table orders_1941
+2026-12-14T07:31:30Z INFO  postgres checkpoint complete: wrote 6384 buffers
+2026-12-14T07:31:31Z INFO  postgres autovacuum: table orders_6582

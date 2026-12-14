@@ -14,10 +14,12 @@ from datetime import datetime, timedelta
 OUT = os.path.join(os.path.dirname(__file__), os.environ.get("OUT_DIR", "corpus"))
 TARGET_TOKENS = int(os.environ.get("TARGET_TOKENS", 1_000_000))
 SCENARIO = int(os.environ.get("SCENARIO", 1))
+SEED = int(os.environ.get("SEED", 1337))
+DECOYS = int(os.environ.get("DECOYS", 0))  # plausibly-bad noise incidents, not the root cause
 CHARS_PER_TOKEN = 4
 START = datetime(2026, 12, 14, 0, 0, 0)
 
-rnd = random.Random(1337 + SCENARIO)
+rnd = random.Random(SEED + SCENARIO)
 
 SERVICES = {
     "api-gateway": (["GET /v1/orders 200 {ms}ms", "POST /v1/checkout 200 {ms}ms",
@@ -125,12 +127,14 @@ def main():
     # Inject the planted chain into the files of the matching service, one
     # event per file where possible, in chronological position -- so the chain
     # is genuinely spread across files instead of clustered in one chunk.
+    # Decoys ride along: plausible incidents that are not the root cause.
     planned = planted_chain(START + timedelta(hours=2, minutes=41))
-    per_svc = {}
-    for psvc, pline in planned:
-        per_svc.setdefault(psvc, []).append(pline)
     rr = {}
     next_idx = idx
+    all_events = planned + make_decoys(DECOYS, START + timedelta(hours=1, minutes=5))
+    per_svc = {}
+    for psvc, pline in all_events:
+        per_svc.setdefault(psvc, []).append(pline)
     for svc, plines in per_svc.items():
         candidates = sorted(p for p in bodies if os.path.basename(p).startswith(svc + "-"))
         for pline in plines:
@@ -149,7 +153,8 @@ def main():
     for path, lines in bodies.items():
         with open(path, "w") as fh:
             fh.write("\n".join(lines) + "\n")
-    print(f"wrote {len(bodies)} files, {written} chars (~{written // CHARS_PER_TOKEN} tokens), planted={bool(planned)}")
+    print(f"wrote {len(bodies)} files, {written} chars (~{written // CHARS_PER_TOKEN} tokens), "
+          f"seed={SEED} scenario={SCENARIO} decoys={DECOYS}")
 
 
 def insert_chronological(lines, new_line):
@@ -165,6 +170,33 @@ def insert_chronological(lines, new_line):
             pos = i
             break
     lines.insert(pos, new_line)
+
+
+DECOY_CHAINS = [
+    # a memory leak that looks alarming but is NOT the root cause
+    [("redis", "WARN  used_memory above maxmemory, evicting keys policy=allkeys-lru", "WARN", 0),
+     ("api-gateway", "WARN  cache hit ratio dropped to 0.41 after evictions", "WARN", 5),
+     ("redis", "WARN  slowlog entry 820ms command=KEYS", "WARN", 9)],
+    # a transient network blip
+    [("nginx", "ERROR connect() failed (111: Connection refused) while connecting to upstream", "ERROR", 0),
+     ("nginx", "WARN  upstream server temporarily disabled while connecting", "WARN", 2),
+     ("nginx", "WARN  upstream server re-enabled, 1 of 2 peers healthy", "WARN", 30)],
+    # a noisy cron/batch job
+    [("postgres", "WARN  long transaction pid=8811 duration=112s idle in transaction", "WARN", 0),
+     ("postgres", "ERROR  canceling statement due to lock timeout on orders", "ERROR", 40)],
+]
+
+
+def make_decoys(n, t0):
+    """Decoy incidents: plausible failures that are not the root cause."""
+    out = []
+    for k in range(n):
+        chain = DECOY_CHAINS[k % len(DECOY_CHAINS)]
+        t = t0 + timedelta(minutes=13 * (k + 1))
+        for svc, msg, level, dt in chain:
+            t += timedelta(seconds=dt)
+            out.append((svc, line(t, svc, msg, level)))
+    return out
 
 
 TS_SIMPLE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})Z")

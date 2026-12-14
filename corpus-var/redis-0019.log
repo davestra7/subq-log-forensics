@@ -1,0 +1,400 @@
+2026-12-14T02:13:00Z DEBUG redis bgsave completed in 344ms
+2026-12-14T02:13:02Z INFO  redis client connected id=625
+2026-12-14T02:13:03Z INFO  redis bgsave completed in 43ms
+2026-12-14T02:13:05Z INFO  redis client connected id=3419
+2026-12-14T02:13:07Z INFO  redis keyspace hit rate 0.62
+2026-12-14T02:13:09Z INFO  redis bgsave completed in 194ms
+2026-12-14T02:13:10Z INFO  redis keyspace hit rate 0.73
+2026-12-14T02:13:11Z INFO  redis client connected id=7726
+2026-12-14T02:13:13Z INFO  redis keyspace hit rate 0.49
+2026-12-14T02:13:14Z DEBUG redis keyspace hit rate 0.14
+2026-12-14T02:13:15Z DEBUG redis keyspace hit rate 0.59
+2026-12-14T02:13:17Z DEBUG redis bgsave completed in 151ms
+2026-12-14T02:13:19Z DEBUG redis keyspace hit rate 0.46
+2026-12-14T02:13:21Z INFO  redis keyspace hit rate 0.36
+2026-12-14T02:13:23Z INFO  redis keyspace hit rate 0.78
+2026-12-14T02:13:23Z INFO  redis client connected id=9125
+2026-12-14T02:13:23Z DEBUG redis keyspace hit rate 0.13
+2026-12-14T02:13:23Z DEBUG redis keyspace hit rate 0.84
+2026-12-14T02:13:26Z INFO  redis bgsave completed in 332ms
+2026-12-14T02:13:27Z DEBUG redis bgsave completed in 369ms
+2026-12-14T02:13:27Z INFO  redis keyspace hit rate 0.17
+2026-12-14T02:13:29Z DEBUG redis bgsave completed in 306ms
+2026-12-14T02:13:32Z INFO  redis client connected id=2018
+2026-12-14T02:13:34Z DEBUG redis bgsave completed in 190ms
+2026-12-14T02:13:35Z INFO  redis WARN  used_memory approaching maxmemory
+2026-12-14T02:13:36Z DEBUG redis bgsave completed in 61ms
+2026-12-14T02:13:37Z DEBUG redis keyspace hit rate 0.26
+2026-12-14T02:13:40Z DEBUG redis bgsave completed in 31ms
+2026-12-14T02:13:42Z INFO  redis bgsave completed in 42ms
+2026-12-14T02:13:43Z DEBUG redis client connected id=9514
+2026-12-14T02:13:44Z DEBUG redis bgsave completed in 149ms
+2026-12-14T02:13:46Z INFO  redis bgsave completed in 197ms
+2026-12-14T02:13:48Z INFO  redis keyspace hit rate 0.21
+2026-12-14T02:13:50Z DEBUG redis client connected id=4379
+2026-12-14T02:13:52Z INFO  redis keyspace hit rate 0.94
+2026-12-14T02:13:54Z INFO  redis keyspace hit rate 0.53
+2026-12-14T02:13:56Z INFO  redis bgsave completed in 61ms
+2026-12-14T02:13:59Z INFO  redis keyspace hit rate 0.82
+2026-12-14T02:14:00Z INFO  redis client connected id=5265
+2026-12-14T02:14:03Z INFO  redis keyspace hit rate 0.86
+2026-12-14T02:14:03Z INFO  redis bgsave completed in 82ms
+2026-12-14T02:14:04Z DEBUG redis client connected id=7550
+2026-12-14T02:14:04Z DEBUG redis client connected id=885
+2026-12-14T02:14:05Z INFO  redis bgsave completed in 245ms
+2026-12-14T02:14:05Z DEBUG redis keyspace hit rate 0.81
+2026-12-14T02:14:06Z INFO  redis bgsave completed in 310ms
+2026-12-14T02:14:08Z INFO  redis client connected id=2302
+2026-12-14T02:14:10Z INFO  redis bgsave completed in 319ms
+2026-12-14T02:14:12Z INFO  redis keyspace hit rate 0.44
+2026-12-14T02:14:14Z INFO  redis client connected id=5861
+2026-12-14T02:14:17Z INFO  redis keyspace hit rate 0.87
+2026-12-14T02:14:17Z INFO  redis keyspace hit rate 0.38
+2026-12-14T02:14:19Z DEBUG redis keyspace hit rate 0.81
+2026-12-14T02:14:21Z INFO  redis client connected id=179
+2026-12-14T02:14:23Z INFO  redis keyspace hit rate 0.83
+2026-12-14T02:14:25Z INFO  redis bgsave completed in 72ms
+2026-12-14T02:14:28Z DEBUG redis client connected id=4206
+2026-12-14T02:14:30Z DEBUG redis keyspace hit rate 0.97
+2026-12-14T02:14:31Z DEBUG redis keyspace hit rate 0.90
+2026-12-14T02:14:31Z DEBUG redis WARN  used_memory approaching maxmemory
+2026-12-14T02:14:32Z INFO  redis bgsave completed in 148ms
+2026-12-14T02:14:32Z DEBUG redis keyspace hit rate 0.84
+2026-12-14T02:14:34Z INFO  redis client connected id=8575
+2026-12-14T02:14:34Z INFO  redis bgsave completed in 120ms
+2026-12-14T02:14:35Z DEBUG redis bgsave completed in 35ms
+2026-12-14T02:14:36Z INFO  redis client connected id=499
+2026-12-14T02:14:37Z DEBUG redis client connected id=9474
+2026-12-14T02:14:37Z INFO  redis bgsave completed in 151ms
+2026-12-14T02:14:37Z DEBUG redis keyspace hit rate 0.10
+2026-12-14T02:14:40Z INFO  redis client connected id=5747
+2026-12-14T02:14:41Z INFO  redis bgsave completed in 37ms
+2026-12-14T02:14:43Z INFO  redis keyspace hit rate 0.70
+2026-12-14T02:14:46Z DEBUG redis bgsave completed in 193ms
+2026-12-14T02:14:47Z DEBUG redis bgsave completed in 206ms
+2026-12-14T02:14:48Z INFO  redis client connected id=1749
+2026-12-14T02:14:50Z INFO  redis bgsave completed in 14ms
+2026-12-14T02:14:51Z INFO  redis bgsave completed in 118ms
+2026-12-14T02:14:53Z DEBUG redis keyspace hit rate 0.91
+2026-12-14T02:14:56Z INFO  redis bgsave completed in 7ms
+2026-12-14T02:14:59Z INFO  redis client connected id=918
+2026-12-14T02:15:00Z INFO  redis bgsave completed in 2ms
+2026-12-14T02:15:02Z INFO  redis client connected id=9529
+2026-12-14T02:15:04Z INFO  redis bgsave completed in 203ms
+2026-12-14T02:15:05Z DEBUG redis keyspace hit rate 0.58
+2026-12-14T02:15:06Z DEBUG redis keyspace hit rate 0.16
+2026-12-14T02:15:08Z DEBUG redis client connected id=4736
+2026-12-14T02:15:11Z INFO  redis keyspace hit rate 0.47
+2026-12-14T02:15:11Z INFO  redis bgsave completed in 88ms
+2026-12-14T02:15:14Z INFO  redis bgsave completed in 374ms
+2026-12-14T02:15:16Z INFO  redis bgsave completed in 248ms
+2026-12-14T02:15:17Z INFO  redis bgsave completed in 252ms
+2026-12-14T02:15:20Z DEBUG redis keyspace hit rate 0.97
+2026-12-14T02:15:21Z DEBUG redis bgsave completed in 382ms
+2026-12-14T02:15:24Z INFO  redis keyspace hit rate 0.12
+2026-12-14T02:15:26Z DEBUG redis bgsave completed in 381ms
+2026-12-14T02:15:29Z INFO  redis client connected id=1813
+2026-12-14T02:15:30Z INFO  redis keyspace hit rate 0.12
+2026-12-14T02:15:32Z INFO  redis WARN  slowlog entry 67ms
+2026-12-14T02:15:34Z DEBUG redis bgsave completed in 245ms
+2026-12-14T02:15:35Z INFO  redis client connected id=6660
+2026-12-14T02:15:38Z INFO  redis keyspace hit rate 0.34
+2026-12-14T02:15:38Z INFO  redis client connected id=6443
+2026-12-14T02:15:41Z INFO  redis client connected id=5397
+2026-12-14T02:15:43Z DEBUG redis client connected id=1422
+2026-12-14T02:15:46Z DEBUG redis client connected id=9787
+2026-12-14T02:15:48Z DEBUG redis client connected id=3797
+2026-12-14T02:15:51Z INFO  redis keyspace hit rate 0.42
+2026-12-14T02:15:54Z DEBUG redis bgsave completed in 19ms
+2026-12-14T02:15:56Z DEBUG redis bgsave completed in 210ms
+2026-12-14T02:15:57Z INFO  redis bgsave completed in 396ms
+2026-12-14T02:15:58Z INFO  redis client connected id=3485
+2026-12-14T02:16:00Z INFO  redis client connected id=4195
+2026-12-14T02:16:01Z INFO  redis keyspace hit rate 0.16
+2026-12-14T02:16:03Z INFO  redis WARN  used_memory approaching maxmemory
+2026-12-14T02:16:05Z INFO  redis client connected id=4313
+2026-12-14T02:16:07Z INFO  redis keyspace hit rate 0.43
+2026-12-14T02:16:08Z INFO  redis keyspace hit rate 0.87
+2026-12-14T02:16:09Z DEBUG redis bgsave completed in 292ms
+2026-12-14T02:16:12Z INFO  redis client connected id=5894
+2026-12-14T02:16:14Z INFO  redis bgsave completed in 190ms
+2026-12-14T02:16:16Z INFO  redis keyspace hit rate 0.66
+2026-12-14T02:16:17Z INFO  redis keyspace hit rate 0.43
+2026-12-14T02:16:19Z INFO  redis keyspace hit rate 0.84
+2026-12-14T02:16:21Z INFO  redis keyspace hit rate 0.92
+2026-12-14T02:16:24Z INFO  redis client connected id=4988
+2026-12-14T02:16:27Z INFO  redis client connected id=4491
+2026-12-14T02:16:27Z INFO  redis WARN  slowlog entry 542ms
+2026-12-14T02:16:28Z INFO  redis client connected id=6430
+2026-12-14T02:16:30Z INFO  redis client connected id=2417
+2026-12-14T02:16:30Z INFO  redis bgsave completed in 121ms
+2026-12-14T02:16:31Z INFO  redis client connected id=5343
+2026-12-14T02:16:33Z DEBUG redis keyspace hit rate 0.38
+2026-12-14T02:16:35Z INFO  redis client connected id=4831
+2026-12-14T02:16:37Z INFO  redis keyspace hit rate 0.88
+2026-12-14T02:16:39Z DEBUG redis bgsave completed in 269ms
+2026-12-14T02:16:42Z INFO  redis bgsave completed in 191ms
+2026-12-14T02:16:43Z INFO  redis keyspace hit rate 0.50
+2026-12-14T02:16:45Z DEBUG redis client connected id=7846
+2026-12-14T02:16:48Z INFO  redis bgsave completed in 57ms
+2026-12-14T02:16:49Z INFO  redis bgsave completed in 161ms
+2026-12-14T02:16:49Z DEBUG redis keyspace hit rate 0.83
+2026-12-14T02:16:49Z INFO  redis bgsave completed in 13ms
+2026-12-14T02:16:51Z INFO  redis keyspace hit rate 0.37
+2026-12-14T02:16:53Z DEBUG redis keyspace hit rate 0.64
+2026-12-14T02:16:54Z DEBUG redis bgsave completed in 68ms
+2026-12-14T02:16:55Z DEBUG redis bgsave completed in 163ms
+2026-12-14T02:16:57Z INFO  redis bgsave completed in 24ms
+2026-12-14T02:16:59Z DEBUG redis bgsave completed in 359ms
+2026-12-14T02:17:00Z DEBUG redis client connected id=1297
+2026-12-14T02:17:01Z INFO  redis bgsave completed in 269ms
+2026-12-14T02:17:02Z DEBUG redis client connected id=3150
+2026-12-14T02:17:02Z INFO  redis bgsave completed in 148ms
+2026-12-14T02:17:03Z DEBUG redis keyspace hit rate 0.87
+2026-12-14T02:17:03Z INFO  redis keyspace hit rate 0.47
+2026-12-14T02:17:04Z INFO  redis bgsave completed in 134ms
+2026-12-14T02:17:05Z DEBUG redis keyspace hit rate 0.54
+2026-12-14T02:17:07Z INFO  redis keyspace hit rate 0.53
+2026-12-14T02:17:08Z DEBUG redis keyspace hit rate 0.63
+2026-12-14T02:17:10Z DEBUG redis keyspace hit rate 0.64
+2026-12-14T02:17:10Z INFO  redis bgsave completed in 17ms
+2026-12-14T02:17:12Z DEBUG redis keyspace hit rate 0.23
+2026-12-14T02:17:14Z INFO  redis bgsave completed in 319ms
+2026-12-14T02:17:15Z INFO  redis WARN  slowlog entry 524ms
+2026-12-14T02:17:16Z DEBUG redis bgsave completed in 336ms
+2026-12-14T02:17:17Z DEBUG redis keyspace hit rate 0.73
+2026-12-14T02:17:19Z DEBUG redis client connected id=5839
+2026-12-14T02:17:21Z DEBUG redis bgsave completed in 17ms
+2026-12-14T02:17:21Z INFO  redis client connected id=5236
+2026-12-14T02:17:23Z DEBUG redis bgsave completed in 282ms
+2026-12-14T02:17:25Z DEBUG redis WARN  slowlog entry 370ms
+2026-12-14T02:17:25Z INFO  redis client connected id=8979
+2026-12-14T02:17:28Z DEBUG redis client connected id=7287
+2026-12-14T02:17:31Z DEBUG redis client connected id=5830
+2026-12-14T02:17:32Z DEBUG redis bgsave completed in 231ms
+2026-12-14T02:17:35Z DEBUG redis keyspace hit rate 0.37
+2026-12-14T02:17:38Z INFO  redis keyspace hit rate 0.14
+2026-12-14T02:17:39Z INFO  redis bgsave completed in 5ms
+2026-12-14T02:17:40Z DEBUG redis client connected id=9237
+2026-12-14T02:17:40Z DEBUG redis client connected id=2745
+2026-12-14T02:17:42Z INFO  redis client connected id=3103
+2026-12-14T02:17:45Z INFO  redis client connected id=5614
+2026-12-14T02:17:47Z INFO  redis client connected id=760
+2026-12-14T02:17:50Z DEBUG redis bgsave completed in 38ms
+2026-12-14T02:17:51Z INFO  redis bgsave completed in 26ms
+2026-12-14T02:17:53Z DEBUG redis client connected id=3584
+2026-12-14T02:17:56Z INFO  redis client connected id=2587
+2026-12-14T02:17:59Z INFO  redis client connected id=3937
+2026-12-14T02:18:00Z INFO  redis bgsave completed in 244ms
+2026-12-14T02:18:02Z DEBUG redis bgsave completed in 35ms
+2026-12-14T02:18:03Z INFO  redis bgsave completed in 211ms
+2026-12-14T02:18:04Z DEBUG redis keyspace hit rate 0.83
+2026-12-14T02:18:06Z DEBUG redis bgsave completed in 256ms
+2026-12-14T02:18:07Z INFO  redis bgsave completed in 351ms
+2026-12-14T02:18:10Z INFO  redis client connected id=6169
+2026-12-14T02:18:11Z DEBUG redis keyspace hit rate 0.41
+2026-12-14T02:18:12Z INFO  redis keyspace hit rate 0.40
+2026-12-14T02:18:14Z DEBUG redis keyspace hit rate 0.30
+2026-12-14T02:18:15Z INFO  redis bgsave completed in 238ms
+2026-12-14T02:18:16Z DEBUG redis bgsave completed in 337ms
+2026-12-14T02:18:16Z INFO  redis client connected id=3213
+2026-12-14T02:18:16Z DEBUG redis keyspace hit rate 0.83
+2026-12-14T02:18:19Z DEBUG redis bgsave completed in 63ms
+2026-12-14T02:18:19Z DEBUG redis client connected id=3491
+2026-12-14T02:18:22Z DEBUG redis bgsave completed in 81ms
+2026-12-14T02:18:22Z INFO  redis client connected id=6975
+2026-12-14T02:18:25Z DEBUG redis WARN  slowlog entry 768ms
+2026-12-14T02:18:28Z DEBUG redis bgsave completed in 10ms
+2026-12-14T02:18:28Z INFO  redis client connected id=1253
+2026-12-14T02:18:29Z DEBUG redis keyspace hit rate 0.46
+2026-12-14T02:18:30Z DEBUG redis WARN  slowlog entry 708ms
+2026-12-14T02:18:31Z INFO  redis client connected id=8039
+2026-12-14T02:18:31Z DEBUG redis client connected id=7289
+2026-12-14T02:18:32Z DEBUG redis client connected id=3861
+2026-12-14T02:18:34Z INFO  redis bgsave completed in 221ms
+2026-12-14T02:18:36Z DEBUG redis keyspace hit rate 0.60
+2026-12-14T02:18:36Z INFO  redis bgsave completed in 382ms
+2026-12-14T02:18:39Z INFO  redis bgsave completed in 156ms
+2026-12-14T02:18:41Z DEBUG redis keyspace hit rate 0.14
+2026-12-14T02:18:42Z INFO  redis bgsave completed in 333ms
+2026-12-14T02:18:43Z INFO  redis client connected id=5634
+2026-12-14T02:18:45Z INFO  redis bgsave completed in 243ms
+2026-12-14T02:18:45Z INFO  redis client connected id=4659
+2026-12-14T02:18:46Z INFO  redis client connected id=4194
+2026-12-14T02:18:47Z INFO  redis bgsave completed in 284ms
+2026-12-14T02:18:47Z INFO  redis keyspace hit rate 0.40
+2026-12-14T02:18:47Z DEBUG redis client connected id=4936
+2026-12-14T02:18:48Z INFO  redis keyspace hit rate 0.29
+2026-12-14T02:18:48Z INFO  redis client connected id=3293
+2026-12-14T02:18:49Z DEBUG redis client connected id=5034
+2026-12-14T02:18:50Z INFO  redis keyspace hit rate 0.43
+2026-12-14T02:18:53Z INFO  redis keyspace hit rate 0.80
+2026-12-14T02:18:54Z DEBUG redis keyspace hit rate 0.99
+2026-12-14T02:18:57Z INFO  redis bgsave completed in 101ms
+2026-12-14T02:18:59Z INFO  redis keyspace hit rate 0.12
+2026-12-14T02:19:01Z INFO  redis client connected id=5855
+2026-12-14T02:19:02Z DEBUG redis keyspace hit rate 0.30
+2026-12-14T02:19:02Z DEBUG redis client connected id=9550
+2026-12-14T02:19:02Z DEBUG redis bgsave completed in 392ms
+2026-12-14T02:19:04Z DEBUG redis keyspace hit rate 0.64
+2026-12-14T02:19:04Z INFO  redis keyspace hit rate 0.15
+2026-12-14T02:19:06Z INFO  redis client connected id=2755
+2026-12-14T02:19:07Z DEBUG redis client connected id=45
+2026-12-14T02:19:08Z DEBUG redis client connected id=7389
+2026-12-14T02:19:10Z DEBUG redis keyspace hit rate 0.36
+2026-12-14T02:19:12Z DEBUG redis keyspace hit rate 0.55
+2026-12-14T02:19:15Z DEBUG redis bgsave completed in 369ms
+2026-12-14T02:19:18Z DEBUG redis WARN  used_memory approaching maxmemory
+2026-12-14T02:19:20Z DEBUG redis bgsave completed in 196ms
+2026-12-14T02:19:23Z DEBUG redis keyspace hit rate 0.61
+2026-12-14T02:19:23Z DEBUG redis bgsave completed in 156ms
+2026-12-14T02:19:24Z INFO  redis client connected id=1173
+2026-12-14T02:19:24Z DEBUG redis client connected id=7768
+2026-12-14T02:19:24Z DEBUG redis keyspace hit rate 0.71
+2026-12-14T02:19:26Z DEBUG redis client connected id=6585
+2026-12-14T02:19:27Z DEBUG redis bgsave completed in 254ms
+2026-12-14T02:19:29Z INFO  redis bgsave completed in 97ms
+2026-12-14T02:19:30Z DEBUG redis client connected id=3908
+2026-12-14T02:19:31Z INFO  redis client connected id=1062
+2026-12-14T02:19:34Z DEBUG redis keyspace hit rate 0.74
+2026-12-14T02:19:34Z INFO  redis keyspace hit rate 0.31
+2026-12-14T02:19:37Z INFO  redis keyspace hit rate 0.41
+2026-12-14T02:19:40Z INFO  redis client connected id=305
+2026-12-14T02:19:40Z DEBUG redis client connected id=1057
+2026-12-14T02:19:41Z INFO  redis client connected id=202
+2026-12-14T02:19:42Z INFO  redis client connected id=1413
+2026-12-14T02:19:43Z DEBUG redis bgsave completed in 275ms
+2026-12-14T02:19:45Z INFO  redis bgsave completed in 146ms
+2026-12-14T02:19:48Z DEBUG redis bgsave completed in 138ms
+2026-12-14T02:19:49Z INFO  redis keyspace hit rate 0.92
+2026-12-14T02:19:50Z INFO  redis keyspace hit rate 0.42
+2026-12-14T02:19:50Z DEBUG redis client connected id=832
+2026-12-14T02:19:51Z INFO  redis bgsave completed in 193ms
+2026-12-14T02:19:52Z INFO  redis client connected id=9499
+2026-12-14T02:19:54Z DEBUG redis keyspace hit rate 0.57
+2026-12-14T02:19:57Z INFO  redis bgsave completed in 162ms
+2026-12-14T02:19:59Z INFO  redis keyspace hit rate 0.16
+2026-12-14T02:20:01Z INFO  redis WARN  used_memory approaching maxmemory
+2026-12-14T02:20:03Z DEBUG redis keyspace hit rate 0.96
+2026-12-14T02:20:04Z DEBUG redis keyspace hit rate 0.62
+2026-12-14T02:20:07Z DEBUG redis keyspace hit rate 0.49
+2026-12-14T02:20:09Z INFO  redis keyspace hit rate 0.14
+2026-12-14T02:20:09Z DEBUG redis client connected id=4505
+2026-12-14T02:20:10Z INFO  redis client connected id=2027
+2026-12-14T02:20:13Z DEBUG redis keyspace hit rate 0.98
+2026-12-14T02:20:14Z INFO  redis client connected id=451
+2026-12-14T02:20:15Z INFO  redis bgsave completed in 94ms
+2026-12-14T02:20:17Z DEBUG redis client connected id=7692
+2026-12-14T02:20:18Z DEBUG redis bgsave completed in 140ms
+2026-12-14T02:20:20Z DEBUG redis keyspace hit rate 0.36
+2026-12-14T02:20:22Z DEBUG redis keyspace hit rate 0.15
+2026-12-14T02:20:23Z INFO  redis keyspace hit rate 0.72
+2026-12-14T02:20:24Z INFO  redis bgsave completed in 213ms
+2026-12-14T02:20:26Z INFO  redis client connected id=8242
+2026-12-14T02:20:26Z DEBUG redis keyspace hit rate 0.73
+2026-12-14T02:20:27Z DEBUG redis keyspace hit rate 0.64
+2026-12-14T02:20:27Z INFO  redis bgsave completed in 342ms
+2026-12-14T02:20:29Z DEBUG redis WARN  slowlog entry 519ms
+2026-12-14T02:20:31Z INFO  redis bgsave completed in 188ms
+2026-12-14T02:20:32Z INFO  redis client connected id=5277
+2026-12-14T02:20:33Z DEBUG redis client connected id=8814
+2026-12-14T02:20:36Z DEBUG redis client connected id=5858
+2026-12-14T02:20:37Z INFO  redis keyspace hit rate 0.54
+2026-12-14T02:20:39Z INFO  redis keyspace hit rate 0.63
+2026-12-14T02:20:42Z INFO  redis client connected id=6707
+2026-12-14T02:20:44Z INFO  redis bgsave completed in 329ms
+2026-12-14T02:20:47Z INFO  redis bgsave completed in 98ms
+2026-12-14T02:20:47Z INFO  redis bgsave completed in 256ms
+2026-12-14T02:20:50Z INFO  redis bgsave completed in 222ms
+2026-12-14T02:20:52Z DEBUG redis bgsave completed in 180ms
+2026-12-14T02:20:55Z DEBUG redis keyspace hit rate 0.57
+2026-12-14T02:20:56Z INFO  redis keyspace hit rate 0.17
+2026-12-14T02:20:58Z DEBUG redis bgsave completed in 375ms
+2026-12-14T02:20:58Z INFO  redis keyspace hit rate 0.96
+2026-12-14T02:20:59Z INFO  redis keyspace hit rate 0.98
+2026-12-14T02:21:01Z DEBUG redis bgsave completed in 140ms
+2026-12-14T02:21:02Z DEBUG redis keyspace hit rate 0.17
+2026-12-14T02:21:02Z DEBUG redis client connected id=7919
+2026-12-14T02:21:03Z DEBUG redis keyspace hit rate 0.85
+2026-12-14T02:21:06Z INFO  redis client connected id=3184
+2026-12-14T02:21:06Z DEBUG redis keyspace hit rate 0.62
+2026-12-14T02:21:08Z INFO  redis keyspace hit rate 0.43
+2026-12-14T02:21:11Z INFO  redis client connected id=2286
+2026-12-14T02:21:14Z INFO  redis bgsave completed in 194ms
+2026-12-14T02:21:14Z INFO  redis keyspace hit rate 0.33
+2026-12-14T02:21:16Z INFO  redis bgsave completed in 306ms
+2026-12-14T02:21:17Z INFO  redis keyspace hit rate 0.14
+2026-12-14T02:21:18Z DEBUG redis bgsave completed in 324ms
+2026-12-14T02:21:19Z INFO  redis bgsave completed in 73ms
+2026-12-14T02:21:20Z INFO  redis keyspace hit rate 0.29
+2026-12-14T02:21:21Z INFO  redis client connected id=4636
+2026-12-14T02:21:22Z INFO  redis keyspace hit rate 0.22
+2026-12-14T02:21:22Z DEBUG redis WARN  slowlog entry 815ms
+2026-12-14T02:21:25Z DEBUG redis keyspace hit rate 0.41
+2026-12-14T02:21:26Z INFO  redis client connected id=3601
+2026-12-14T02:21:29Z INFO  redis keyspace hit rate 0.42
+2026-12-14T02:21:31Z DEBUG redis client connected id=6659
+2026-12-14T02:21:33Z INFO  redis client connected id=318
+2026-12-14T02:21:35Z DEBUG redis bgsave completed in 54ms
+2026-12-14T02:21:37Z DEBUG redis bgsave completed in 365ms
+2026-12-14T02:21:37Z INFO  redis bgsave completed in 168ms
+2026-12-14T02:21:38Z DEBUG redis bgsave completed in 177ms
+2026-12-14T02:21:38Z INFO  redis WARN  slowlog entry 933ms
+2026-12-14T02:21:40Z DEBUG redis keyspace hit rate 0.22
+2026-12-14T02:21:41Z INFO  redis keyspace hit rate 0.28
+2026-12-14T02:21:42Z DEBUG redis bgsave completed in 282ms
+2026-12-14T02:21:43Z DEBUG redis keyspace hit rate 0.98
+2026-12-14T02:21:43Z DEBUG redis client connected id=590
+2026-12-14T02:21:46Z DEBUG redis keyspace hit rate 0.57
+2026-12-14T02:21:48Z INFO  redis keyspace hit rate 0.66
+2026-12-14T02:21:50Z DEBUG redis keyspace hit rate 0.79
+2026-12-14T02:21:53Z DEBUG redis keyspace hit rate 0.25
+2026-12-14T02:21:54Z INFO  redis client connected id=9519
+2026-12-14T02:21:55Z DEBUG redis client connected id=995
+2026-12-14T02:21:56Z INFO  redis keyspace hit rate 0.68
+2026-12-14T02:21:58Z INFO  redis bgsave completed in 13ms
+2026-12-14T02:21:59Z DEBUG redis WARN  used_memory approaching maxmemory
+2026-12-14T02:22:00Z INFO  redis keyspace hit rate 0.10
+2026-12-14T02:22:02Z INFO  redis client connected id=8350
+2026-12-14T02:22:04Z DEBUG redis bgsave completed in 226ms
+2026-12-14T02:22:06Z DEBUG redis client connected id=8382
+2026-12-14T02:22:07Z INFO  redis bgsave completed in 21ms
+2026-12-14T02:22:08Z INFO  redis keyspace hit rate 0.87
+2026-12-14T02:22:11Z INFO  redis bgsave completed in 190ms
+2026-12-14T02:22:12Z INFO  redis keyspace hit rate 0.96
+2026-12-14T02:22:14Z INFO  redis keyspace hit rate 0.66
+2026-12-14T02:22:14Z DEBUG redis WARN  used_memory approaching maxmemory
+2026-12-14T02:22:17Z DEBUG redis client connected id=7893
+2026-12-14T02:22:20Z INFO  redis bgsave completed in 267ms
+2026-12-14T02:22:21Z INFO  redis client connected id=6836
+2026-12-14T02:22:21Z DEBUG redis bgsave completed in 297ms
+2026-12-14T02:22:24Z DEBUG redis client connected id=5156
+2026-12-14T02:22:25Z DEBUG redis WARN  used_memory approaching maxmemory
+2026-12-14T02:22:28Z INFO  redis keyspace hit rate 0.70
+2026-12-14T02:22:30Z INFO  redis keyspace hit rate 0.87
+2026-12-14T02:22:33Z INFO  redis bgsave completed in 8ms
+2026-12-14T02:22:34Z DEBUG redis client connected id=5208
+2026-12-14T02:22:36Z DEBUG redis WARN  slowlog entry 554ms
+2026-12-14T02:22:37Z INFO  redis bgsave completed in 153ms
+2026-12-14T02:22:38Z INFO  redis client connected id=9827
+2026-12-14T02:22:40Z INFO  redis client connected id=1577
+2026-12-14T02:22:42Z INFO  redis keyspace hit rate 0.83
+2026-12-14T02:22:44Z INFO  redis client connected id=5009
+2026-12-14T02:22:46Z DEBUG redis keyspace hit rate 0.74
+2026-12-14T02:22:48Z INFO  redis WARN  used_memory approaching maxmemory
+2026-12-14T02:22:49Z DEBUG redis client connected id=615
+2026-12-14T02:22:50Z DEBUG redis client connected id=999
+2026-12-14T02:22:52Z INFO  redis client connected id=1220
+2026-12-14T02:22:53Z INFO  redis bgsave completed in 294ms
+2026-12-14T02:22:54Z INFO  redis bgsave completed in 181ms
+2026-12-14T02:22:55Z INFO  redis bgsave completed in 59ms
+2026-12-14T02:22:56Z DEBUG redis keyspace hit rate 0.91
+2026-12-14T02:22:57Z INFO  redis client connected id=7518
+2026-12-14T02:22:58Z INFO  redis client connected id=1773
+2026-12-14T02:23:00Z DEBUG redis keyspace hit rate 0.32
+2026-12-14T02:23:02Z INFO  redis bgsave completed in 374ms
+2026-12-14T02:23:03Z INFO  redis bgsave completed in 332ms
+2026-12-14T02:23:03Z DEBUG redis client connected id=5780
+2026-12-14T02:23:06Z INFO  redis client connected id=412
+2026-12-14T02:23:09Z DEBUG redis client connected id=1421
+2026-12-14T02:23:09Z DEBUG redis client connected id=7742

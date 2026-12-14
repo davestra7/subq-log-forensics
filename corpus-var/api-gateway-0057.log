@@ -1,0 +1,400 @@
+2026-12-14T06:39:00Z INFO  api-gateway GET /v1/users/{id} 200 143ms
+2026-12-14T06:39:00Z DEBUG api-gateway worker 7208 finished batch in 129ms
+2026-12-14T06:39:02Z DEBUG api-gateway POST /v1/checkout 200 202ms
+2026-12-14T06:39:05Z INFO  api-gateway worker 9969 finished batch in 317ms
+2026-12-14T06:39:07Z INFO  api-gateway cache hit ratio 0.34
+2026-12-14T06:39:08Z DEBUG api-gateway GET /v1/users/{id} 200 283ms
+2026-12-14T06:39:11Z INFO  api-gateway worker 6616 finished batch in 103ms
+2026-12-14T06:39:13Z INFO  api-gateway GET /v1/orders 200 250ms
+2026-12-14T06:39:15Z DEBUG api-gateway worker 168 finished batch in 251ms
+2026-12-14T06:39:15Z INFO  api-gateway GET /v1/orders 200 389ms
+2026-12-14T06:39:17Z DEBUG api-gateway POST /v1/checkout 200 371ms
+2026-12-14T06:39:19Z DEBUG api-gateway GET /v1/users/{id} 200 305ms
+2026-12-14T06:39:20Z INFO  api-gateway POST /v1/checkout 200 241ms
+2026-12-14T06:39:20Z INFO  api-gateway GET /v1/orders 200 63ms
+2026-12-14T06:39:21Z DEBUG api-gateway worker 9945 finished batch in 250ms
+2026-12-14T06:39:21Z INFO  api-gateway worker 8951 finished batch in 223ms
+2026-12-14T06:39:24Z INFO  api-gateway GET /v1/users/{id} 200 178ms
+2026-12-14T06:39:24Z DEBUG api-gateway cache hit ratio 0.19
+2026-12-14T06:39:27Z INFO  api-gateway WARN  retrying upstream payments attempt 158
+2026-12-14T06:39:30Z DEBUG api-gateway GET /v1/users/{id} 200 394ms
+2026-12-14T06:39:32Z INFO  api-gateway POST /v1/checkout 200 215ms
+2026-12-14T06:39:33Z INFO  api-gateway GET /v1/users/{id} 200 315ms
+2026-12-14T06:39:33Z INFO  api-gateway cache hit ratio 0.84
+2026-12-14T06:39:35Z INFO  api-gateway GET /v1/orders 200 305ms
+2026-12-14T06:39:36Z DEBUG api-gateway POST /v1/checkout 200 90ms
+2026-12-14T06:39:37Z DEBUG api-gateway GET /v1/orders 200 178ms
+2026-12-14T06:39:38Z INFO  api-gateway POST /v1/checkout 200 281ms
+2026-12-14T06:39:38Z INFO  api-gateway cache hit ratio 0.64
+2026-12-14T06:39:41Z INFO  api-gateway GET /v1/users/{id} 200 149ms
+2026-12-14T06:39:42Z DEBUG api-gateway POST /v1/checkout 200 364ms
+2026-12-14T06:39:44Z DEBUG api-gateway WARN  retrying upstream payments attempt 155
+2026-12-14T06:39:46Z DEBUG api-gateway GET /v1/users/{id} 200 398ms
+2026-12-14T06:39:48Z DEBUG api-gateway WARN  retrying upstream payments attempt 217
+2026-12-14T06:39:49Z INFO  api-gateway worker 5066 finished batch in 372ms
+2026-12-14T06:39:51Z INFO  api-gateway GET /v1/orders 200 239ms
+2026-12-14T06:39:52Z INFO  api-gateway worker 8186 finished batch in 143ms
+2026-12-14T06:39:53Z DEBUG api-gateway cache hit ratio 0.66
+2026-12-14T06:39:54Z INFO  api-gateway worker 124 finished batch in 47ms
+2026-12-14T06:39:54Z DEBUG api-gateway worker 9358 finished batch in 373ms
+2026-12-14T06:39:55Z DEBUG api-gateway GET /v1/orders 200 330ms
+2026-12-14T06:39:57Z INFO  api-gateway cache hit ratio 0.91
+2026-12-14T06:40:00Z INFO  api-gateway cache hit ratio 0.23
+2026-12-14T06:40:02Z INFO  api-gateway GET /v1/users/{id} 200 352ms
+2026-12-14T06:40:03Z DEBUG api-gateway cache hit ratio 0.44
+2026-12-14T06:40:05Z DEBUG api-gateway GET /v1/users/{id} 200 317ms
+2026-12-14T06:40:06Z INFO  api-gateway POST /v1/checkout 200 159ms
+2026-12-14T06:40:07Z INFO  api-gateway GET /v1/users/{id} 200 84ms
+2026-12-14T06:40:10Z INFO  api-gateway cache hit ratio 0.30
+2026-12-14T06:40:12Z INFO  api-gateway POST /v1/checkout 200 294ms
+2026-12-14T06:40:15Z INFO  api-gateway GET /v1/orders 200 53ms
+2026-12-14T06:40:15Z DEBUG api-gateway GET /v1/users/{id} 200 279ms
+2026-12-14T06:40:17Z INFO  api-gateway POST /v1/checkout 200 149ms
+2026-12-14T06:40:19Z INFO  api-gateway POST /v1/checkout 200 362ms
+2026-12-14T06:40:20Z INFO  api-gateway WARN  retrying upstream payments attempt 972
+2026-12-14T06:40:21Z INFO  api-gateway GET /v1/users/{id} 200 203ms
+2026-12-14T06:40:21Z INFO  api-gateway GET /v1/users/{id} 200 352ms
+2026-12-14T06:40:21Z INFO  api-gateway worker 5905 finished batch in 230ms
+2026-12-14T06:40:22Z DEBUG api-gateway GET /v1/users/{id} 200 313ms
+2026-12-14T06:40:23Z INFO  api-gateway POST /v1/checkout 200 297ms
+2026-12-14T06:40:26Z DEBUG api-gateway GET /v1/orders 200 91ms
+2026-12-14T06:40:27Z INFO  api-gateway GET /v1/users/{id} 200 56ms
+2026-12-14T06:40:28Z INFO  api-gateway cache hit ratio 0.98
+2026-12-14T06:40:30Z INFO  api-gateway cache hit ratio 0.74
+2026-12-14T06:40:33Z DEBUG api-gateway worker 6897 finished batch in 226ms
+2026-12-14T06:40:36Z INFO  api-gateway GET /v1/users/{id} 200 259ms
+2026-12-14T06:40:37Z INFO  api-gateway worker 7812 finished batch in 168ms
+2026-12-14T06:40:38Z INFO  api-gateway GET /v1/orders 200 246ms
+2026-12-14T06:40:39Z DEBUG api-gateway cache hit ratio 0.84
+2026-12-14T06:40:40Z INFO  api-gateway GET /v1/users/{id} 200 157ms
+2026-12-14T06:40:42Z DEBUG api-gateway GET /v1/users/{id} 200 214ms
+2026-12-14T06:40:44Z INFO  api-gateway worker 8655 finished batch in 220ms
+2026-12-14T06:40:46Z INFO  api-gateway GET /v1/orders 200 361ms
+2026-12-14T06:40:47Z DEBUG api-gateway POST /v1/checkout 200 379ms
+2026-12-14T06:40:47Z DEBUG api-gateway worker 7689 finished batch in 239ms
+2026-12-14T06:40:50Z DEBUG api-gateway worker 9386 finished batch in 236ms
+2026-12-14T06:40:53Z INFO  api-gateway cache hit ratio 0.15
+2026-12-14T06:40:55Z INFO  api-gateway cache hit ratio 0.63
+2026-12-14T06:40:56Z INFO  api-gateway POST /v1/checkout 200 389ms
+2026-12-14T06:40:57Z INFO  api-gateway cache hit ratio 0.65
+2026-12-14T06:40:58Z INFO  api-gateway GET /v1/users/{id} 200 314ms
+2026-12-14T06:40:59Z INFO  api-gateway GET /v1/users/{id} 200 141ms
+2026-12-14T06:40:59Z DEBUG api-gateway GET /v1/users/{id} 200 400ms
+2026-12-14T06:41:00Z INFO  api-gateway GET /v1/orders 200 207ms
+2026-12-14T06:41:03Z INFO  api-gateway worker 1130 finished batch in 19ms
+2026-12-14T06:41:05Z INFO  api-gateway GET /v1/orders 200 360ms
+2026-12-14T06:41:08Z DEBUG api-gateway POST /v1/checkout 200 218ms
+2026-12-14T06:41:09Z INFO  api-gateway GET /v1/users/{id} 200 192ms
+2026-12-14T06:41:10Z DEBUG api-gateway POST /v1/checkout 200 80ms
+2026-12-14T06:41:12Z DEBUG api-gateway POST /v1/checkout 200 65ms
+2026-12-14T06:41:13Z INFO  api-gateway worker 6843 finished batch in 321ms
+2026-12-14T06:41:15Z DEBUG api-gateway GET /v1/users/{id} 200 86ms
+2026-12-14T06:41:15Z INFO  api-gateway cache hit ratio 0.52
+2026-12-14T06:41:16Z INFO  api-gateway POST /v1/checkout 200 256ms
+2026-12-14T06:41:18Z INFO  api-gateway GET /v1/orders 200 175ms
+2026-12-14T06:41:19Z DEBUG api-gateway cache hit ratio 0.20
+2026-12-14T06:41:19Z INFO  api-gateway GET /v1/users/{id} 200 129ms
+2026-12-14T06:41:20Z INFO  api-gateway cache hit ratio 0.61
+2026-12-14T06:41:21Z DEBUG api-gateway worker 431 finished batch in 274ms
+2026-12-14T06:41:23Z INFO  api-gateway GET /v1/users/{id} 200 70ms
+2026-12-14T06:41:25Z INFO  api-gateway worker 1389 finished batch in 357ms
+2026-12-14T06:41:26Z INFO  api-gateway GET /v1/users/{id} 200 307ms
+2026-12-14T06:41:27Z DEBUG api-gateway POST /v1/checkout 200 190ms
+2026-12-14T06:41:30Z DEBUG api-gateway POST /v1/checkout 200 3ms
+2026-12-14T06:41:31Z INFO  api-gateway GET /v1/orders 200 27ms
+2026-12-14T06:41:33Z INFO  api-gateway WARN  slow query 1215ms on orders_pkey
+2026-12-14T06:41:33Z INFO  api-gateway POST /v1/checkout 200 142ms
+2026-12-14T06:41:35Z INFO  api-gateway cache hit ratio 0.64
+2026-12-14T06:41:36Z INFO  api-gateway GET /v1/users/{id} 200 278ms
+2026-12-14T06:41:39Z INFO  api-gateway worker 8063 finished batch in 160ms
+2026-12-14T06:41:40Z INFO  api-gateway GET /v1/users/{id} 200 31ms
+2026-12-14T06:41:42Z INFO  api-gateway GET /v1/users/{id} 200 231ms
+2026-12-14T06:41:45Z DEBUG api-gateway cache hit ratio 0.99
+2026-12-14T06:41:48Z DEBUG api-gateway POST /v1/checkout 200 129ms
+2026-12-14T06:41:50Z DEBUG api-gateway worker 8123 finished batch in 384ms
+2026-12-14T06:41:50Z DEBUG api-gateway worker 624 finished batch in 18ms
+2026-12-14T06:41:53Z DEBUG api-gateway cache hit ratio 0.40
+2026-12-14T06:41:53Z INFO  api-gateway POST /v1/checkout 200 96ms
+2026-12-14T06:41:55Z INFO  api-gateway GET /v1/users/{id} 200 395ms
+2026-12-14T06:41:57Z INFO  api-gateway cache hit ratio 0.62
+2026-12-14T06:41:57Z INFO  api-gateway cache hit ratio 0.91
+2026-12-14T06:42:00Z INFO  api-gateway POST /v1/checkout 200 354ms
+2026-12-14T06:42:01Z DEBUG api-gateway GET /v1/orders 200 309ms
+2026-12-14T06:42:02Z INFO  api-gateway GET /v1/users/{id} 200 229ms
+2026-12-14T06:42:03Z INFO  api-gateway GET /v1/orders 200 208ms
+2026-12-14T06:42:03Z INFO  api-gateway worker 5259 finished batch in 275ms
+2026-12-14T06:42:05Z INFO  api-gateway GET /v1/users/{id} 200 306ms
+2026-12-14T06:42:08Z INFO  api-gateway WARN  retrying upstream payments attempt 573
+2026-12-14T06:42:10Z INFO  api-gateway GET /v1/orders 200 125ms
+2026-12-14T06:42:11Z DEBUG api-gateway GET /v1/orders 200 89ms
+2026-12-14T06:42:14Z DEBUG api-gateway cache hit ratio 0.96
+2026-12-14T06:42:15Z INFO  api-gateway GET /v1/orders 200 398ms
+2026-12-14T06:42:17Z INFO  api-gateway cache hit ratio 0.85
+2026-12-14T06:42:20Z DEBUG api-gateway GET /v1/users/{id} 200 352ms
+2026-12-14T06:42:23Z INFO  api-gateway POST /v1/checkout 200 385ms
+2026-12-14T06:42:23Z INFO  api-gateway GET /v1/orders 200 19ms
+2026-12-14T06:42:25Z DEBUG api-gateway GET /v1/users/{id} 200 170ms
+2026-12-14T06:42:27Z INFO  api-gateway GET /v1/orders 200 294ms
+2026-12-14T06:42:27Z DEBUG api-gateway worker 650 finished batch in 35ms
+2026-12-14T06:42:28Z INFO  api-gateway worker 2622 finished batch in 27ms
+2026-12-14T06:42:29Z INFO  api-gateway POST /v1/checkout 200 317ms
+2026-12-14T06:42:30Z DEBUG api-gateway GET /v1/users/{id} 200 117ms
+2026-12-14T06:42:31Z INFO  api-gateway POST /v1/checkout 200 163ms
+2026-12-14T06:42:32Z INFO  api-gateway worker 7743 finished batch in 252ms
+2026-12-14T06:42:33Z DEBUG api-gateway GET /v1/orders 200 350ms
+2026-12-14T06:42:33Z DEBUG api-gateway cache hit ratio 0.68
+2026-12-14T06:42:34Z INFO  api-gateway cache hit ratio 0.30
+2026-12-14T06:42:34Z DEBUG api-gateway GET /v1/orders 200 106ms
+2026-12-14T06:42:35Z DEBUG api-gateway worker 4214 finished batch in 28ms
+2026-12-14T06:42:37Z INFO  api-gateway WARN  slow query 1261ms on orders_pkey
+2026-12-14T06:42:37Z INFO  api-gateway cache hit ratio 0.53
+2026-12-14T06:42:39Z INFO  api-gateway worker 2654 finished batch in 399ms
+2026-12-14T06:42:39Z INFO  api-gateway POST /v1/checkout 200 117ms
+2026-12-14T06:42:42Z INFO  api-gateway worker 8254 finished batch in 137ms
+2026-12-14T06:42:43Z DEBUG api-gateway worker 2074 finished batch in 100ms
+2026-12-14T06:42:44Z INFO  api-gateway GET /v1/orders 200 238ms
+2026-12-14T06:42:44Z INFO  api-gateway POST /v1/checkout 200 247ms
+2026-12-14T06:42:46Z INFO  api-gateway cache hit ratio 0.49
+2026-12-14T06:42:48Z DEBUG api-gateway cache hit ratio 0.48
+2026-12-14T06:42:50Z INFO  api-gateway GET /v1/users/{id} 200 6ms
+2026-12-14T06:42:51Z INFO  api-gateway POST /v1/checkout 200 68ms
+2026-12-14T06:42:52Z INFO  api-gateway POST /v1/checkout 200 53ms
+2026-12-14T06:42:55Z DEBUG api-gateway GET /v1/orders 200 54ms
+2026-12-14T06:42:57Z DEBUG api-gateway GET /v1/users/{id} 200 29ms
+2026-12-14T06:42:58Z INFO  api-gateway GET /v1/orders 200 207ms
+2026-12-14T06:43:01Z DEBUG api-gateway GET /v1/orders 200 326ms
+2026-12-14T06:43:01Z INFO  api-gateway POST /v1/checkout 200 206ms
+2026-12-14T06:43:01Z DEBUG api-gateway cache hit ratio 0.17
+2026-12-14T06:43:02Z INFO  api-gateway GET /v1/users/{id} 200 125ms
+2026-12-14T06:43:05Z INFO  api-gateway GET /v1/orders 200 154ms
+2026-12-14T06:43:07Z INFO  api-gateway worker 2376 finished batch in 4ms
+2026-12-14T06:43:08Z DEBUG api-gateway POST /v1/checkout 200 269ms
+2026-12-14T06:43:11Z DEBUG api-gateway cache hit ratio 0.79
+2026-12-14T06:43:12Z DEBUG api-gateway GET /v1/users/{id} 200 10ms
+2026-12-14T06:43:14Z DEBUG api-gateway GET /v1/users/{id} 200 391ms
+2026-12-14T06:43:16Z INFO  api-gateway worker 9224 finished batch in 197ms
+2026-12-14T06:43:17Z INFO  api-gateway POST /v1/checkout 200 142ms
+2026-12-14T06:43:19Z INFO  api-gateway GET /v1/users/{id} 200 14ms
+2026-12-14T06:43:21Z INFO  api-gateway WARN  retrying upstream payments attempt 55
+2026-12-14T06:43:21Z DEBUG api-gateway POST /v1/checkout 200 335ms
+2026-12-14T06:43:23Z DEBUG api-gateway GET /v1/orders 200 303ms
+2026-12-14T06:43:26Z INFO  api-gateway cache hit ratio 0.94
+2026-12-14T06:43:28Z DEBUG api-gateway GET /v1/orders 200 43ms
+2026-12-14T06:43:29Z INFO  api-gateway worker 3239 finished batch in 79ms
+2026-12-14T06:43:29Z DEBUG api-gateway WARN  retrying upstream payments attempt 792
+2026-12-14T06:43:31Z DEBUG api-gateway worker 4563 finished batch in 310ms
+2026-12-14T06:43:34Z INFO  api-gateway cache hit ratio 0.51
+2026-12-14T06:43:35Z INFO  api-gateway cache hit ratio 0.15
+2026-12-14T06:43:35Z DEBUG api-gateway WARN  slow query 1247ms on orders_pkey
+2026-12-14T06:43:38Z INFO  api-gateway GET /v1/users/{id} 200 35ms
+2026-12-14T06:43:38Z INFO  api-gateway worker 3949 finished batch in 366ms
+2026-12-14T06:43:40Z DEBUG api-gateway worker 6965 finished batch in 280ms
+2026-12-14T06:43:41Z INFO  api-gateway worker 2905 finished batch in 297ms
+2026-12-14T06:43:42Z INFO  api-gateway worker 2837 finished batch in 275ms
+2026-12-14T06:43:44Z DEBUG api-gateway GET /v1/orders 200 247ms
+2026-12-14T06:43:46Z DEBUG api-gateway GET /v1/orders 200 275ms
+2026-12-14T06:43:47Z DEBUG api-gateway GET /v1/users/{id} 200 389ms
+2026-12-14T06:43:47Z DEBUG api-gateway GET /v1/orders 200 181ms
+2026-12-14T06:43:48Z DEBUG api-gateway GET /v1/orders 200 317ms
+2026-12-14T06:43:50Z INFO  api-gateway worker 2810 finished batch in 155ms
+2026-12-14T06:43:50Z INFO  api-gateway GET /v1/orders 200 359ms
+2026-12-14T06:43:51Z INFO  api-gateway GET /v1/users/{id} 200 381ms
+2026-12-14T06:43:51Z INFO  api-gateway POST /v1/checkout 200 101ms
+2026-12-14T06:43:52Z DEBUG api-gateway POST /v1/checkout 200 174ms
+2026-12-14T06:43:53Z DEBUG api-gateway POST /v1/checkout 200 148ms
+2026-12-14T06:43:55Z INFO  api-gateway GET /v1/users/{id} 200 323ms
+2026-12-14T06:43:56Z INFO  api-gateway GET /v1/orders 200 35ms
+2026-12-14T06:43:57Z DEBUG api-gateway GET /v1/orders 200 365ms
+2026-12-14T06:43:58Z DEBUG api-gateway worker 2848 finished batch in 105ms
+2026-12-14T06:44:00Z INFO  api-gateway GET /v1/orders 200 62ms
+2026-12-14T06:44:00Z DEBUG api-gateway cache hit ratio 0.40
+2026-12-14T06:44:01Z DEBUG api-gateway cache hit ratio 0.79
+2026-12-14T06:44:02Z DEBUG api-gateway worker 3833 finished batch in 330ms
+2026-12-14T06:44:03Z INFO  api-gateway GET /v1/orders 200 28ms
+2026-12-14T06:44:06Z INFO  api-gateway GET /v1/orders 200 209ms
+2026-12-14T06:44:07Z DEBUG api-gateway GET /v1/orders 200 377ms
+2026-12-14T06:44:08Z INFO  api-gateway POST /v1/checkout 200 69ms
+2026-12-14T06:44:10Z INFO  api-gateway worker 8658 finished batch in 156ms
+2026-12-14T06:44:13Z DEBUG api-gateway worker 3265 finished batch in 208ms
+2026-12-14T06:44:15Z DEBUG api-gateway GET /v1/users/{id} 200 215ms
+2026-12-14T06:44:17Z INFO  api-gateway cache hit ratio 0.62
+2026-12-14T06:44:18Z INFO  api-gateway POST /v1/checkout 200 289ms
+2026-12-14T06:44:18Z INFO  api-gateway GET /v1/orders 200 67ms
+2026-12-14T06:44:19Z DEBUG api-gateway GET /v1/users/{id} 200 290ms
+2026-12-14T06:44:19Z INFO  api-gateway cache hit ratio 0.67
+2026-12-14T06:44:22Z DEBUG api-gateway worker 9719 finished batch in 281ms
+2026-12-14T06:44:24Z DEBUG api-gateway worker 8668 finished batch in 86ms
+2026-12-14T06:44:25Z DEBUG api-gateway cache hit ratio 0.70
+2026-12-14T06:44:28Z INFO  api-gateway GET /v1/orders 200 69ms
+2026-12-14T06:44:28Z INFO  api-gateway GET /v1/orders 200 175ms
+2026-12-14T06:44:30Z INFO  api-gateway POST /v1/checkout 200 133ms
+2026-12-14T06:44:33Z DEBUG api-gateway WARN  retrying upstream payments attempt 473
+2026-12-14T06:44:34Z DEBUG api-gateway worker 4730 finished batch in 164ms
+2026-12-14T06:44:34Z DEBUG api-gateway GET /v1/users/{id} 200 310ms
+2026-12-14T06:44:35Z INFO  api-gateway cache hit ratio 0.41
+2026-12-14T06:44:37Z INFO  api-gateway POST /v1/checkout 200 307ms
+2026-12-14T06:44:38Z INFO  api-gateway worker 7811 finished batch in 319ms
+2026-12-14T06:44:40Z DEBUG api-gateway worker 448 finished batch in 53ms
+2026-12-14T06:44:41Z INFO  api-gateway worker 1626 finished batch in 374ms
+2026-12-14T06:44:43Z INFO  api-gateway POST /v1/checkout 200 303ms
+2026-12-14T06:44:44Z INFO  api-gateway POST /v1/checkout 200 26ms
+2026-12-14T06:44:45Z DEBUG api-gateway cache hit ratio 0.79
+2026-12-14T06:44:45Z INFO  api-gateway cache hit ratio 0.74
+2026-12-14T06:44:46Z INFO  api-gateway POST /v1/checkout 200 175ms
+2026-12-14T06:44:48Z INFO  api-gateway POST /v1/checkout 200 337ms
+2026-12-14T06:44:49Z INFO  api-gateway POST /v1/checkout 200 50ms
+2026-12-14T06:44:50Z INFO  api-gateway worker 1022 finished batch in 349ms
+2026-12-14T06:44:51Z INFO  api-gateway worker 4828 finished batch in 194ms
+2026-12-14T06:44:53Z INFO  api-gateway worker 176 finished batch in 297ms
+2026-12-14T06:44:55Z INFO  api-gateway POST /v1/checkout 200 89ms
+2026-12-14T06:44:55Z DEBUG api-gateway GET /v1/orders 200 218ms
+2026-12-14T06:44:55Z DEBUG api-gateway GET /v1/orders 200 94ms
+2026-12-14T06:44:57Z DEBUG api-gateway worker 7669 finished batch in 123ms
+2026-12-14T06:44:59Z DEBUG api-gateway worker 7291 finished batch in 164ms
+2026-12-14T06:45:02Z INFO  api-gateway cache hit ratio 0.67
+2026-12-14T06:45:04Z INFO  api-gateway POST /v1/checkout 200 384ms
+2026-12-14T06:45:06Z INFO  api-gateway GET /v1/users/{id} 200 183ms
+2026-12-14T06:45:09Z INFO  api-gateway worker 6161 finished batch in 59ms
+2026-12-14T06:45:10Z DEBUG api-gateway worker 5821 finished batch in 15ms
+2026-12-14T06:45:13Z INFO  api-gateway GET /v1/orders 200 5ms
+2026-12-14T06:45:13Z INFO  api-gateway WARN  slow query 1228ms on orders_pkey
+2026-12-14T06:45:16Z INFO  api-gateway GET /v1/users/{id} 200 321ms
+2026-12-14T06:45:17Z DEBUG api-gateway GET /v1/orders 200 228ms
+2026-12-14T06:45:20Z INFO  api-gateway worker 8923 finished batch in 26ms
+2026-12-14T06:45:20Z INFO  api-gateway worker 3920 finished batch in 47ms
+2026-12-14T06:45:21Z INFO  api-gateway GET /v1/orders 200 172ms
+2026-12-14T06:45:24Z INFO  api-gateway GET /v1/users/{id} 200 156ms
+2026-12-14T06:45:25Z INFO  api-gateway POST /v1/checkout 200 328ms
+2026-12-14T06:45:28Z INFO  api-gateway GET /v1/orders 200 90ms
+2026-12-14T06:45:28Z DEBUG api-gateway cache hit ratio 0.33
+2026-12-14T06:45:28Z DEBUG api-gateway POST /v1/checkout 200 303ms
+2026-12-14T06:45:29Z INFO  api-gateway cache hit ratio 0.54
+2026-12-14T06:45:30Z INFO  api-gateway POST /v1/checkout 200 266ms
+2026-12-14T06:45:31Z INFO  api-gateway POST /v1/checkout 200 73ms
+2026-12-14T06:45:32Z DEBUG api-gateway POST /v1/checkout 200 238ms
+2026-12-14T06:45:33Z DEBUG api-gateway GET /v1/users/{id} 200 277ms
+2026-12-14T06:45:35Z INFO  api-gateway POST /v1/checkout 200 349ms
+2026-12-14T06:45:38Z DEBUG api-gateway cache hit ratio 0.17
+2026-12-14T06:45:40Z DEBUG api-gateway GET /v1/orders 200 349ms
+2026-12-14T06:45:43Z INFO  api-gateway GET /v1/orders 200 318ms
+2026-12-14T06:45:45Z DEBUG api-gateway GET /v1/orders 200 321ms
+2026-12-14T06:45:48Z DEBUG api-gateway GET /v1/orders 200 377ms
+2026-12-14T06:45:49Z DEBUG api-gateway cache hit ratio 0.12
+2026-12-14T06:45:51Z DEBUG api-gateway GET /v1/users/{id} 200 389ms
+2026-12-14T06:45:52Z DEBUG api-gateway GET /v1/orders 200 220ms
+2026-12-14T06:45:55Z INFO  api-gateway POST /v1/checkout 200 159ms
+2026-12-14T06:45:56Z INFO  api-gateway cache hit ratio 0.23
+2026-12-14T06:45:56Z INFO  api-gateway POST /v1/checkout 200 258ms
+2026-12-14T06:45:57Z DEBUG api-gateway GET /v1/orders 200 222ms
+2026-12-14T06:45:58Z INFO  api-gateway POST /v1/checkout 200 283ms
+2026-12-14T06:46:00Z DEBUG api-gateway cache hit ratio 0.35
+2026-12-14T06:46:03Z INFO  api-gateway GET /v1/users/{id} 200 134ms
+2026-12-14T06:46:05Z DEBUG api-gateway worker 8817 finished batch in 239ms
+2026-12-14T06:46:07Z DEBUG api-gateway GET /v1/orders 200 229ms
+2026-12-14T06:46:08Z INFO  api-gateway POST /v1/checkout 200 368ms
+2026-12-14T06:46:08Z DEBUG api-gateway cache hit ratio 0.12
+2026-12-14T06:46:10Z DEBUG api-gateway worker 8552 finished batch in 149ms
+2026-12-14T06:46:12Z DEBUG api-gateway POST /v1/checkout 200 31ms
+2026-12-14T06:46:14Z INFO  api-gateway cache hit ratio 0.14
+2026-12-14T06:46:15Z INFO  api-gateway cache hit ratio 0.78
+2026-12-14T06:46:18Z INFO  api-gateway GET /v1/users/{id} 200 299ms
+2026-12-14T06:46:20Z INFO  api-gateway cache hit ratio 0.21
+2026-12-14T06:46:20Z INFO  api-gateway GET /v1/orders 200 181ms
+2026-12-14T06:46:23Z DEBUG api-gateway POST /v1/checkout 200 217ms
+2026-12-14T06:46:26Z DEBUG api-gateway worker 4406 finished batch in 213ms
+2026-12-14T06:46:27Z INFO  api-gateway GET /v1/orders 200 240ms
+2026-12-14T06:46:28Z INFO  api-gateway worker 9001 finished batch in 356ms
+2026-12-14T06:46:31Z DEBUG api-gateway POST /v1/checkout 200 2ms
+2026-12-14T06:46:32Z INFO  api-gateway cache hit ratio 0.32
+2026-12-14T06:46:33Z DEBUG api-gateway POST /v1/checkout 200 274ms
+2026-12-14T06:46:35Z DEBUG api-gateway cache hit ratio 0.27
+2026-12-14T06:46:38Z INFO  api-gateway cache hit ratio 0.28
+2026-12-14T06:46:40Z DEBUG api-gateway GET /v1/orders 200 163ms
+2026-12-14T06:46:41Z DEBUG api-gateway cache hit ratio 0.73
+2026-12-14T06:46:44Z INFO  api-gateway GET /v1/users/{id} 200 63ms
+2026-12-14T06:46:46Z DEBUG api-gateway POST /v1/checkout 200 164ms
+2026-12-14T06:46:46Z INFO  api-gateway POST /v1/checkout 200 151ms
+2026-12-14T06:46:48Z INFO  api-gateway POST /v1/checkout 200 340ms
+2026-12-14T06:46:50Z INFO  api-gateway worker 2620 finished batch in 113ms
+2026-12-14T06:46:52Z DEBUG api-gateway GET /v1/users/{id} 200 168ms
+2026-12-14T06:46:53Z INFO  api-gateway cache hit ratio 0.12
+2026-12-14T06:46:54Z INFO  api-gateway POST /v1/checkout 200 33ms
+2026-12-14T06:46:55Z INFO  api-gateway GET /v1/users/{id} 200 215ms
+2026-12-14T06:46:58Z DEBUG api-gateway GET /v1/orders 200 183ms
+2026-12-14T06:46:59Z DEBUG api-gateway cache hit ratio 0.29
+2026-12-14T06:47:01Z DEBUG api-gateway POST /v1/checkout 200 67ms
+2026-12-14T06:47:03Z INFO  api-gateway worker 6940 finished batch in 157ms
+2026-12-14T06:47:05Z INFO  api-gateway GET /v1/users/{id} 200 385ms
+2026-12-14T06:47:08Z DEBUG api-gateway GET /v1/orders 200 150ms
+2026-12-14T06:47:09Z INFO  api-gateway GET /v1/orders 200 152ms
+2026-12-14T06:47:10Z DEBUG api-gateway POST /v1/checkout 200 32ms
+2026-12-14T06:47:11Z INFO  api-gateway GET /v1/orders 200 84ms
+2026-12-14T06:47:13Z DEBUG api-gateway POST /v1/checkout 200 360ms
+2026-12-14T06:47:13Z DEBUG api-gateway POST /v1/checkout 200 269ms
+2026-12-14T06:47:16Z DEBUG api-gateway GET /v1/orders 200 61ms
+2026-12-14T06:47:16Z DEBUG api-gateway POST /v1/checkout 200 397ms
+2026-12-14T06:47:18Z INFO  api-gateway GET /v1/orders 200 327ms
+2026-12-14T06:47:19Z DEBUG api-gateway GET /v1/users/{id} 200 378ms
+2026-12-14T06:47:20Z DEBUG api-gateway cache hit ratio 0.85
+2026-12-14T06:47:20Z DEBUG api-gateway worker 5724 finished batch in 47ms
+2026-12-14T06:47:22Z INFO  api-gateway GET /v1/orders 200 268ms
+2026-12-14T06:47:25Z DEBUG api-gateway POST /v1/checkout 200 301ms
+2026-12-14T06:47:27Z DEBUG api-gateway cache hit ratio 0.91
+2026-12-14T06:47:27Z INFO  api-gateway worker 3642 finished batch in 366ms
+2026-12-14T06:47:29Z INFO  api-gateway worker 6636 finished batch in 347ms
+2026-12-14T06:47:32Z INFO  api-gateway worker 4438 finished batch in 399ms
+2026-12-14T06:47:33Z DEBUG api-gateway worker 6158 finished batch in 239ms
+2026-12-14T06:47:33Z INFO  api-gateway POST /v1/checkout 200 311ms
+2026-12-14T06:47:35Z DEBUG api-gateway GET /v1/users/{id} 200 108ms
+2026-12-14T06:47:36Z DEBUG api-gateway worker 3633 finished batch in 182ms
+2026-12-14T06:47:39Z INFO  api-gateway cache hit ratio 0.54
+2026-12-14T06:47:41Z INFO  api-gateway cache hit ratio 0.54
+2026-12-14T06:47:41Z INFO  api-gateway GET /v1/orders 200 41ms
+2026-12-14T06:47:44Z INFO  api-gateway worker 6155 finished batch in 25ms
+2026-12-14T06:47:46Z DEBUG api-gateway POST /v1/checkout 200 163ms
+2026-12-14T06:47:47Z DEBUG api-gateway worker 9160 finished batch in 14ms
+2026-12-14T06:47:49Z INFO  api-gateway worker 9748 finished batch in 99ms
+2026-12-14T06:47:51Z DEBUG api-gateway GET /v1/orders 200 388ms
+2026-12-14T06:47:52Z INFO  api-gateway POST /v1/checkout 200 196ms
+2026-12-14T06:47:54Z INFO  api-gateway POST /v1/checkout 200 301ms
+2026-12-14T06:47:56Z INFO  api-gateway GET /v1/users/{id} 200 361ms
+2026-12-14T06:47:56Z INFO  api-gateway GET /v1/users/{id} 200 307ms
+2026-12-14T06:47:58Z INFO  api-gateway POST /v1/checkout 200 179ms
+2026-12-14T06:48:00Z INFO  api-gateway cache hit ratio 0.66
+2026-12-14T06:48:01Z DEBUG api-gateway GET /v1/orders 200 286ms
+2026-12-14T06:48:03Z INFO  api-gateway GET /v1/users/{id} 200 307ms
+2026-12-14T06:48:03Z DEBUG api-gateway WARN  slow query 1244ms on orders_pkey
+2026-12-14T06:48:06Z INFO  api-gateway GET /v1/orders 200 128ms
+2026-12-14T06:48:07Z INFO  api-gateway POST /v1/checkout 200 156ms
+2026-12-14T06:48:10Z DEBUG api-gateway GET /v1/orders 200 356ms
+2026-12-14T06:48:10Z DEBUG api-gateway GET /v1/orders 200 101ms
+2026-12-14T06:48:13Z INFO  api-gateway worker 7858 finished batch in 80ms
+2026-12-14T06:48:13Z DEBUG api-gateway worker 2655 finished batch in 368ms
+2026-12-14T06:48:15Z DEBUG api-gateway GET /v1/orders 200 274ms
+2026-12-14T06:48:16Z INFO  api-gateway GET /v1/orders 200 370ms
+2026-12-14T06:48:16Z INFO  api-gateway GET /v1/orders 200 178ms
+2026-12-14T06:48:16Z DEBUG api-gateway GET /v1/orders 200 130ms
+2026-12-14T06:48:17Z DEBUG api-gateway WARN  retrying upstream payments attempt 993
+2026-12-14T06:48:19Z DEBUG api-gateway cache hit ratio 0.10
+2026-12-14T06:48:20Z DEBUG api-gateway worker 5947 finished batch in 132ms
+2026-12-14T06:48:22Z INFO  api-gateway GET /v1/users/{id} 200 161ms
+2026-12-14T06:48:24Z DEBUG api-gateway worker 16 finished batch in 35ms
+2026-12-14T06:48:27Z DEBUG api-gateway worker 8115 finished batch in 277ms
+2026-12-14T06:48:28Z DEBUG api-gateway GET /v1/users/{id} 200 170ms
+2026-12-14T06:48:30Z DEBUG api-gateway GET /v1/users/{id} 200 9ms
+2026-12-14T06:48:31Z DEBUG api-gateway worker 8461 finished batch in 323ms
+2026-12-14T06:48:32Z INFO  api-gateway worker 9058 finished batch in 305ms
+2026-12-14T06:48:34Z INFO  api-gateway cache hit ratio 0.49
+2026-12-14T06:48:37Z INFO  api-gateway worker 2090 finished batch in 94ms
+2026-12-14T06:48:39Z DEBUG api-gateway GET /v1/orders 200 123ms
+2026-12-14T06:48:40Z INFO  api-gateway worker 2576 finished batch in 146ms
+2026-12-14T06:48:41Z DEBUG api-gateway worker 7774 finished batch in 381ms
+2026-12-14T06:48:42Z DEBUG api-gateway POST /v1/checkout 200 57ms
+2026-12-14T06:48:43Z INFO  api-gateway POST /v1/checkout 200 271ms
+2026-12-14T06:48:45Z INFO  api-gateway GET /v1/orders 200 366ms
+2026-12-14T06:48:47Z INFO  api-gateway WARN  retrying upstream payments attempt 878
+2026-12-14T06:48:50Z INFO  api-gateway POST /v1/checkout 200 397ms
+2026-12-14T06:48:52Z INFO  api-gateway WARN  retrying upstream payments attempt 82
+2026-12-14T06:48:53Z INFO  api-gateway GET /v1/orders 200 170ms
+2026-12-14T06:48:53Z INFO  api-gateway worker 244 finished batch in 281ms
+2026-12-14T06:48:55Z INFO  api-gateway POST /v1/checkout 200 313ms

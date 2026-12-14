@@ -1,0 +1,1 @@
+2026-12-14T02:41:50Z ERROR orders-ingest ENOSPC: no space left on device writing /var/spool/orders/seg-0089.ndjson

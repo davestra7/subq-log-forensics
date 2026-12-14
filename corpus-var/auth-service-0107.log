@@ -1,0 +1,400 @@
+2026-12-14T02:29:02Z INFO  auth-service token validated for sub=4625
+2026-12-14T02:29:02Z DEBUG auth-service token validated for sub=4931
+2026-12-14T02:29:03Z INFO  auth-service session refreshed ttl=9964s
+2026-12-14T02:29:04Z DEBUG auth-service session refreshed ttl=7604s
+2026-12-14T02:29:06Z DEBUG auth-service token validated for sub=2723
+2026-12-14T02:29:07Z INFO  auth-service login ok user=9625 ip=10.0.94.94
+2026-12-14T02:29:08Z INFO  auth-service session refreshed ttl=721s
+2026-12-14T02:29:11Z INFO  auth-service session refreshed ttl=6944s
+2026-12-14T02:29:13Z INFO  auth-service token validated for sub=2891
+2026-12-14T02:29:14Z INFO  auth-service login ok user=3259 ip=10.0.52.52
+2026-12-14T02:29:17Z INFO  auth-service login ok user=4008 ip=10.0.93.93
+2026-12-14T02:29:17Z INFO  auth-service token validated for sub=2626
+2026-12-14T02:29:20Z INFO  auth-service login ok user=7594 ip=10.0.55.55
+2026-12-14T02:29:20Z DEBUG auth-service login ok user=2102 ip=10.0.84.84
+2026-12-14T02:29:23Z INFO  auth-service login ok user=1917 ip=10.0.60.60
+2026-12-14T02:29:25Z INFO  auth-service login ok user=1713 ip=10.0.84.84
+2026-12-14T02:29:26Z DEBUG auth-service token validated for sub=6019
+2026-12-14T02:29:28Z INFO  auth-service token validated for sub=7288
+2026-12-14T02:29:29Z DEBUG auth-service session refreshed ttl=3759s
+2026-12-14T02:29:31Z DEBUG auth-service login ok user=3795 ip=10.0.36.36
+2026-12-14T02:29:32Z INFO  auth-service session refreshed ttl=8548s
+2026-12-14T02:29:34Z DEBUG auth-service token validated for sub=5113
+2026-12-14T02:29:35Z DEBUG auth-service token validated for sub=9724
+2026-12-14T02:29:36Z INFO  auth-service session refreshed ttl=28s
+2026-12-14T02:29:36Z DEBUG auth-service login ok user=6967 ip=10.0.71.71
+2026-12-14T02:29:37Z DEBUG auth-service login ok user=8124 ip=10.0.30.30
+2026-12-14T02:29:39Z INFO  auth-service session refreshed ttl=9892s
+2026-12-14T02:29:39Z INFO  auth-service login ok user=2489 ip=10.0.81.81
+2026-12-14T02:29:40Z DEBUG auth-service session refreshed ttl=6618s
+2026-12-14T02:29:42Z INFO  auth-service login ok user=9093 ip=10.0.82.82
+2026-12-14T02:29:43Z INFO  auth-service login ok user=1822 ip=10.0.67.67
+2026-12-14T02:29:43Z INFO  auth-service token validated for sub=9063
+2026-12-14T02:29:45Z DEBUG auth-service session refreshed ttl=48s
+2026-12-14T02:29:46Z DEBUG auth-service login ok user=7678 ip=10.0.33.33
+2026-12-14T02:29:49Z DEBUG auth-service token validated for sub=4267
+2026-12-14T02:29:51Z DEBUG auth-service WARN  rate limit near for ip=10.0.49.49
+2026-12-14T02:29:52Z DEBUG auth-service login ok user=3691 ip=10.0.17.17
+2026-12-14T02:29:55Z DEBUG auth-service login ok user=8846 ip=10.0.19.19
+2026-12-14T02:29:58Z INFO  auth-service ERROR jwks fetch retry 461
+2026-12-14T02:29:59Z DEBUG auth-service login ok user=3139 ip=10.0.73.73
+2026-12-14T02:29:59Z DEBUG auth-service token validated for sub=5082
+2026-12-14T02:30:00Z INFO  auth-service login ok user=7558 ip=10.0.29.29
+2026-12-14T02:30:02Z INFO  auth-service login ok user=6550 ip=10.0.14.14
+2026-12-14T02:30:03Z DEBUG auth-service token validated for sub=4743
+2026-12-14T02:30:04Z DEBUG auth-service login ok user=1210 ip=10.0.84.84
+2026-12-14T02:30:07Z DEBUG auth-service login ok user=8748 ip=10.0.55.55
+2026-12-14T02:30:10Z INFO  auth-service ERROR jwks fetch retry 227
+2026-12-14T02:30:11Z INFO  auth-service session refreshed ttl=6220s
+2026-12-14T02:30:12Z INFO  auth-service session refreshed ttl=6812s
+2026-12-14T02:30:14Z DEBUG auth-service token validated for sub=4452
+2026-12-14T02:30:16Z DEBUG auth-service login ok user=3662 ip=10.0.42.42
+2026-12-14T02:30:17Z DEBUG auth-service login ok user=4972 ip=10.0.26.26
+2026-12-14T02:30:18Z DEBUG auth-service token validated for sub=4266
+2026-12-14T02:30:20Z INFO  auth-service login ok user=6409 ip=10.0.49.49
+2026-12-14T02:30:22Z DEBUG auth-service login ok user=8288 ip=10.0.31.31
+2026-12-14T02:30:24Z INFO  auth-service ERROR jwks fetch retry 37
+2026-12-14T02:30:26Z DEBUG auth-service session refreshed ttl=964s
+2026-12-14T02:30:28Z INFO  auth-service login ok user=3272 ip=10.0.57.57
+2026-12-14T02:30:30Z INFO  auth-service login ok user=5648 ip=10.0.55.55
+2026-12-14T02:30:32Z DEBUG auth-service token validated for sub=9159
+2026-12-14T02:30:33Z DEBUG auth-service token validated for sub=7567
+2026-12-14T02:30:36Z DEBUG auth-service login ok user=5309 ip=10.0.48.48
+2026-12-14T02:30:37Z INFO  auth-service token validated for sub=7719
+2026-12-14T02:30:38Z DEBUG auth-service login ok user=4252 ip=10.0.39.39
+2026-12-14T02:30:40Z INFO  auth-service token validated for sub=4637
+2026-12-14T02:30:42Z INFO  auth-service login ok user=6376 ip=10.0.48.48
+2026-12-14T02:30:44Z INFO  auth-service token validated for sub=4052
+2026-12-14T02:30:45Z DEBUG auth-service login ok user=6730 ip=10.0.39.39
+2026-12-14T02:30:45Z INFO  auth-service session refreshed ttl=724s
+2026-12-14T02:30:47Z INFO  auth-service session refreshed ttl=1887s
+2026-12-14T02:30:49Z INFO  auth-service session refreshed ttl=4188s
+2026-12-14T02:30:50Z DEBUG auth-service token validated for sub=8715
+2026-12-14T02:30:52Z INFO  auth-service token validated for sub=6830
+2026-12-14T02:30:55Z DEBUG auth-service login ok user=2207 ip=10.0.99.99
+2026-12-14T02:30:58Z INFO  auth-service token validated for sub=9679
+2026-12-14T02:30:59Z INFO  auth-service login ok user=4479 ip=10.0.27.27
+2026-12-14T02:31:00Z DEBUG auth-service session refreshed ttl=9598s
+2026-12-14T02:31:01Z INFO  auth-service token validated for sub=2916
+2026-12-14T02:31:02Z INFO  auth-service session refreshed ttl=1679s
+2026-12-14T02:31:03Z INFO  auth-service session refreshed ttl=8736s
+2026-12-14T02:31:04Z DEBUG auth-service session refreshed ttl=1345s
+2026-12-14T02:31:05Z INFO  auth-service token validated for sub=7238
+2026-12-14T02:31:08Z INFO  auth-service login ok user=1405 ip=10.0.11.11
+2026-12-14T02:31:09Z DEBUG auth-service login ok user=9082 ip=10.0.45.45
+2026-12-14T02:31:11Z DEBUG auth-service ERROR jwks fetch retry 485
+2026-12-14T02:31:12Z DEBUG auth-service login ok user=7726 ip=10.0.88.88
+2026-12-14T02:31:13Z DEBUG auth-service token validated for sub=1146
+2026-12-14T02:31:16Z INFO  auth-service token validated for sub=8571
+2026-12-14T02:31:17Z DEBUG auth-service token validated for sub=2201
+2026-12-14T02:31:19Z INFO  auth-service session refreshed ttl=91s
+2026-12-14T02:31:21Z INFO  auth-service session refreshed ttl=7015s
+2026-12-14T02:31:21Z DEBUG auth-service session refreshed ttl=8948s
+2026-12-14T02:31:22Z INFO  auth-service token validated for sub=1952
+2026-12-14T02:31:23Z INFO  auth-service login ok user=6436 ip=10.0.44.44
+2026-12-14T02:31:23Z DEBUG auth-service login ok user=5610 ip=10.0.85.85
+2026-12-14T02:31:25Z INFO  auth-service session refreshed ttl=4664s
+2026-12-14T02:31:26Z INFO  auth-service login ok user=9000 ip=10.0.26.26
+2026-12-14T02:31:28Z INFO  auth-service session refreshed ttl=2457s
+2026-12-14T02:31:29Z INFO  auth-service ERROR jwks fetch retry 24
+2026-12-14T02:31:31Z DEBUG auth-service token validated for sub=8023
+2026-12-14T02:31:34Z INFO  auth-service token validated for sub=6128
+2026-12-14T02:31:35Z INFO  auth-service token validated for sub=7301
+2026-12-14T02:31:37Z DEBUG auth-service session refreshed ttl=6345s
+2026-12-14T02:31:38Z DEBUG auth-service token validated for sub=8967
+2026-12-14T02:31:39Z DEBUG auth-service login ok user=3032 ip=10.0.14.14
+2026-12-14T02:31:41Z DEBUG auth-service login ok user=5156 ip=10.0.24.24
+2026-12-14T02:31:43Z INFO  auth-service login ok user=2671 ip=10.0.27.27
+2026-12-14T02:31:45Z DEBUG auth-service session refreshed ttl=501s
+2026-12-14T02:31:46Z INFO  auth-service token validated for sub=2751
+2026-12-14T02:31:46Z INFO  auth-service login ok user=9461 ip=10.0.63.63
+2026-12-14T02:31:47Z INFO  auth-service session refreshed ttl=5500s
+2026-12-14T02:31:50Z INFO  auth-service session refreshed ttl=2374s
+2026-12-14T02:31:51Z DEBUG auth-service session refreshed ttl=5670s
+2026-12-14T02:31:52Z DEBUG auth-service session refreshed ttl=9299s
+2026-12-14T02:31:54Z DEBUG auth-service login ok user=3851 ip=10.0.29.29
+2026-12-14T02:31:57Z INFO  auth-service login ok user=8821 ip=10.0.26.26
+2026-12-14T02:31:58Z DEBUG auth-service token validated for sub=6953
+2026-12-14T02:31:59Z INFO  auth-service login ok user=1027 ip=10.0.90.90
+2026-12-14T02:32:02Z INFO  auth-service token validated for sub=5001
+2026-12-14T02:32:03Z INFO  auth-service session refreshed ttl=6630s
+2026-12-14T02:32:04Z DEBUG auth-service session refreshed ttl=1230s
+2026-12-14T02:32:05Z INFO  auth-service token validated for sub=9090
+2026-12-14T02:32:06Z DEBUG auth-service session refreshed ttl=7813s
+2026-12-14T02:32:07Z DEBUG auth-service login ok user=4496 ip=10.0.99.99
+2026-12-14T02:32:07Z INFO  auth-service token validated for sub=6108
+2026-12-14T02:32:09Z DEBUG auth-service login ok user=2556 ip=10.0.76.76
+2026-12-14T02:32:11Z INFO  auth-service login ok user=2244 ip=10.0.13.13
+2026-12-14T02:32:13Z DEBUG auth-service token validated for sub=7539
+2026-12-14T02:32:16Z DEBUG auth-service login ok user=8828 ip=10.0.14.14
+2026-12-14T02:32:18Z INFO  auth-service token validated for sub=6420
+2026-12-14T02:32:19Z INFO  auth-service token validated for sub=4089
+2026-12-14T02:32:21Z DEBUG auth-service login ok user=6485 ip=10.0.76.76
+2026-12-14T02:32:22Z INFO  auth-service session refreshed ttl=5402s
+2026-12-14T02:32:22Z INFO  auth-service token validated for sub=5713
+2026-12-14T02:32:24Z DEBUG auth-service token validated for sub=1021
+2026-12-14T02:32:26Z INFO  auth-service login ok user=3660 ip=10.0.39.39
+2026-12-14T02:32:26Z INFO  auth-service token validated for sub=7280
+2026-12-14T02:32:27Z INFO  auth-service session refreshed ttl=1135s
+2026-12-14T02:32:28Z DEBUG auth-service login ok user=2727 ip=10.0.55.55
+2026-12-14T02:32:31Z DEBUG auth-service login ok user=2714 ip=10.0.52.52
+2026-12-14T02:32:32Z DEBUG auth-service login ok user=5175 ip=10.0.19.19
+2026-12-14T02:32:32Z INFO  auth-service login ok user=9973 ip=10.0.86.86
+2026-12-14T02:32:34Z INFO  auth-service session refreshed ttl=3419s
+2026-12-14T02:32:35Z INFO  auth-service login ok user=8305 ip=10.0.67.67
+2026-12-14T02:32:37Z DEBUG auth-service token validated for sub=5776
+2026-12-14T02:32:39Z DEBUG auth-service login ok user=4162 ip=10.0.40.40
+2026-12-14T02:32:40Z DEBUG auth-service token validated for sub=1478
+2026-12-14T02:32:42Z DEBUG auth-service login ok user=7035 ip=10.0.57.57
+2026-12-14T02:32:43Z INFO  auth-service token validated for sub=6607
+2026-12-14T02:32:46Z INFO  auth-service login ok user=3303 ip=10.0.62.62
+2026-12-14T02:32:48Z INFO  auth-service WARN  rate limit near for ip=10.0.57.57
+2026-12-14T02:32:50Z INFO  auth-service token validated for sub=9393
+2026-12-14T02:32:50Z INFO  auth-service session refreshed ttl=4776s
+2026-12-14T02:32:52Z INFO  auth-service login ok user=2698 ip=10.0.86.86
+2026-12-14T02:32:54Z INFO  auth-service token validated for sub=6274
+2026-12-14T02:32:57Z INFO  auth-service session refreshed ttl=3969s
+2026-12-14T02:32:57Z DEBUG auth-service login ok user=1021 ip=10.0.86.86
+2026-12-14T02:32:59Z DEBUG auth-service login ok user=9281 ip=10.0.54.54
+2026-12-14T02:33:01Z DEBUG auth-service token validated for sub=9042
+2026-12-14T02:33:02Z INFO  auth-service login ok user=6938 ip=10.0.57.57
+2026-12-14T02:33:03Z DEBUG auth-service login ok user=3432 ip=10.0.88.88
+2026-12-14T02:33:04Z DEBUG auth-service login ok user=1273 ip=10.0.58.58
+2026-12-14T02:33:05Z INFO  auth-service login ok user=2564 ip=10.0.57.57
+2026-12-14T02:33:05Z INFO  auth-service session refreshed ttl=3905s
+2026-12-14T02:33:06Z DEBUG auth-service session refreshed ttl=9176s
+2026-12-14T02:33:07Z DEBUG auth-service login ok user=1968 ip=10.0.60.60
+2026-12-14T02:33:09Z DEBUG auth-service session refreshed ttl=4441s
+2026-12-14T02:33:10Z INFO  auth-service token validated for sub=5853
+2026-12-14T02:33:13Z INFO  auth-service login ok user=1813 ip=10.0.77.77
+2026-12-14T02:33:13Z DEBUG auth-service login ok user=6743 ip=10.0.85.85
+2026-12-14T02:33:16Z INFO  auth-service token validated for sub=9052
+2026-12-14T02:33:16Z INFO  auth-service session refreshed ttl=4508s
+2026-12-14T02:33:18Z DEBUG auth-service session refreshed ttl=4313s
+2026-12-14T02:33:20Z INFO  auth-service session refreshed ttl=8758s
+2026-12-14T02:33:22Z INFO  auth-service session refreshed ttl=8360s
+2026-12-14T02:33:23Z DEBUG auth-service token validated for sub=9608
+2026-12-14T02:33:26Z INFO  auth-service token validated for sub=2532
+2026-12-14T02:33:28Z DEBUG auth-service token validated for sub=9555
+2026-12-14T02:33:29Z INFO  auth-service login ok user=4264 ip=10.0.17.17
+2026-12-14T02:33:30Z DEBUG auth-service session refreshed ttl=1052s
+2026-12-14T02:33:32Z INFO  auth-service ERROR jwks fetch retry 198
+2026-12-14T02:33:33Z INFO  auth-service login ok user=1386 ip=10.0.63.63
+2026-12-14T02:33:36Z DEBUG auth-service session refreshed ttl=9841s
+2026-12-14T02:33:38Z DEBUG auth-service session refreshed ttl=892s
+2026-12-14T02:33:39Z DEBUG auth-service login ok user=7623 ip=10.0.86.86
+2026-12-14T02:33:40Z INFO  auth-service login ok user=9850 ip=10.0.69.69
+2026-12-14T02:33:41Z DEBUG auth-service login ok user=6625 ip=10.0.44.44
+2026-12-14T02:33:43Z DEBUG auth-service session refreshed ttl=5779s
+2026-12-14T02:33:43Z DEBUG auth-service login ok user=6987 ip=10.0.53.53
+2026-12-14T02:33:45Z INFO  auth-service login ok user=6925 ip=10.0.11.11
+2026-12-14T02:33:47Z DEBUG auth-service token validated for sub=3417
+2026-12-14T02:33:47Z DEBUG auth-service session refreshed ttl=8601s
+2026-12-14T02:33:50Z DEBUG auth-service session refreshed ttl=1651s
+2026-12-14T02:33:51Z INFO  auth-service session refreshed ttl=7991s
+2026-12-14T02:33:52Z DEBUG auth-service session refreshed ttl=4583s
+2026-12-14T02:33:55Z DEBUG auth-service session refreshed ttl=4359s
+2026-12-14T02:33:58Z INFO  auth-service session refreshed ttl=1348s
+2026-12-14T02:33:59Z INFO  auth-service session refreshed ttl=8706s
+2026-12-14T02:34:02Z INFO  auth-service session refreshed ttl=2437s
+2026-12-14T02:34:04Z DEBUG auth-service WARN  rate limit near for ip=10.0.35.35
+2026-12-14T02:34:05Z DEBUG auth-service session refreshed ttl=6013s
+2026-12-14T02:34:07Z INFO  auth-service login ok user=8187 ip=10.0.49.49
+2026-12-14T02:34:09Z DEBUG auth-service login ok user=2644 ip=10.0.12.12
+2026-12-14T02:34:12Z INFO  auth-service login ok user=3261 ip=10.0.85.85
+2026-12-14T02:34:13Z INFO  auth-service token validated for sub=1561
+2026-12-14T02:34:15Z INFO  auth-service login ok user=6362 ip=10.0.70.70
+2026-12-14T02:34:16Z INFO  auth-service token validated for sub=2396
+2026-12-14T02:34:18Z INFO  auth-service login ok user=8530 ip=10.0.39.39
+2026-12-14T02:34:18Z DEBUG auth-service token validated for sub=6593
+2026-12-14T02:34:18Z INFO  auth-service login ok user=4316 ip=10.0.77.77
+2026-12-14T02:34:19Z INFO  auth-service login ok user=6901 ip=10.0.98.98
+2026-12-14T02:34:22Z DEBUG auth-service session refreshed ttl=1580s
+2026-12-14T02:34:23Z DEBUG auth-service token validated for sub=4415
+2026-12-14T02:34:24Z INFO  auth-service token validated for sub=2652
+2026-12-14T02:34:27Z INFO  auth-service session refreshed ttl=5522s
+2026-12-14T02:34:28Z INFO  auth-service login ok user=8219 ip=10.0.84.84
+2026-12-14T02:34:29Z INFO  auth-service token validated for sub=4623
+2026-12-14T02:34:31Z DEBUG auth-service token validated for sub=8956
+2026-12-14T02:34:32Z DEBUG auth-service login ok user=1016 ip=10.0.74.74
+2026-12-14T02:34:34Z INFO  auth-service session refreshed ttl=8822s
+2026-12-14T02:34:36Z INFO  auth-service token validated for sub=7225
+2026-12-14T02:34:36Z INFO  auth-service token validated for sub=1588
+2026-12-14T02:34:37Z INFO  auth-service session refreshed ttl=4493s
+2026-12-14T02:34:39Z DEBUG auth-service login ok user=1545 ip=10.0.29.29
+2026-12-14T02:34:40Z DEBUG auth-service token validated for sub=3760
+2026-12-14T02:34:42Z INFO  auth-service token validated for sub=7384
+2026-12-14T02:34:44Z DEBUG auth-service ERROR jwks fetch retry 852
+2026-12-14T02:34:45Z INFO  auth-service login ok user=5536 ip=10.0.61.61
+2026-12-14T02:34:45Z DEBUG auth-service login ok user=8127 ip=10.0.69.69
+2026-12-14T02:34:46Z INFO  auth-service session refreshed ttl=7083s
+2026-12-14T02:34:48Z INFO  auth-service session refreshed ttl=6463s
+2026-12-14T02:34:51Z DEBUG auth-service login ok user=7403 ip=10.0.17.17
+2026-12-14T02:34:53Z INFO  auth-service token validated for sub=3161
+2026-12-14T02:34:54Z INFO  auth-service token validated for sub=9948
+2026-12-14T02:34:54Z DEBUG auth-service token validated for sub=1722
+2026-12-14T02:34:57Z INFO  auth-service token validated for sub=2729
+2026-12-14T02:34:57Z INFO  auth-service token validated for sub=9476
+2026-12-14T02:34:59Z INFO  auth-service token validated for sub=4267
+2026-12-14T02:35:00Z INFO  auth-service login ok user=1331 ip=10.0.61.61
+2026-12-14T02:35:03Z INFO  auth-service login ok user=6138 ip=10.0.78.78
+2026-12-14T02:35:05Z INFO  auth-service login ok user=9369 ip=10.0.53.53
+2026-12-14T02:35:06Z DEBUG auth-service login ok user=4240 ip=10.0.31.31
+2026-12-14T02:35:08Z INFO  auth-service token validated for sub=5713
+2026-12-14T02:35:11Z INFO  auth-service login ok user=3417 ip=10.0.26.26
+2026-12-14T02:35:12Z DEBUG auth-service token validated for sub=7185
+2026-12-14T02:35:13Z INFO  auth-service ERROR jwks fetch retry 237
+2026-12-14T02:35:15Z INFO  auth-service session refreshed ttl=4916s
+2026-12-14T02:35:16Z INFO  auth-service session refreshed ttl=2956s
+2026-12-14T02:35:18Z DEBUG auth-service session refreshed ttl=5884s
+2026-12-14T02:35:20Z DEBUG auth-service session refreshed ttl=6952s
+2026-12-14T02:35:21Z INFO  auth-service login ok user=8284 ip=10.0.92.92
+2026-12-14T02:35:22Z INFO  auth-service login ok user=5031 ip=10.0.24.24
+2026-12-14T02:35:25Z DEBUG auth-service login ok user=7616 ip=10.0.79.79
+2026-12-14T02:35:25Z DEBUG auth-service session refreshed ttl=9203s
+2026-12-14T02:35:27Z INFO  auth-service token validated for sub=1175
+2026-12-14T02:35:30Z INFO  auth-service session refreshed ttl=1120s
+2026-12-14T02:35:30Z INFO  auth-service session refreshed ttl=7512s
+2026-12-14T02:35:33Z DEBUG auth-service session refreshed ttl=4849s
+2026-12-14T02:35:34Z INFO  auth-service session refreshed ttl=6566s
+2026-12-14T02:35:37Z INFO  auth-service login ok user=3627 ip=10.0.42.42
+2026-12-14T02:35:39Z INFO  auth-service token validated for sub=6521
+2026-12-14T02:35:40Z INFO  auth-service login ok user=7203 ip=10.0.23.23
+2026-12-14T02:35:43Z INFO  auth-service session refreshed ttl=9504s
+2026-12-14T02:35:44Z INFO  auth-service token validated for sub=4960
+2026-12-14T02:35:47Z INFO  auth-service session refreshed ttl=8849s
+2026-12-14T02:35:49Z INFO  auth-service login ok user=9136 ip=10.0.63.63
+2026-12-14T02:35:50Z INFO  auth-service login ok user=5300 ip=10.0.16.16
+2026-12-14T02:35:53Z DEBUG auth-service session refreshed ttl=1841s
+2026-12-14T02:35:53Z INFO  auth-service token validated for sub=4679
+2026-12-14T02:35:54Z DEBUG auth-service token validated for sub=1394
+2026-12-14T02:35:56Z DEBUG auth-service session refreshed ttl=9678s
+2026-12-14T02:35:59Z DEBUG auth-service session refreshed ttl=4768s
+2026-12-14T02:36:00Z INFO  auth-service session refreshed ttl=2218s
+2026-12-14T02:36:03Z INFO  auth-service session refreshed ttl=716s
+2026-12-14T02:36:05Z INFO  auth-service session refreshed ttl=2688s
+2026-12-14T02:36:06Z DEBUG auth-service login ok user=3529 ip=10.0.82.82
+2026-12-14T02:36:09Z DEBUG auth-service login ok user=4027 ip=10.0.33.33
+2026-12-14T02:36:10Z DEBUG auth-service token validated for sub=3547
+2026-12-14T02:36:11Z DEBUG auth-service login ok user=5087 ip=10.0.69.69
+2026-12-14T02:36:12Z DEBUG auth-service token validated for sub=6112
+2026-12-14T02:36:14Z DEBUG auth-service login ok user=9904 ip=10.0.13.13
+2026-12-14T02:36:17Z INFO  auth-service token validated for sub=1102
+2026-12-14T02:36:19Z INFO  auth-service login ok user=8557 ip=10.0.34.34
+2026-12-14T02:36:21Z INFO  auth-service session refreshed ttl=1086s
+2026-12-14T02:36:22Z INFO  auth-service token validated for sub=2470
+2026-12-14T02:36:22Z DEBUG auth-service login ok user=4166 ip=10.0.53.53
+2026-12-14T02:36:23Z INFO  auth-service ERROR jwks fetch retry 793
+2026-12-14T02:36:24Z DEBUG auth-service login ok user=5722 ip=10.0.70.70
+2026-12-14T02:36:27Z INFO  auth-service login ok user=9048 ip=10.0.53.53
+2026-12-14T02:36:28Z INFO  auth-service session refreshed ttl=5050s
+2026-12-14T02:36:29Z INFO  auth-service token validated for sub=6770
+2026-12-14T02:36:30Z INFO  auth-service token validated for sub=9292
+2026-12-14T02:36:32Z DEBUG auth-service session refreshed ttl=4123s
+2026-12-14T02:36:33Z INFO  auth-service ERROR jwks fetch retry 595
+2026-12-14T02:36:34Z INFO  auth-service session refreshed ttl=6877s
+2026-12-14T02:36:35Z DEBUG auth-service token validated for sub=5789
+2026-12-14T02:36:35Z DEBUG auth-service login ok user=1959 ip=10.0.78.78
+2026-12-14T02:36:35Z DEBUG auth-service session refreshed ttl=4975s
+2026-12-14T02:36:37Z INFO  auth-service token validated for sub=1763
+2026-12-14T02:36:38Z INFO  auth-service token validated for sub=7273
+2026-12-14T02:36:40Z DEBUG auth-service session refreshed ttl=781s
+2026-12-14T02:36:42Z DEBUG auth-service token validated for sub=7870
+2026-12-14T02:36:44Z INFO  auth-service login ok user=9451 ip=10.0.52.52
+2026-12-14T02:36:45Z DEBUG auth-service token validated for sub=9777
+2026-12-14T02:36:45Z DEBUG auth-service token validated for sub=2119
+2026-12-14T02:36:48Z INFO  auth-service ERROR jwks fetch retry 779
+2026-12-14T02:36:48Z INFO  auth-service login ok user=3478 ip=10.0.98.98
+2026-12-14T02:36:50Z INFO  auth-service login ok user=3764 ip=10.0.59.59
+2026-12-14T02:36:52Z INFO  auth-service token validated for sub=1569
+2026-12-14T02:36:53Z DEBUG auth-service token validated for sub=5142
+2026-12-14T02:36:54Z INFO  auth-service session refreshed ttl=361s
+2026-12-14T02:36:54Z DEBUG auth-service session refreshed ttl=5398s
+2026-12-14T02:36:54Z INFO  auth-service login ok user=6474 ip=10.0.43.43
+2026-12-14T02:36:55Z INFO  auth-service session refreshed ttl=2587s
+2026-12-14T02:36:57Z DEBUG auth-service token validated for sub=5883
+2026-12-14T02:36:58Z INFO  auth-service session refreshed ttl=1424s
+2026-12-14T02:36:59Z INFO  auth-service token validated for sub=4278
+2026-12-14T02:37:00Z INFO  auth-service login ok user=1171 ip=10.0.58.58
+2026-12-14T02:37:02Z INFO  auth-service WARN  rate limit near for ip=10.0.14.14
+2026-12-14T02:37:04Z INFO  auth-service session refreshed ttl=1313s
+2026-12-14T02:37:06Z DEBUG auth-service login ok user=9719 ip=10.0.13.13
+2026-12-14T02:37:07Z INFO  auth-service session refreshed ttl=5113s
+2026-12-14T02:37:10Z INFO  auth-service token validated for sub=9782
+2026-12-14T02:37:12Z DEBUG auth-service session refreshed ttl=5500s
+2026-12-14T02:37:15Z INFO  auth-service session refreshed ttl=89s
+2026-12-14T02:37:18Z INFO  auth-service token validated for sub=7367
+2026-12-14T02:37:21Z DEBUG auth-service session refreshed ttl=9055s
+2026-12-14T02:37:24Z DEBUG auth-service login ok user=4130 ip=10.0.55.55
+2026-12-14T02:37:24Z DEBUG auth-service login ok user=1472 ip=10.0.83.83
+2026-12-14T02:37:26Z INFO  auth-service session refreshed ttl=4527s
+2026-12-14T02:37:28Z INFO  auth-service WARN  rate limit near for ip=10.0.75.75
+2026-12-14T02:37:30Z INFO  auth-service token validated for sub=2199
+2026-12-14T02:37:32Z INFO  auth-service ERROR jwks fetch retry 410
+2026-12-14T02:37:32Z INFO  auth-service login ok user=8059 ip=10.0.22.22
+2026-12-14T02:37:34Z INFO  auth-service session refreshed ttl=891s
+2026-12-14T02:37:37Z INFO  auth-service token validated for sub=2676
+2026-12-14T02:37:37Z INFO  auth-service token validated for sub=2908
+2026-12-14T02:37:38Z DEBUG auth-service session refreshed ttl=246s
+2026-12-14T02:37:39Z INFO  auth-service login ok user=8559 ip=10.0.75.75
+2026-12-14T02:37:41Z INFO  auth-service login ok user=8934 ip=10.0.29.29
+2026-12-14T02:37:43Z INFO  auth-service login ok user=5614 ip=10.0.54.54
+2026-12-14T02:37:43Z INFO  auth-service token validated for sub=4059
+2026-12-14T02:37:44Z INFO  auth-service session refreshed ttl=6833s
+2026-12-14T02:37:46Z DEBUG auth-service login ok user=8161 ip=10.0.45.45
+2026-12-14T02:37:48Z DEBUG auth-service WARN  rate limit near for ip=10.0.49.49
+2026-12-14T02:37:49Z DEBUG auth-service session refreshed ttl=4934s
+2026-12-14T02:37:50Z DEBUG auth-service session refreshed ttl=9469s
+2026-12-14T02:37:50Z DEBUG auth-service session refreshed ttl=4607s
+2026-12-14T02:37:52Z INFO  auth-service login ok user=2726 ip=10.0.55.55
+2026-12-14T02:37:54Z INFO  auth-service token validated for sub=8911
+2026-12-14T02:37:54Z INFO  auth-service token validated for sub=3303
+2026-12-14T02:37:55Z DEBUG auth-service ERROR jwks fetch retry 431
+2026-12-14T02:37:56Z INFO  auth-service token validated for sub=5976
+2026-12-14T02:37:56Z DEBUG auth-service login ok user=8056 ip=10.0.93.93
+2026-12-14T02:37:59Z INFO  auth-service token validated for sub=2028
+2026-12-14T02:37:59Z INFO  auth-service login ok user=5910 ip=10.0.91.91
+2026-12-14T02:38:00Z INFO  auth-service login ok user=9066 ip=10.0.59.59
+2026-12-14T02:38:03Z DEBUG auth-service token validated for sub=5203
+2026-12-14T02:38:04Z INFO  auth-service token validated for sub=1261
+2026-12-14T02:38:07Z DEBUG auth-service login ok user=1356 ip=10.0.90.90
+2026-12-14T02:38:09Z DEBUG auth-service session refreshed ttl=9382s
+2026-12-14T02:38:12Z DEBUG auth-service token validated for sub=5252
+2026-12-14T02:38:14Z INFO  auth-service token validated for sub=1792
+2026-12-14T02:38:16Z DEBUG auth-service session refreshed ttl=211s
+2026-12-14T02:38:18Z DEBUG auth-service session refreshed ttl=8166s
+2026-12-14T02:38:21Z INFO  auth-service token validated for sub=3607
+2026-12-14T02:38:22Z DEBUG auth-service session refreshed ttl=8434s
+2026-12-14T02:38:22Z INFO  auth-service login ok user=5457 ip=10.0.23.23
+2026-12-14T02:38:23Z INFO  auth-service login ok user=3612 ip=10.0.15.15
+2026-12-14T02:38:24Z DEBUG auth-service login ok user=9448 ip=10.0.58.58
+2026-12-14T02:38:25Z DEBUG auth-service token validated for sub=8140
+2026-12-14T02:38:27Z INFO  auth-service login ok user=9884 ip=10.0.77.77
+2026-12-14T02:38:28Z INFO  auth-service session refreshed ttl=7355s
+2026-12-14T02:38:30Z INFO  auth-service session refreshed ttl=2094s
+2026-12-14T02:38:33Z INFO  auth-service session refreshed ttl=4584s
+2026-12-14T02:38:35Z DEBUG auth-service login ok user=1651 ip=10.0.35.35
+2026-12-14T02:38:37Z DEBUG auth-service token validated for sub=7914
+2026-12-14T02:38:38Z DEBUG auth-service login ok user=8319 ip=10.0.50.50
+2026-12-14T02:38:40Z INFO  auth-service login ok user=2287 ip=10.0.16.16
+2026-12-14T02:38:40Z DEBUG auth-service token validated for sub=9569
+2026-12-14T02:38:42Z DEBUG auth-service token validated for sub=8868
+2026-12-14T02:38:44Z INFO  auth-service session refreshed ttl=196s
+2026-12-14T02:38:46Z INFO  auth-service session refreshed ttl=8718s
+2026-12-14T02:38:47Z INFO  auth-service ERROR jwks fetch retry 613
+2026-12-14T02:38:48Z INFO  auth-service login ok user=4214 ip=10.0.56.56
+2026-12-14T02:38:50Z INFO  auth-service session refreshed ttl=6307s
+2026-12-14T02:38:51Z DEBUG auth-service token validated for sub=9332
+2026-12-14T02:38:51Z DEBUG auth-service session refreshed ttl=6172s
+2026-12-14T02:38:52Z INFO  auth-service token validated for sub=3427
+2026-12-14T02:38:53Z INFO  auth-service token validated for sub=9151
+2026-12-14T02:38:56Z INFO  auth-service token validated for sub=4388
+2026-12-14T02:38:57Z INFO  auth-service session refreshed ttl=281s
+2026-12-14T02:38:58Z INFO  auth-service session refreshed ttl=1729s
+2026-12-14T02:38:58Z INFO  auth-service login ok user=5301 ip=10.0.31.31
+2026-12-14T02:38:59Z INFO  auth-service token validated for sub=3150
+2026-12-14T02:39:00Z INFO  auth-service WARN  rate limit near for ip=10.0.98.98
+2026-12-14T02:39:01Z INFO  auth-service session refreshed ttl=4083s
+2026-12-14T02:39:03Z DEBUG auth-service login ok user=7262 ip=10.0.27.27
+2026-12-14T02:39:04Z INFO  auth-service login ok user=4236 ip=10.0.19.19
+2026-12-14T02:39:06Z DEBUG auth-service ERROR jwks fetch retry 527

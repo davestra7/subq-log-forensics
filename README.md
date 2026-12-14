@@ -68,6 +68,8 @@ Reproduce with:
 ```bash
 TARGET_TOKENS=1000000 SCENARIO=1 OUT_DIR=corpus   python3 gen_bench.py
 TARGET_TOKENS=2000000 SCENARIO=2 OUT_DIR=corpus2  python3 gen_bench.py
+# second seed + decoy incidents
+TARGET_TOKENS=1000000 SCENARIO=2 SEED=4242 DECOYS=3 OUT_DIR=corpus-var python3 gen_bench.py
 export SUBQ_API_KEY=...
 python3 forensics.py corpus2 --out bench/ff-2M-s2.json
 python3 check_citations.py bench/ff-2M-s2.json corpus2
@@ -82,6 +84,12 @@ temperature 1 (the API rejects any other value), 2026-12-14.
 | corpus | 1: expired mTLS cert | ~1.1M | 11/11 | **8/8** | 3/8 | 0/8 |
 | corpus2-1m | 2: disk exhaustion | ~1.1M | 12/12 | **10/10** | 2/10 | 1/10 |
 | corpus2 | 2: disk exhaustion | ~2.2M | 12/12 | **10/10** | 3/10 | 1/10 |
+| corpus-var (seed 4242, 3 decoys) | 2: disk exhaustion | ~1.1M | 12/12 | **10/10** | 2/10 | 0/10 |
+
+`corpus-var` is a second seed with decoy incidents (memory-pressure warnings,
+a transient nginx refusal, a lock timeout) injected: the report still names the
+spool chain as the root cause and lists the decoys as suspects, not as cause.
+Every row is a single run; nothing here is a best-of selection.
 
 Scenario 1: cert 60s warning -> x509 expired -> handshake failure -> retries -> circuit breaker open -> API pool starvation -> nginx 502s.
 Scenario 2: unbounded spool dir -> node disk/inode pressure -> ENOSPC -> postgres WAL write FATAL/PANIC -> API pool timeouts -> nginx 502s -> pod evicted.
