@@ -62,6 +62,31 @@ Without quote re-anchoring the diagnosis was right but every line number at 2M
 was shifted by exactly +8; with it, all citations resolve. Verify with
 `check_citations.py <report.json> <corpus-dir>`.
 
+## How much does long context actually buy? (`score_bench.py`)
+
+The planted incident is a known list of markers, so recall can be scored
+instead of judged by eye. Baselines get the same budget `k` = number of
+timeline events the Savant report produced.
+
+| Corpus | Savant | top-k retrieval | earliest errors |
+| --- | --- | --- | --- |
+| 1M, scenario 1 | **8/8** | 5/8 | 0/8 |
+| 2M, scenario 2 (re-anchored) | **10/10** | 2/10 | 0/10 |
+| 2M, scenario 2 (raw citations) | 4/10 | 2/10 | 0/10 |
+
+- Retrieval ranks lines by level + failure keywords; "earliest errors" is the
+  grep-first approach. Both surface symptoms, not the chain: at 2M they never
+  reach the spool/disk lines that actually explain the incident.
+- The raw row is the honest one: without re-anchoring, scored by position,
+  only 4/10 markers are cited. The diagnosis was right; the line numbers were not.
+
+## Tests
+
+`python3 -m unittest discover -s tests -v` - 17 stdlib tests, no API calls:
+packing, 4M guard, legacy timestamp parsing, quote relocation (exact,
+truncated, wrong file), re-anchoring a drifted citation, JSON extraction,
+mock mode.
+
 ## Real-world logs (LogHub)
 
 `real/` holds 2k-line samples from LogHub (HDFS, Linux, Apache, Zookeeper, OpenSSH), each with a legacy timestamp format the packer now parses (`081109 203615`, syslog `Jun 14 15:16:01`, Apache `[Sun Dec 04 ... 2005]`, ISO with millis).
@@ -86,5 +111,7 @@ All 36 citations re-anchored, 0 unresolved. Behaviour worth noting:
 - [x] live Savant runs (demo + 1M/2M benches)
 - [x] citation verifier (`check_citations.py`)
 - [x] line drift at 2M fixed by quote re-anchoring
-- [ ] submission: public repo + X post
+- [x] scored recall vs baselines (`score_bench.py`)
+- [x] stdlib test suite (`tests/`)
+- [x] submission: public repo + X post + entry form
 
