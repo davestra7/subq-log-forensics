@@ -77,14 +77,16 @@ python3 score_bench.py corpus2 bench/ff-2M-s2.json 2
 ```
 
 All reports below are single streaming runs of `subq-savant-1.4`,
-temperature 1 (the API rejects any other value), 2026-12-14.
+temperature 1 (the API rejects any other value), 2026-12-14. Recall is
+`savant / bm25 / earliest` from `score_bench.py`; every method shares the same
+file ids, one-line tolerance and budget `k`.
 
-| Corpus | Incident | Tokens | Citations | Savant recall | BM25 | earliest |
+| Corpus | Incident | Tokens (est) | Citations | Savant | BM25 | earliest |
 | --- | --- | --- | --- | --- | --- | --- |
 | corpus | 1: expired mTLS cert | ~1.1M | 11/11 | **8/8** | 3/8 | 0/8 |
-| corpus2-1m | 2: disk exhaustion | ~1.1M | 12/12 | **10/10** | 2/10 | 1/10 |
-| corpus2 | 2: disk exhaustion | ~2.2M | 12/12 | **10/10** | 3/10 | 1/10 |
-| corpus-var (seed 4242, 3 decoys) | 2: disk exhaustion | ~1.1M | 12/12 | **10/10** | 2/10 | 0/10 |
+| corpus2-1m | 2: disk exhaustion | ~1.1M | 12/12 | **10/10** | 7/10 | 0/10 |
+| corpus2 | 2: disk exhaustion | ~2.2M | 12/12 | **10/10** | 7/10 | 0/10 |
+| corpus-var (seed 4242, 3 decoys) | 2: disk exhaustion | ~1.1M | 12/12 | **10/10** | 7/10 | 0/10 |
 
 `corpus-var` is a second seed with decoy incidents (memory-pressure warnings,
 a transient nginx refusal, a lock timeout) injected: the report still names the
@@ -94,41 +96,52 @@ Every row is a single run; nothing here is a best-of selection.
 Scenario 1: cert 60s warning -> x509 expired -> handshake failure -> retries -> circuit breaker open -> API pool starvation -> nginx 502s.
 Scenario 2: unbounded spool dir -> node disk/inode pressure -> ENOSPC -> postgres WAL write FATAL/PANIC -> API pool timeouts -> nginx 502s -> pod evicted.
 
-Limits, stated plainly: `n=1` run per corpus at temperature 1, so run-to-run
-variance is not measured; token counts are the tool's own estimate
-(`chars/4 * 1.1 + 2000`), not the API's usage numbers.
+Limits, stated plainly:
+
+- `n=1` run per corpus at temperature 1, so run-to-run variance is not measured.
+- Token counts are the tool's own estimate (`chars/4 * 1.1 + 2000`), not the
+  API's usage numbers.
+- No latency figures are claimed here. The later reports record `generated_at`
+  in `meta`, but the duration of each run was not captured, so it is not
+  quoted rather than guessed.
 
 An earlier corpus generation clustered the chain in one file. On that corpus
 the model's line numbers at 2M were shifted by exactly +8 and every citation was
 wrong by position. `verify()` re-locates each verbatim quote, so all of them
 resolve; the raw report and the re-anchored one are both kept
-(`bench/report-2m-scenario2.json`, `…-v2.json`). Verify any report with
-`check_citations.py <report.json> <corpus-dir>`.
+(`bench/report-2m-scenario2.json`, `…-v2.json`). Reports from before the `meta`
+field was added carry a `provenance_note` (`backfill_meta.py` fills it from
+facts a file name can prove, never with invented numbers). Verify any report
+with `check_citations.py <report.json> <corpus-dir>`.
 
 ## How much does long context actually buy? (`score_bench.py`)
 
 Each corpus plants a known list of markers (regexes), so recall can be scored
-instead of judged by eye. Every method is scored the same way, on the same
-`(file, line)` set with a one-line neighbour tolerance, and the baselines get
-the same budget `k` = number of timeline events in the Savant report.
+instead of judged by eye. Every method returns `(file, line)` sets and is
+scored identically: relative file ids (never basenames), a one-line neighbour
+tolerance, and the same budget `k` = number of timeline events in the report.
 
-- `savant (citations)`: the report's re-anchored timeline citations.
-- `savant (quoted content)`: markers named by the quotes and root_cause text,
-  line numbers ignored (content recall vs position accuracy).
-- `bm25`: Okapi BM25 over log lines, query = failure vocabulary.
-- `earliest-errors`: the first k timestamped error lines (grep-first).
+- `savant`: the report's re-anchored timeline citations.
+- `bm25`: Okapi BM25 over log lines, query tokenized exactly like the
+  documents (so `no space left` matches as three terms).
+- `earliest`: the first k error lines ordered by real timestamp across files
+  (lines without a parseable timestamp are skipped).
 
 The baselines are deliberately simple. They stand for what a short-context or
 grep-first pipeline surfaces; they are not a stand-in for every modern RAG
-system, and they cannot follow a chain from symptom to cause.
+system, and they cannot follow a chain from symptom to cause. The output also
+prints false positives (timeline events and suspects that match no marker),
+so a report is not rewarded for flagging everything.
 
 ## Tests
 
-`python3 -m unittest discover -s tests -v` - 27 stdlib tests, no API calls:
+`python3 -m unittest discover -s tests -v` - 42 stdlib tests, no API calls:
 packing, the 4M guard through `main()`, legacy timestamp parsing, quote
 relocation (exact, truncated, wrong file), basename collisions across hosts,
-re-anchoring a drifted citation, root-cause citation remap, redaction, binary
-file skipping, JSON extraction, mock schema.
+re-anchoring a drifted citation, root-cause citation remap, redaction (no
+secret in the output, citations still verified), binary file skipping, JSON
+extraction, mock schema, `meta` on every output, and the `score_bench`
+baselines (file identity, BM25 tokenization, timestamp order, false positives).
 
 ## Security & privacy
 
@@ -148,21 +161,22 @@ not covered by this repo's MIT license. Each has a legacy timestamp format the
 packer parses (`081109 203615`, syslog `Jun 14 15:16:01`, Apache
 `[Sun Dec 04 ... 2005]`, ISO with millis).
 
-| Dataset | Tokens | Time | Confidence | Citations |
-| --- | --- | --- | --- | --- |
-| HDFS | ~71k | 87s | low | 4/4 |
-| Linux | ~54k | 7m9s | low | 10/10 |
-| Apache | ~42k | 638s | medium | 11/11 |
-| Zookeeper | ~69k | 102s | medium | 5/5 |
-| OpenSSH | ~56k | 311s | medium | 6/6 |
+| Dataset | Confidence | Citations |
+| --- | --- | --- |
+| HDFS | low | 4/4 |
+| Linux | low | 10/10 |
+| Apache | medium | 11/11 |
+| Zookeeper | medium | 5/5 |
+| OpenSSH | medium | 6/6 |
 
-All 36 citations re-anchored, 0 unresolved. When to use this: a real incident worth a
-careful read of hundreds of files at once, not a replacement for grep or monitoring.
-Latency is the practical limit, see below. Behaviour worth noting:
+All 36 citations re-anchored, 0 unresolved. Token counts and durations for these
+runs were not recorded in their reports (they predate the `meta` field), so none
+are claimed. When to use this: a real incident worth a careful read of hundreds
+of files at once, not a replacement for grep or monitoring; latency, not
+correctness, is the practical limit. Behaviour worth noting:
 
 - Confidence tracks reality: HDFS/Linux are mixed logs with no single incident, and the model says so instead of inventing one. Apache (mod_jk worker never healthy), Zookeeper (quorum send path lost), OpenSSH (sustained credential guessing, one successful login `fztu`) get medium.
 - OpenSSH shows why re-anchoring matters: the model wrote `evidence_cited: OpenSSH_2k.log:0` for two events ("exact line ordinal not available in the unnumbered dump") while quoting the line correctly; the quote pass recovered `:956` and `:965`.
-- Latency is not a function of size: 42k tokens took 638s while 2M tokens took 150s. Do not size a timeout from the token count.
 
 ## Status
 

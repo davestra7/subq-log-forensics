@@ -142,5 +142,12 @@
   ],
   "confidence": "high",
   "mode": "savant",
-  "root_cause_cited": "orders-ingest's spool directory /var/spool/orders reached 41Gi with 893102 entries and rotation=none (orders-ingest-0147.log:1), filling the node's container storage; kubelet reported fs.inodesFree at 3% and then disk pressure on imageFS /var/lib/containers with only 1.2Gi available (kubelet-0004.log:402, kubelet-0011.log:402). orders-ingest then failed its own writes and batch flush with ENOSPC (orders-ingest-0148.log:1, orders-ingest-0149.log:1), PostgreSQL could not write WAL or log files (postgres-0007.log:402, postgres-0014.log:402), kubelet evicted orders-ingest-7f9c2 for DiskPressure (kubelet-0018.log:402), and the api-gateway/nginx layer surfaced upstream connect failure, pool checkout timeout, 502s, and upstream timeouts (api-gateway-0001.log:402, api-gateway-0008.log:402, nginx-0006.log:402, nginx-0013.log:402)."
+  "root_cause_cited": "orders-ingest's spool directory /var/spool/orders reached 41Gi with 893102 entries and rotation=none (orders-ingest-0147.log:1), filling the node's container storage; kubelet reported fs.inodesFree at 3% and then disk pressure on imageFS /var/lib/containers with only 1.2Gi available (kubelet-0004.log:402, kubelet-0011.log:402). orders-ingest then failed its own writes and batch flush with ENOSPC (orders-ingest-0148.log:1, orders-ingest-0149.log:1), PostgreSQL could not write WAL or log files (postgres-0007.log:402, postgres-0014.log:402), kubelet evicted orders-ingest-7f9c2 for DiskPressure (kubelet-0018.log:402), and the api-gateway/nginx layer surfaced upstream connect failure, pool checkout timeout, 502s, and upstream timeouts (api-gateway-0001.log:402, api-gateway-0008.log:402, nginx-0006.log:402, nginx-0013.log:402).",
+  "meta": {
+    "mode": "savant",
+    "corpus": "corpus2-1m",
+    "scenario": 2,
+    "model": "subq-savant-1.4",
+    "provenance_note": "meta stripped from original run; latency/token not recorded"
+  }
 }

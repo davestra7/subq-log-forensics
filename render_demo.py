@@ -2,8 +2,14 @@
 """Render a demo clip (MP4) of a forensics run from a report JSON.
 
 No live terminal recording: frames are drawn with PIL and stitched with ffmpeg,
-so the demo is reproducible from committed artifacts. Every number shown comes
-from the report, never typed by hand.
+so the demo is reproducible from committed artifacts.
+
+Numbers (file count, token estimate, citation counts, timeline events, root
+cause) come from the report. The explanatory text is fixed prose; where it
+names the example incident it says so ("example: disk exhaustion").
+
+Only verified citations are shown: an event whose `evidence_verified` is false
+is rendered as unverified, never with its model-cited line.
 
     python3 render_demo.py bench/ff-2M-s2.json demo/demo.mp4
 """
@@ -126,13 +132,14 @@ def main():
         ("so it can follow the chain across files.", DIM, F_BODY),
     ]), 6)
 
-    # 3: the request
-    add(wrap_frame("input", [
+    # 3: the request -- the command is the documented example invocation
+    add(wrap_frame("input (example invocation)", [
         ("$ python3 forensics.py corpus2 --out report.json", GREEN, F_BODY),
         ("", FG, F_BODY),
         (f"{files} file(s), ~{tokens:,} tokens" if files and tokens
          else "every log file of the incident", FG, F_BODY),
-        ("one streaming request to subq-savant-1.4  ·  no chunking  ·  no RAG", DIM, F_BODY),
+        (f"one streaming request to {meta.get('model') or 'subq-savant-1.4'}  ·  no chunking  ·  no RAG",
+         DIM, F_BODY),
         ("", FG, F_BODY),
         ("corpus = every log line of the incident, unabridged,", DIM, F_BODY),
         ("with per-file markers so every citation is resolvable", DIM, F_BODY),
@@ -150,7 +157,7 @@ def main():
         (root, FG, F_BODY),
     ]), read_time(root) + 3)
 
-    # 5-..: timeline, first 6 of N, labelled honestly
+    # 5-..: timeline, first 6 of N, labelled honestly, verified citations only
     for i, ev in enumerate(tl[:6]):
         quoted = ev.get("quote") or ev.get("event", "")
         lines = [
@@ -162,10 +169,9 @@ def main():
             ("", FG, F_BODY),
         ]
         if ev.get("evidence_verified"):
-            lines.append((f"evidence: {ev.get('evidence')}  (model cited {ev.get('evidence_cited')})",
-                          GREEN, F_SMALL))
+            lines.append((f"evidence: {ev.get('evidence')}  (verified by quote)", GREEN, F_SMALL))
         else:
-            lines.append((f"evidence: {ev.get('evidence', 'unresolved')}  (unverified)", RED, F_SMALL))
+            lines.append(("evidence: unverified, quote not found in corpus", RED, F_SMALL))
         text = " ".join(t for t, _, _ in lines)
         add(wrap_frame(f"timeline {i + 1}/{len(tl)}  (showing first {min(6, len(tl))})", lines),
             read_time(text))

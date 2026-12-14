@@ -134,5 +134,12 @@
   ],
   "confidence": "high",
   "mode": "savant",
-  "root_cause_cited": "The payments-worker mTLS client certificate (CN=payments-worker) was near expiry at 2026-12-14T02:41:05Z and had expired by 02:42:06Z (payments-worker-0003.log:402, payments-worker-0010.log:402). TLS handshakes to the acquirer then failed (payments-worker-0017.log:402), charges timed out and retried (payments-worker-0024.log:1, payments-worker-0031.log:1), and the payments-worker circuit breaker opened (payments-worker-0038.log:1). With payments unavailable, api-gateway upstream payments connections failed with an expired x509 certificate (api-gateway-0001.log:402), pool checkout timed out (api-gateway-0008.log:402), and the retry budget was exhausted (api-gateway-0015.log:402); nginx surfaced the impact as a checkout 502 and upstream timeout (nginx-0006.log:402, nginx-0013.log:402)."
+  "root_cause_cited": "The payments-worker mTLS client certificate (CN=payments-worker) was near expiry at 2026-12-14T02:41:05Z and had expired by 02:42:06Z (payments-worker-0003.log:402, payments-worker-0010.log:402). TLS handshakes to the acquirer then failed (payments-worker-0017.log:402), charges timed out and retried (payments-worker-0024.log:1, payments-worker-0031.log:1), and the payments-worker circuit breaker opened (payments-worker-0038.log:1). With payments unavailable, api-gateway upstream payments connections failed with an expired x509 certificate (api-gateway-0001.log:402), pool checkout timed out (api-gateway-0008.log:402), and the retry budget was exhausted (api-gateway-0015.log:402); nginx surfaced the impact as a checkout 502 and upstream timeout (nginx-0006.log:402, nginx-0013.log:402).",
+  "meta": {
+    "mode": "savant",
+    "corpus": "corpus",
+    "scenario": 1,
+    "model": "subq-savant-1.4",
+    "provenance_note": "meta stripped from original run; latency/token not recorded"
+  }
 }

@@ -158,6 +158,9 @@
     "model": "subq-savant-1.4",
     "streaming": true,
     "redacted": false,
-    "generated_at": "2026-12-14T11:02:41Z"
+    "generated_at": "2026-12-14T11:02:41Z",
+    "mode": "savant",
+    "corpus": "corpus2",
+    "scenario": 2
   }
 }

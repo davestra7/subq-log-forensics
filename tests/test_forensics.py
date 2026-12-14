@@ -19,7 +19,7 @@ class TestPack(unittest.TestCase):
     def test_markers_and_line_counts(self):
         files = fx.collect([DEMO])
         self.assertEqual(len(files), 3)
-        corpus, est = fx.pack(files)
+        corpus, est = fx.pack(fx.load_corpus(files))
         self.assertIn("----- FILE:", corpus)
         self.assertIn("(8 lines)", corpus)  # api.log has 8 lines
         self.assertGreater(est, 0)
@@ -28,7 +28,7 @@ class TestPack(unittest.TestCase):
         # MAX_TOKENS is the window; a corpus above it must be refused in main(),
         # so assert the documented limit and the estimate scale here.
         self.assertEqual(fx.MAX_TOKENS, 4_000_000)
-        corpus, est = fx.pack(fx.collect([DEMO]))
+        corpus, est = fx.pack(fx.load_corpus(fx.collect([DEMO])))
         self.assertLess(est, fx.MAX_TOKENS)
 
 
@@ -53,7 +53,7 @@ class TestParse(unittest.TestCase):
 
 class TestRelocate(unittest.TestCase):
     def setUp(self):
-        self.idx = fx.index_lines(fx.collect([DEMO]))
+        self.idx = fx.index_lines(fx.load_corpus(fx.collect([DEMO])))
 
     def test_exact_quote(self):
         quote = "2026-12-14T03:12:06Z ERROR api pool checkout timeout after 30s request_id=8f2a1c"
@@ -73,7 +73,7 @@ class TestRelocate(unittest.TestCase):
 
 class TestVerify(unittest.TestCase):
     def test_reanchors_drifted_citation(self):
-        idx = fx.index_lines(fx.collect([DEMO]))
+        idx = fx.index_lines(fx.load_corpus(fx.collect([DEMO])))
         report = {"timeline": [{
             "event": "pool timeout",
             "quote": "2026-12-14T03:12:06Z ERROR api pool checkout timeout after 30s request_id=8f2a1c",
@@ -87,12 +87,21 @@ class TestVerify(unittest.TestCase):
         self.assertTrue(ev["evidence_verified"])
 
     def test_unresolved_quote(self):
-        idx = fx.index_lines(fx.collect([DEMO]))
+        idx = fx.index_lines(fx.load_corpus(fx.collect([DEMO])))
         report = {"timeline": [{"event": "x", "quote": "nothing like this exists", "evidence": "api.log:1"}],
                   "suspects": []}
         fixed, unresolved = fx.verify(report, idx)
         self.assertEqual((fixed, unresolved), (0, 1))
         self.assertFalse(report["timeline"][0]["evidence_verified"])
+
+    def test_missing_evidence_field_does_not_crash(self):
+        idx = fx.index_lines(fx.load_corpus(fx.collect([DEMO])))
+        quote = "2026-12-14T03:12:06Z ERROR api pool checkout timeout after 30s request_id=8f2a1c"
+        report = {"timeline": [{"event": "x", "quote": quote}], "suspects": [{"quote": quote}]}
+        fixed, unresolved = fx.verify(report, idx)
+        self.assertEqual((fixed, unresolved), (1, 0))  # fixed counts timeline only
+        self.assertEqual(report["timeline"][0]["evidence"], "api.log:2")
+        self.assertTrue(report["suspects"][0]["evidence_verified"])
 
 
 class TestExtractJson(unittest.TestCase):
@@ -123,7 +132,7 @@ class TestFileIds(unittest.TestCase):
                 with open(os.path.join(d, host, "app.log"), "w") as fh:
                     fh.write(text + "\n")
             files = fx.collect([d])
-            idx = fx.index_lines(files)
+            idx = fx.index_lines(fx.load_corpus(files))
             self.assertEqual(sorted(idx), ["hostA/app.log", "hostB/app.log"])
             self.assertEqual(fx.relocate("ERROR b disk full writing spool segment", "hostA/app.log", idx),
                              ("hostB/app.log", 1))
@@ -144,7 +153,7 @@ class TestRootCauseRemap(unittest.TestCase):
         self.assertEqual(out, "cause in api.log as shown")
 
     def test_verify_remaps_root_cause(self):
-        idx = fx.index_lines(fx.collect([DEMO]))
+        idx = fx.index_lines(fx.load_corpus(fx.collect([DEMO])))
         quote = "2026-12-14T03:12:06Z ERROR api pool checkout timeout after 30s request_id=8f2a1c"
         report = {"root_cause": f"pool exhausted ({quote.split()[2]}) see api.log:99",
                   "timeline": [{"event": "x", "quote": quote, "evidence": "api.log:99"}],
@@ -158,7 +167,7 @@ class TestRootCauseRemap(unittest.TestCase):
 class TestMockSchema(unittest.TestCase):
     def test_mock_has_quote_and_verified(self):
         files = fx.collect([DEMO])
-        r = fx.mock_analyze(files)
+        r = fx.mock_analyze(fx.load_corpus(files))
         self.assertEqual(r["mode"], "heuristic")
         self.assertIn("db.log:2", r["timeline"][0]["evidence"])
         self.assertTrue(r["timeline"])
@@ -180,6 +189,47 @@ class TestRedact(unittest.TestCase):
             self.assertNotIn(secret, out)
         self.assertIn("[REDACTED]", out)
         self.assertIn("[EMAIL]", out)
+
+    def test_mock_redact_leaks_nothing(self):
+        """--redact must redact what the mock quotes back, not just what is sent."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "app.log"), "w") as fh:
+                fh.write("2026-12-14T00:00:01Z ERROR auth failed api_key=SECRETVALUE123 "
+                         "Authorization: Bearer TOPSECRET456 user=bob@corp.example\n")
+            files = fx.collect([d])
+            loaded = fx.load_corpus(files, do_redact=True)
+            r = fx.mock_analyze(loaded)
+            dumped = json.dumps(r)
+            for secret in ("SECRETVALUE123", "TOPSECRET456", "bob@corp.example"):
+                self.assertNotIn(secret, dumped)
+            self.assertTrue(r["timeline"])
+
+    def test_verify_with_redacted_index(self):
+        """A redacted quote must still verify against the redacted index."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "app.log"), "w") as fh:
+                fh.write("2026-12-14T00:00:01Z ERROR login rejected password=hunter2 for user x\n")
+            files = fx.collect([d])
+            loaded = fx.load_corpus(files, do_redact=True)
+            quote = loaded[0][1][0]  # the redacted line, what the model would see
+            report = {"timeline": [{"event": "e", "quote": quote, "evidence": "app.log:1"}],
+                      "suspects": []}
+            fixed, unresolved = fx.verify(report, fx.index_lines(loaded))
+            self.assertEqual((fixed, unresolved), (1, 0))
+            self.assertTrue(report["timeline"][0]["evidence_verified"])
+            self.assertNotIn("hunter2", json.dumps(report))
+
+    def test_pack_redacted(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "a.log"), "w") as fh:
+                fh.write("token=abcdef123456\n")
+            files = fx.collect([d])
+            corpus, _ = fx.pack(fx.load_corpus(files, do_redact=True))
+            self.assertNotIn("abcdef123456", corpus)
+            self.assertIn("[REDACTED]", corpus)
 
 
 class TestCollect(unittest.TestCase):
@@ -230,6 +280,49 @@ class TestMain(unittest.TestCase):
             self.assertEqual(code, 0)
             r = json.load(open(out))
             self.assertTrue(all("quote" in e and "evidence_verified" in e for e in r["timeline"]))
+
+    def test_every_output_has_meta(self):
+        import tempfile
+        required = {"generated_at", "model", "mode", "streaming", "files",
+                    "tokens_estimate", "redacted"}
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "r.json")
+            code, _ = self.run_main([DEMO, "--mock", "--out", out])
+            self.assertEqual(code, 0)
+            meta = json.load(open(out))["meta"]
+            self.assertTrue(required <= set(meta), required - set(meta))
+            self.assertEqual(meta["mode"], "heuristic")
+            self.assertFalse(meta["streaming"])
+            self.assertTrue(meta["generated_at"].endswith("Z"))
+
+    def test_mock_redact_end_to_end(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "logs")
+            os.makedirs(src)
+            with open(os.path.join(src, "app.log"), "w") as fh:
+                fh.write("2026-12-14T00:00:01Z ERROR login failed api_key=SECRETVALUE123\n")
+            out = os.path.join(d, "r.json")
+            code, _ = self.run_main([src, "--mock", "--redact", "--out", out])
+            self.assertEqual(code, 0)
+            text = open(out).read()
+            self.assertNotIn("SECRETVALUE123", text)
+            r = json.loads(text)
+            self.assertTrue(r["meta"]["redacted"])
+            self.assertTrue(all(e["evidence_verified"] for e in r["timeline"]))
+
+    def test_dry_run_still_reports_when_oversize(self):
+        from unittest import mock
+        import io, contextlib
+        old_argv = sys.argv
+        sys.argv = ["forensics.py", DEMO, "--dry-run"]
+        buf = io.StringIO()
+        try:
+            with mock.patch.object(fx, "MAX_TOKENS", 10), contextlib.redirect_stdout(buf):
+                fx.main()  # must return normally, not exit
+        finally:
+            sys.argv = old_argv
+        self.assertIn("over the", buf.getvalue())
 
 
 if __name__ == "__main__":

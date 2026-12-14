@@ -69,5 +69,11 @@
     }
   ],
   "confidence": "medium",
-  "mode": "savant"
+  "mode": "savant",
+  "meta": {
+    "mode": "savant",
+    "dataset": "Zookeeper",
+    "model": "subq-savant-1.4",
+    "provenance_note": "meta stripped from original run; latency/token not recorded"
+  }
 }

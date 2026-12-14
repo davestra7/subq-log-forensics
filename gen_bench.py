@@ -110,6 +110,12 @@ def planted_chain(t0):
 
 
 def main():
+    if os.path.isdir(OUT):
+        stale = [n for n in os.listdir(OUT) if n.endswith(".log")]
+        for n in stale:
+            os.remove(os.path.join(OUT, n))
+        if stale:
+            print(f"cleared {len(stale)} stale file(s) from {OUT}")
     os.makedirs(OUT, exist_ok=True)
     target_chars = TARGET_TOKENS * CHARS_PER_TOKEN
     written = 0
@@ -174,28 +180,32 @@ def insert_chronological(lines, new_line):
 
 DECOY_CHAINS = [
     # a memory leak that looks alarming but is NOT the root cause
-    [("redis", "WARN  used_memory above maxmemory, evicting keys policy=allkeys-lru", "WARN", 0),
-     ("api-gateway", "WARN  cache hit ratio dropped to 0.41 after evictions", "WARN", 5),
-     ("redis", "WARN  slowlog entry 820ms command=KEYS", "WARN", 9)],
+    [("redis", "used_memory above maxmemory, evicting keys policy=allkeys-lru", "WARN", 0),
+     ("api-gateway", "cache hit ratio dropped to 0.41 after evictions", "WARN", 5),
+     ("redis", "slowlog entry 820ms command=KEYS", "WARN", 9)],
     # a transient network blip
-    [("nginx", "ERROR connect() failed (111: Connection refused) while connecting to upstream", "ERROR", 0),
-     ("nginx", "WARN  upstream server temporarily disabled while connecting", "WARN", 2),
-     ("nginx", "WARN  upstream server re-enabled, 1 of 2 peers healthy", "WARN", 30)],
+    [("nginx", "connect() failed (111: Connection refused) while connecting to upstream", "ERROR", 0),
+     ("nginx", "upstream server temporarily disabled while connecting", "WARN", 2),
+     ("nginx", "upstream server re-enabled, 1 of 2 peers healthy", "WARN", 30)],
     # a noisy cron/batch job
-    [("postgres", "WARN  long transaction pid=8811 duration=112s idle in transaction", "WARN", 0),
-     ("postgres", "ERROR  canceling statement due to lock timeout on orders", "ERROR", 40)],
+    [("postgres", "long transaction pid=8811 duration=112s idle in transaction", "WARN", 0),
+     ("postgres", "canceling statement due to lock timeout on orders", "ERROR", 40)],
 ]
 
 
 def make_decoys(n, t0):
-    """Decoy incidents: plausible failures that are not the root cause."""
+    """Decoy incidents: plausible failures that are not the root cause.
+
+    Each instance gets its own pid/worker id and start time, so a large DECOYS
+    count does not stack identical text at identical timestamps.
+    """
     out = []
     for k in range(n):
         chain = DECOY_CHAINS[k % len(DECOY_CHAINS)]
         t = t0 + timedelta(minutes=13 * (k + 1))
         for svc, msg, level, dt in chain:
             t += timedelta(seconds=dt)
-            out.append((svc, line(t, svc, msg, level)))
+            out.append((svc, line(t, svc, f"{msg} worker={k + 1}", level)))
     return out
 
 

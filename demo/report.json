@@ -175,11 +175,14 @@
   "confidence": "medium",
   "meta": {
     "files": 3,
-    "chars": 1898,
+    "chars": 1895,
     "tokens": 2521,
+    "tokens_estimate": 2521,
+    "mode": "heuristic",
     "model": null,
     "streaming": false,
     "redacted": false,
-    "generated_at": "2026-12-14T11:00:22Z"
+    "generated_at": "2026-12-14T11:32:15Z",
+    "tool_commit": "e8f6620"
   }
 }

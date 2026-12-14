@@ -150,6 +150,9 @@
     "model": "subq-savant-1.4",
     "streaming": true,
     "redacted": false,
-    "generated_at": "2026-12-14T11:10:06Z"
+    "generated_at": "2026-12-14T11:10:06Z",
+    "mode": "savant",
+    "corpus": "corpus-var, seed 4242, 3 decoys",
+    "scenario": 2
   }
 }

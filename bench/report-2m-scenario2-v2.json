@@ -117,5 +117,12 @@
     }
   ],
   "confidence": "high",
-  "mode": "savant"
+  "mode": "savant",
+  "meta": {
+    "mode": "savant",
+    "corpus": "corpus2 (old generation)",
+    "scenario": 2,
+    "model": "subq-savant-1.4",
+    "provenance_note": "meta stripped from original run; latency/token not recorded"
+  }
 }
